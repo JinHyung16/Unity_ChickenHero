@@ -1,0 +1,12 @@
+Id,Name,Price,Income,ArtPath,ColorHex,Size
+int!,string!,int,int,string!,string!,float!
+1,치로,0,0,Art/chiro,#FFFFFF,1
+2,노랑이,300,1,Art/yellow,#FFE45C,0.85
+3,분홍이,1000,2,Art/pink,#FF9EC4,0.9
+4,하늘이,1600,2,Art/sky,#8FD3FF,0.9
+5,민트,2500,3,Art/mint,#9CF0C4,0.9
+6,불꽃닭,5000,5,Art/red,#FF6B55,1.1
+7,보라닭,7000,6,Art/purple,#B78CFF,1.1
+8,흑계,10000,8,Art/black,#606070,1.2
+9,황금닭,15000,10,Art/gold,#FFC400,1.25
+10,왕닭,25000,15,Art/king,#FFF2B0,1.6

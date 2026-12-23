@@ -1,0 +1,5 @@
+Id,Kind,Name,Description,RewardName,IconPath,TintHex,UnlockStage,DailyKeys,AdKeys,StartCards,Seconds,HealthDoubleSeconds,MaxTier,ScoreBase,ScoreGrowth,RewardBase,RewardGrowth
+int!,DungeonKind!,string!,string!,string!,string!,string!,int!,int!,int!,int!,int!,float!,int!,float!,float!,float!,float!
+1,Gold,황금 슬라임 금고,40초 동안 두들겨 골드를 턴다,골드,Art/slime,#FFE9A0,2,2,1,3,40,0,10,1000,1.9,200,1.35
+2,Gear,운석 소나기,90초 동안 쏟아지는 운석을 부순다,강화권,Art/meteor,#C9B8FF,3,2,1,3,90,7,10,15,1.28,4,1.3
+3,Core,포식자의 악몽,90초 버티며 죽지 않는 보스를 때린다,코어,Art/core,#A8C8FF,4,2,1,5,90,8,10,1500,2.1,2,1.1

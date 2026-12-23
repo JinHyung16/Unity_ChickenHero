@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Farm
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 0
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: d8e3d6dde49516544a169d987d6cce68, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - ad3f98319c1aa214dab114edeff6a9f9: 21300000
+    - 8500d9e225718a140aabd20f811c4ec9: 21300000
+    - c79ff4b318145684ea2620b4d58a8321: 21300000
+    - 0bea72556c5b9394eaf009672ff02be4: 21300000
+    - 461f6fc50bde7a543a9fe1254dd62d34: 21300000
+    - a1201c36815512440ad6349bec2c64a7: 21300000
+    - 5c95bd680e563844c9042e566c1f1130: 21300000
+    - ae02016af4320fc4ca91c54d07403a96: 21300000
+    - e069e29a01274464494313f3b93e3440: 21300000
+    - 4b351d2b855b9d3458bc185031aa3132: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: ad3f98319c1aa214dab114edeff6a9f9, type: 3}
+  - {fileID: 21300000, guid: 8500d9e225718a140aabd20f811c4ec9, type: 3}
+  - {fileID: 21300000, guid: c79ff4b318145684ea2620b4d58a8321, type: 3}
+  - {fileID: 21300000, guid: 0bea72556c5b9394eaf009672ff02be4, type: 3}
+  - {fileID: 21300000, guid: 461f6fc50bde7a543a9fe1254dd62d34, type: 3}
+  - {fileID: 21300000, guid: a1201c36815512440ad6349bec2c64a7, type: 3}
+  - {fileID: 21300000, guid: 5c95bd680e563844c9042e566c1f1130, type: 3}
+  - {fileID: 21300000, guid: ae02016af4320fc4ca91c54d07403a96, type: 3}
+  - {fileID: 21300000, guid: e069e29a01274464494313f3b93e3440, type: 3}
+  - {fileID: 21300000, guid: 4b351d2b855b9d3458bc185031aa3132, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - fence
+  - statue
+  - pond
+  - coop
+  - flower
+  - path
+  - eggs
+  - feeder
+  - house
+  - hay
+  m_RenderDataMap: {}
+  m_Tag: Farm
+  m_IsVariant: 0

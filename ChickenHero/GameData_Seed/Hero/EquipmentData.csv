@@ -1,0 +1,8 @@
+Id,Name,Stat,StatName,IconPath,PerLevel,MaxLevel,TicketBase,TicketGrowth,GoldBase,GoldGrowth,Weekday
+int!,string!,GearStat!,string!,string!,float!,int!,int!,float!,int!,float!,int!
+1,번개 부리,Attack,공격력,Art/gear_beak,0.03,30,2,1.08,40,1.12,1
+2,번개 심장,Life,목숨,Art/gear_heart,0.1,30,2,1.08,40,1.12,2
+3,매눈 고글,Critical,치명타 확률,Art/gear_goggles,0.01,30,2,1.08,40,1.12,3
+4,날개 망토,Speed,연사 속도,Art/gear_cape,0.01,30,2,1.08,40,1.12,4
+5,무지개 꼬리깃,CriticalDamage,치명타 피해,Art/gear_tail,0.02,30,2,1.08,40,1.12,5
+6,황금 껍데기,BossDamage,보스 피해,Art/gear_shell,0.03,30,2,1.08,40,1.12,6

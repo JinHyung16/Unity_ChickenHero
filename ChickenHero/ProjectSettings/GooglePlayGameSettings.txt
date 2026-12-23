@@ -1,5 +1,5 @@
-lastUpgrade=20000
-proj.pluginVersion=2.0.0
+lastUpgrade=20100
+proj.pluginVersion=2.1.0
 proj.AppId=315352542547
 and.BundleId=com.Hugh.ChickenHero
 proj.classDir=Assets

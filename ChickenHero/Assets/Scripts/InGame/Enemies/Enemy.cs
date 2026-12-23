@@ -17,13 +17,13 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float moveSpeed;
 
     //object pooy
-    private IObjectPool<Enemy> ManageEnemyPool; //±âº» enemy°ü¸®ÇÏ´Â pool
+    private IObjectPool<Enemy> ManageEnemyPool; //ï¿½âº» enemyï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ pool
     private bool isPoolRelease = false;
 
-    //Enemy HP °ü·Ã
+    //Enemy HP ï¿½ï¿½ï¿½ï¿½
     private int enemyHP;
 
-    //UniTask °ü·Ã
+    //UniTask ï¿½ï¿½ï¿½ï¿½
     private CancellationTokenSource tokenSource;
 
     private void OnEnable()
@@ -92,7 +92,7 @@ public class Enemy : MonoBehaviour
 
 
     /// <summary>
-    /// Egg.cs¿¡¼­ Enemy¿Í Ãæµ¹½Ã È£ÃâÇÑ´Ù.
+    /// Egg.csï¿½ï¿½ï¿½ï¿½ Enemyï¿½ï¿½ ï¿½æµ¹ï¿½ï¿½ È£ï¿½ï¿½ï¿½Ñ´ï¿½.
     /// </summary>
     /// <param name="damage"></param>
     private void DamagedToEgg(int damage)
@@ -115,8 +115,8 @@ public class Enemy : MonoBehaviour
     }
 
     /// <summary>
-    /// Enemy »ý¼º ÈÄ, Á×Áö ¾ÊÀ¸¸é ÀÚµ¿À¸·Î Æ¯Á¤ ½Ã°£ Áö³­ ÈÄ »ç¶óÁö°Ô ÇØÁÖ´Â ÇÔ¼ö
-    /// »ç¶óÁö¸é¼­ Player¸¦ ¶§¸°´Ù. µû¶ó¼­ Player¿¡°Ô µ¥¹ÌÁö¸¦ ÁÖ´Â ÇÔ¼öµé È£ÃâÇØÁà¾ß ÇÑ´Ù
+    /// Enemy ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½, ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Úµï¿½ï¿½ï¿½ï¿½ï¿½ Æ¯ï¿½ï¿½ ï¿½Ã°ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ö´ï¿½ ï¿½Ô¼ï¿½
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½é¼­ Playerï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½. ï¿½ï¿½ï¿½ï¿½ Playerï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ö´ï¿½ ï¿½Ô¼ï¿½ï¿½ï¿½ È£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ñ´ï¿½
     /// </summary>
     private async UniTaskVoid AutoDespawnEnemy()
     {
@@ -133,15 +133,15 @@ public class Enemy : MonoBehaviour
     }
 
     /// <summary>
-    /// Direction ¹æÇâÀ¸·Î FixedUpdate¿¡¼­ ½ÇÇàµÇ´Â ¿òÁ÷ÀÓ ÇÔ¼ö
+    /// Direction ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ FixedUpdateï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ç´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½
     /// </summary>
     private void EnemyAutoMovement()
     {
-        rigid2D.velocity = direction * moveSpeed;
+        rigid2D.linearVelocity = direction * moveSpeed;
     }
 
     /// <summary>
-    /// UniTask CoroutineÀ» ½ÇÇàÇÏ´Â ¿òÁ÷ÀÓ ¹æÇâ ¹Ù²Ù´Â ÇÔ¼ö
+    /// UniTask Coroutineï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ù²Ù´ï¿½ ï¿½Ô¼ï¿½
     /// </summary>
     private async UniTaskVoid TinkMoveDirection()
     {
@@ -157,8 +157,8 @@ public class Enemy : MonoBehaviour
 
     #region Object Pool Function
     /// <summary>
-    /// EnemySpawer¿¡¼­ »ý¼ºÇÑ Enemy °ü¸®
-    /// ÇØ´ç Enemy Object°¡ º»ÀÎÀÌ ¼ÓÇÑ PoolÀ» ¾Ë°í ÀÖ¾î¾ß ÇÑ´Ù
+    /// EnemySpawerï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Enemy ï¿½ï¿½ï¿½ï¿½
+    /// ï¿½Ø´ï¿½ Enemy Objectï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Poolï¿½ï¿½ ï¿½Ë°ï¿½ ï¿½Ö¾ï¿½ï¿½ ï¿½Ñ´ï¿½
     /// </summary>
     /// <param name="pool"></param>
     public void SetManagePool(IObjectPool<Enemy> pool)
@@ -167,9 +167,9 @@ public class Enemy : MonoBehaviour
     }
 
     /// <summary>
-    /// »ý¼ºµÈ Enemy Object¸¦ pool¿¡ ¹ÝÈ¯ÇÑ´Ù.
-    /// GameManagerÀÇ LocalUser Á¡¼ö¸¦ Update ÇØÁØ´Ù.
-    /// GameManagerÀÇ Á¡¼ö¸¦ UpdateÇÏ¶ó°í ½ÅÈ£¸¦ ÁØ´Ù.
+    /// ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Enemy Objectï¿½ï¿½ poolï¿½ï¿½ ï¿½ï¿½È¯ï¿½Ñ´ï¿½.
+    /// GameManagerï¿½ï¿½ LocalUser ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Update ï¿½ï¿½ï¿½Ø´ï¿½.
+    /// GameManagerï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Updateï¿½Ï¶ï¿½ï¿½ ï¿½ï¿½È£ï¿½ï¿½ ï¿½Ø´ï¿½.
     /// </summary>
     private void DestroyEnemy()
     {

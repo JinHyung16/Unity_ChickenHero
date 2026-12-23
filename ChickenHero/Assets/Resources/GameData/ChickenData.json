@@ -1,0 +1,12 @@
+{"rows":[
+{"Id":1,"Name":"치로","Price":0,"Income":0,"ArtPath":"Art/chiro","ColorHex":"#FFFFFF","Size":1},
+{"Id":2,"Name":"노랑이","Price":300,"Income":1,"ArtPath":"Art/yellow","ColorHex":"#FFE45C","Size":0.85},
+{"Id":3,"Name":"분홍이","Price":1000,"Income":2,"ArtPath":"Art/pink","ColorHex":"#FF9EC4","Size":0.9},
+{"Id":4,"Name":"하늘이","Price":1600,"Income":2,"ArtPath":"Art/sky","ColorHex":"#8FD3FF","Size":0.9},
+{"Id":5,"Name":"민트","Price":2500,"Income":3,"ArtPath":"Art/mint","ColorHex":"#9CF0C4","Size":0.9},
+{"Id":6,"Name":"불꽃닭","Price":5000,"Income":5,"ArtPath":"Art/red","ColorHex":"#FF6B55","Size":1.1},
+{"Id":7,"Name":"보라닭","Price":7000,"Income":6,"ArtPath":"Art/purple","ColorHex":"#B78CFF","Size":1.1},
+{"Id":8,"Name":"흑계","Price":10000,"Income":8,"ArtPath":"Art/black","ColorHex":"#606070","Size":1.2},
+{"Id":9,"Name":"황금닭","Price":15000,"Income":10,"ArtPath":"Art/gold","ColorHex":"#FFC400","Size":1.25},
+{"Id":10,"Name":"왕닭","Price":25000,"Income":15,"ArtPath":"Art/king","ColorHex":"#FFF2B0","Size":1.6}
+]}

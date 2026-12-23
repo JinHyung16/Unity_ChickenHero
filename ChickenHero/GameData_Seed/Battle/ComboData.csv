@@ -1,0 +1,13 @@
+Id,Name,Description,FirstIngredientId,SecondIngredientId,IconPath,ColorHex,Damage,Shots,Pierce,Burn,Freeze,Chain,Splash,Poison,Knock,Sky
+int!,string!,string!,int!,int!,string!,string!,float,int,int,float,float,int,float,float,float,int
+1,화산알,큰 폭발이 주변을 불태운다,1,6,Art/volcanoegg,#FF4A2A,0.5,0,0,1.5,0,0,1.8,0,0,0
+2,플라즈마알,불타는 번개가 여럿에게 튄다,1,3,Art/plasmaegg,#FF66E0,0.3,0,0,1,0,4,0,0,0,0
+3,혜성알,모두 뚫으며 불길을 남긴다,1,5,Art/cometegg,#FFB020,0.6,0,99,1.2,0,0,0,0,0,0
+4,눈보라알,번개 맞은 적이 얼어붙는다,2,3,Art/blizzardegg,#66F0FF,0.3,0,0,0,1,3,0,0,0,0
+5,빙산알,폭발에 휘말린 적이 얼어붙는다,2,6,Art/glacieregg,#4FA8FF,0.3,0,0,0,1,0,1.6,0,0,0
+6,산탄알,알이 부채꼴로 쏟아진다,4,5,Art/shotgunegg,#B8FF7A,0.2,3,2,0,0,0,0,0,0,0
+7,클러스터알,여러 발이 모두 터진다,4,6,Art/clusteregg,#FF9AD0,0.2,2,0,0,0,0,1.2,0,0,0
+8,독구름알,터진 자리에 독안개가 퍼진다,7,6,Art/cloudegg,#8CFF3A,0.2,0,0,0,0,0,1.4,1,0,0
+9,맹독번개알,번개가 독을 옮긴다,7,3,Art/venomegg,#B5E61D,0.2,0,0,0,0,3,0,0.8,0,0
+10,폭풍알,하늘에서 번개가 내리친다,8,3,Art/stormegg,#FFF04A,0.2,0,0,0,0,0,0,0,0.4,2
+11,회오리알,알이 늘고 적을 날려 보낸다,8,4,Art/twisteregg,#D8B4FF,0.15,2,1,0,0,0,0,0,1,0

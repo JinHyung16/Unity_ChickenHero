@@ -1,0 +1,10 @@
+Id,Name,Price,ArtPath,PositionX,PositionY,Width,Height
+int!,string!,int,string!,float,float,float!,float!
+1,흙길,200,Art/path,0,-0.9,4,0.3
+2,연못,500,Art/pond,0.55,2.4,1.4,0.6
+3,울타리,800,Art/fence,0,0.6,5,0.12
+4,꽃밭,1200,Art/flower,-0.6,0.1,1,0.3
+5,건초더미,2000,Art/hay,0.7,0.2,0.7,0.6
+6,알 조형물,3500,Art/eggs,-0.75,2.8,0.9,0.9
+7,별채,5000,Art/coop,0.55,1.6,1.3,1.1
+8,황금 동상,8000,Art/statue,0,3,0.8,0.9

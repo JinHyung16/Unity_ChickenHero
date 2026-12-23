@@ -1,0 +1,8 @@
+{"rows":[
+{"Id":1,"Name":"번개 부리","Stat":"Attack","StatName":"공격력","IconPath":"Art/gear_beak","PerLevel":0.03,"MaxLevel":30,"TicketBase":2,"TicketGrowth":1.08,"GoldBase":40,"GoldGrowth":1.12,"Weekday":1},
+{"Id":2,"Name":"번개 심장","Stat":"Life","StatName":"목숨","IconPath":"Art/gear_heart","PerLevel":0.1,"MaxLevel":30,"TicketBase":2,"TicketGrowth":1.08,"GoldBase":40,"GoldGrowth":1.12,"Weekday":2},
+{"Id":3,"Name":"매눈 고글","Stat":"Critical","StatName":"치명타 확률","IconPath":"Art/gear_goggles","PerLevel":0.01,"MaxLevel":30,"TicketBase":2,"TicketGrowth":1.08,"GoldBase":40,"GoldGrowth":1.12,"Weekday":3},
+{"Id":4,"Name":"날개 망토","Stat":"Speed","StatName":"연사 속도","IconPath":"Art/gear_cape","PerLevel":0.01,"MaxLevel":30,"TicketBase":2,"TicketGrowth":1.08,"GoldBase":40,"GoldGrowth":1.12,"Weekday":4},
+{"Id":5,"Name":"무지개 꼬리깃","Stat":"CriticalDamage","StatName":"치명타 피해","IconPath":"Art/gear_tail","PerLevel":0.02,"MaxLevel":30,"TicketBase":2,"TicketGrowth":1.08,"GoldBase":40,"GoldGrowth":1.12,"Weekday":5},
+{"Id":6,"Name":"황금 껍데기","Stat":"BossDamage","StatName":"보스 피해","IconPath":"Art/gear_shell","PerLevel":0.03,"MaxLevel":30,"TicketBase":2,"TicketGrowth":1.08,"GoldBase":40,"GoldGrowth":1.12,"Weekday":6}
+]}

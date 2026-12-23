@@ -1,56 +1,32 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using GooglePlayGames;
 using GooglePlayGames.BasicApi;
 using TMPro;
-using System.Drawing.Text;
 
 public class GooglePlayLogin : MonoBehaviour
 {
     [SerializeField] private TMP_Text loginText;
 
-    /*
-    private void Awake()
-    {
-        InitGooglePlayLogin();
-    }
-
     //시작하자마자 자동 GPGS 인증 진행
-    private void InitGooglePlayLogin()
+    private void Start()
     {
-        loginText.text = "안녕하세요!!! \r\n(로그인 없이 게임 시작 가능합니다.)";
-
-        //구글 게임즈 플렛폼 활성화(초기화) 및 게임 정보 저장(EnableSavedGames)
-        PlayGamesClientConfiguration config = new PlayGamesClientConfiguration.Builder().EnableSavedGames().Build();
-        PlayGamesPlatform.InitializeInstance(config);
-        PlayGamesPlatform.DebugLogEnabled = true;
         PlayGamesPlatform.Activate();
+        PlayGamesPlatform.Instance.Authenticate(OnSignIn);
     }
 
-    //로그인 버튼에 연결할 수동 로그인
+    //로그인 버튼에 연결할 수동 로그인 (자동 로그인이 실패했을 때)
     public void GooglePlayGamesLogin()
     {
-        //이미 인증된 사용자는 바로 로그인 성공된다. 
-        if (Social.localUser.authenticated)
-        {
-            Debug.Log(Social.localUser.userName);
-            loginText.text = "name : " + Social.localUser.userName + "\n";
-        }
+        if (PlayGamesPlatform.Instance.IsAuthenticated())
+            OnSignIn(SignInStatus.Success);
         else
-        {
-            Social.localUser.Authenticate((bool success) =>
-            {
-                if (success)
-                {
-                    loginText.text = "성공! \n " + "안녕하세요 " + Social.localUser.userName;
-                }
-                else
-                {
-                    loginText.text = "구글 로그인 인증 실패! \r\n(로그인 없이 게임 시작 가능합니다.)";
-                }
-            });
-        }
+            PlayGamesPlatform.Instance.ManuallyAuthenticate(OnSignIn);
     }
-    */
+
+    private void OnSignIn(SignInStatus status)
+    {
+        loginText.text = status == SignInStatus.Success
+            ? "성공! \n안녕하세요 " + PlayGamesPlatform.Instance.GetUserDisplayName()
+            : "구글 로그인 인증 실패! \r\n(로그인 없이 게임 시작 가능합니다.)";
+    }
 }

@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 49
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 0
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: f183b21998b5c5849ad090375b88c0fc, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - f837cb8020ac1d94d910005f32d04dcc: 21300000
+    - a100c3f082cbe4443b41bc72512e17f2: 21300000
+    - e2cec564b5b6fdd40aae31e61fb94010: 21300000
+    - 08f822b404e8b4847994a33814918496: 21300000
+    - e9460096e77e16c4997fae9aa51e3ef6: 21300000
+    - 21abc5c76d1f3d9408736274ffb072fd: 21300000
+    - 0f39dfc78796a0243b24cbd666caa2cf: 21300000
+    - 94c8de184877fd7409874aafdb0fcd0a: 21300000
+    - 4004335b005f8b94db52d0be1ecab931: 21300000
+    - 3177190c4a0afd84ba0cac2bdbe754d6: 21300000
+    - 657cd83c131ef3545bd380a5e9c99031: 21300000
+    - d06bc47c8b84c77438566489bfc5b513: 21300000
+    - 9b5159fc4df3692408e7997e20b16e99: 21300000
+    - 9d89a41d730aac9478c6f6fda846b0e7: 21300000
+    - 66c4351da442d8f4c9c92e680f362e38: 21300000
+    - 73045a1e51ca15d428a55f149e9b5a48: 21300000
+    - e0c2e45ed97e17544a95e245f947c223: 21300000
+    - 69129a9e3d7fb99489f4c98a48aafe27: 21300000
+    - f74c934fc6326fb4fa7a3fb87a57aa06: 21300000
+    - 470b458fccfc1ea41af950f53ee02b92: 21300000
+    - 56e418af770b1fe43a9994ea1db6dfe6: 21300000
+    - 18cea3efcd85e044f950098bdafb5c93: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: f837cb8020ac1d94d910005f32d04dcc, type: 3}
+  - {fileID: 21300000, guid: a100c3f082cbe4443b41bc72512e17f2, type: 3}
+  - {fileID: 21300000, guid: e2cec564b5b6fdd40aae31e61fb94010, type: 3}
+  - {fileID: 21300000, guid: 08f822b404e8b4847994a33814918496, type: 3}
+  - {fileID: 21300000, guid: e9460096e77e16c4997fae9aa51e3ef6, type: 3}
+  - {fileID: 21300000, guid: 21abc5c76d1f3d9408736274ffb072fd, type: 3}
+  - {fileID: 21300000, guid: 0f39dfc78796a0243b24cbd666caa2cf, type: 3}
+  - {fileID: 21300000, guid: 94c8de184877fd7409874aafdb0fcd0a, type: 3}
+  - {fileID: 21300000, guid: 4004335b005f8b94db52d0be1ecab931, type: 3}
+  - {fileID: 21300000, guid: 3177190c4a0afd84ba0cac2bdbe754d6, type: 3}
+  - {fileID: 21300000, guid: 657cd83c131ef3545bd380a5e9c99031, type: 3}
+  - {fileID: 21300000, guid: d06bc47c8b84c77438566489bfc5b513, type: 3}
+  - {fileID: 21300000, guid: 9b5159fc4df3692408e7997e20b16e99, type: 3}
+  - {fileID: 21300000, guid: 9d89a41d730aac9478c6f6fda846b0e7, type: 3}
+  - {fileID: 21300000, guid: 66c4351da442d8f4c9c92e680f362e38, type: 3}
+  - {fileID: 21300000, guid: 73045a1e51ca15d428a55f149e9b5a48, type: 3}
+  - {fileID: 21300000, guid: e0c2e45ed97e17544a95e245f947c223, type: 3}
+  - {fileID: 21300000, guid: 69129a9e3d7fb99489f4c98a48aafe27, type: 3}
+  - {fileID: 21300000, guid: f74c934fc6326fb4fa7a3fb87a57aa06, type: 3}
+  - {fileID: 21300000, guid: 470b458fccfc1ea41af950f53ee02b92, type: 3}
+  - {fileID: 21300000, guid: 56e418af770b1fe43a9994ea1db6dfe6, type: 3}
+  - {fileID: 21300000, guid: 18cea3efcd85e044f950098bdafb5c93, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - ui_glow
+  - ui_settings
+  - ui_rect_light
+  - ui_shop
+  - ui_lock
+  - ui_hero
+  - ui_rect_frame
+  - gear_beak
+  - ui_mail
+  - ui_fill
+  - ui_guild
+  - gear_goggles
+  - ui_rect_bg
+  - gear_heart
+  - gear_tail
+  - ui_lobby
+  - ui_energy
+  - ui_dungeon
+  - ui_dot
+  - gear_cape
+  - gear_shell
+  - ui_gold
+  m_RenderDataMap: {}
+  m_Tag: UI
+  m_IsVariant: 0

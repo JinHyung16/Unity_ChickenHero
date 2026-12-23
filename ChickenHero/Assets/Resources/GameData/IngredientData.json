@@ -1,0 +1,10 @@
+{"rows":[
+{"Id":1,"Name":"불꽃","Description":"맞은 적이 불탄다","ColorHex":"#FF7A45","Damage":0.1,"Shots":0,"Pierce":0,"Burn":0.5,"Freeze":0,"Chain":0,"Splash":0,"Poison":0,"Knock":0,"Sky":0},
+{"Id":2,"Name":"얼음","Description":"맞은 적이 느려진다","ColorHex":"#8FD8FF","Damage":0.1,"Shots":0,"Pierce":0,"Burn":0,"Freeze":0.3,"Chain":0,"Splash":0,"Poison":0,"Knock":0,"Sky":0},
+{"Id":3,"Name":"번개","Description":"옆의 적에게 번개가 튄다","ColorHex":"#FFE94A","Damage":0,"Shots":0,"Pierce":0,"Burn":0,"Freeze":0,"Chain":1,"Splash":0,"Poison":0,"Knock":0,"Sky":0},
+{"Id":4,"Name":"분열","Description":"알이 한 발 늘어난다","ColorHex":"#FFFFFF","Damage":0,"Shots":1,"Pierce":0,"Burn":0,"Freeze":0,"Chain":0,"Splash":0,"Poison":0,"Knock":0,"Sky":0},
+{"Id":5,"Name":"관통","Description":"알이 적을 뚫고 지나간다","ColorHex":"#C9C9D6","Damage":0.15,"Shots":0,"Pierce":1,"Burn":0,"Freeze":0,"Chain":0,"Splash":0,"Poison":0,"Knock":0,"Sky":0},
+{"Id":6,"Name":"폭발","Description":"맞으면 주변까지 터진다","ColorHex":"#9C6BFF","Damage":0,"Shots":0,"Pierce":0,"Burn":0,"Freeze":0,"Chain":0,"Splash":0.7,"Poison":0,"Knock":0,"Sky":0},
+{"Id":7,"Name":"독","Description":"맞은 적이 중독되고 죽으면 독이 번진다","ColorHex":"#7CFF4A","Damage":0.05,"Shots":0,"Pierce":0,"Burn":0,"Freeze":0,"Chain":0,"Splash":0,"Poison":0.6,"Knock":0,"Sky":0},
+{"Id":8,"Name":"깃털","Description":"맞은 적이 뒤로 밀려난다","ColorHex":"#FFC8E8","Damage":0.1,"Shots":0,"Pierce":0,"Burn":0,"Freeze":0,"Chain":0,"Splash":0,"Poison":0,"Knock":0.5,"Sky":0}
+]}

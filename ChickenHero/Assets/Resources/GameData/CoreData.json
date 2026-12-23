@@ -1,0 +1,8 @@
+{"rows":[
+{"Id":1,"Name":"일반","ColorHex":"#D9D4C8","Bonus":0.1,"MergeCount":3},
+{"Id":2,"Name":"고급","ColorHex":"#9BE07A","Bonus":0.2,"MergeCount":3},
+{"Id":3,"Name":"희귀","ColorHex":"#7FC4FF","Bonus":0.35,"MergeCount":3},
+{"Id":4,"Name":"영웅","ColorHex":"#C79BFF","Bonus":0.5,"MergeCount":3},
+{"Id":5,"Name":"전설","ColorHex":"#FFC93C","Bonus":0.75,"MergeCount":3},
+{"Id":6,"Name":"신화","ColorHex":"#FF8FB8","Bonus":1,"MergeCount":0}
+]}

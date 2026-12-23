@@ -1,0 +1,10 @@
+Id,Name,Description,ColorHex,Damage,Shots,Pierce,Burn,Freeze,Chain,Splash,Poison,Knock,Sky
+int!,string!,string!,string!,float,int,int,float,float,int,float,float,float,int
+1,불꽃,맞은 적이 불탄다,#FF7A45,0.1,0,0,0.5,0,0,0,0,0,0
+2,얼음,맞은 적이 느려진다,#8FD8FF,0.1,0,0,0,0.3,0,0,0,0,0
+3,번개,옆의 적에게 번개가 튄다,#FFE94A,0,0,0,0,0,1,0,0,0,0
+4,분열,알이 한 발 늘어난다,#FFFFFF,0,1,0,0,0,0,0,0,0,0
+5,관통,알이 적을 뚫고 지나간다,#C9C9D6,0.15,0,1,0,0,0,0,0,0,0
+6,폭발,맞으면 주변까지 터진다,#9C6BFF,0,0,0,0,0,0,0.7,0,0,0
+7,독,맞은 적이 중독되고 죽으면 독이 번진다,#7CFF4A,0.05,0,0,0,0,0,0,0.6,0,0
+8,깃털,맞은 적이 뒤로 밀려난다,#FFC8E8,0.1,0,0,0,0,0,0,0,0.5,0

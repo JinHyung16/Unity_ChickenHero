@@ -1,0 +1,11 @@
+Id,HealthMultiplier,GoldPerKill,ClearBonus,Name,BossName,Taunt,ClearLine,MinionArt,StrongArt,BossArt,TintHex,Style
+int!,float!,int!,int!,string!,string!,string!,string!,string!,string!,string!,string!,int
+1,1,1,150,여우 숲,여우 대장 폭스,오늘 저녁은 치킨이다!,폭스는 꼬리를 말고 도망쳤다. 번개 맞은 닭은 만만치 않다!,Art/fox,Art/fox,Art/fox,#FFFFFF,0
+2,1.45,2,300,너구리 굴,너구리 두목 밴디,꼬꼬댁 소리만 들어도 군침이 돈다니까!,밴디의 소굴이 무너졌다. 알 도둑은 이제 없다!,Art/raccoon,Art/fox,Art/raccoon,#FFD9B0,2
+3,2.1,3,450,뱀 늪,독사 시스,쉬이익... 알부터 삼켜 주마,시스는 꽁무니를 빼며 늪으로 숨었다,Art/snake,Art/raccoon,Art/snake,#BFFFC8,1
+4,3.6,4,600,매 절벽,매 장군 호크,하늘은 내 구역이다!,호크의 날개가 번개에 그을렸다. 하늘도 닭의 것!,Art/hawk,Art/snake,Art/hawk,#CFE4FF,2
+5,6,5,750,곰의 산,곰 대왕 베어,내 배고픔은 끝이 없다!!,베어마저 쓰러졌다! 이제 농장은 안전하다!,Art/wolf,Art/hawk,Art/bear,#FFC4C4,1
+6,8.5,6,900,늑대 달밤,늑대 왕 파우,아우우~ 달빛 아래 닭죽이다!,파우의 왕관이 굴러떨어졌다. 달이 다시 환하다!,Art/wolf,Art/bear,Art/wolfking,#C9C4FF,2
+7,13,7,1050,악어 강,악어 사장 크로,입이 크면 알도 크게 먹지!,크로는 강물에 풍덩! 악어 눈물만 남았다.,Art/croc,Art/wolf,Art/croc,#B8F0E0,1
+8,18,8,1200,부엉이 밤숲,부엉이 박사 우르,누구냐... 후... 야식이냐?,우르가 눈을 질끈 감았다. 이제 밤도 안전하다!,Art/owl,Art/hawk,Art/owl,#B0A8E0,2
+9,26,9,1500,치킨 공장,치킨집 사장 프라이,튀김옷은 입혔다! 이제 너만 튀겨지면 돼!,프라이 사장의 가게가 폐업했다! 닭들은 이제 자유다!,Art/croc,Art/wolfking,Art/chef,#FFB070,1

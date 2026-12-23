@@ -1,0 +1,11 @@
+{"rows":[
+{"Id":1,"Tickets":3,"CoreChance":0.2,"CoreGrade":1},
+{"Id":2,"Tickets":4,"CoreChance":0.2,"CoreGrade":1},
+{"Id":3,"Tickets":5,"CoreChance":0.25,"CoreGrade":1},
+{"Id":4,"Tickets":6,"CoreChance":0.25,"CoreGrade":1},
+{"Id":5,"Tickets":7,"CoreChance":0.3,"CoreGrade":1},
+{"Id":6,"Tickets":8,"CoreChance":0.25,"CoreGrade":2},
+{"Id":7,"Tickets":9,"CoreChance":0.25,"CoreGrade":2},
+{"Id":8,"Tickets":10,"CoreChance":0.3,"CoreGrade":2},
+{"Id":9,"Tickets":12,"CoreChance":0.3,"CoreGrade":2}
+]}

@@ -1,0 +1,214 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Battle
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 0
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 01059c652021db14bbd1de9b3e6954d6, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 5776532017bc7694ea17bc0eb2c88e69: 21300000
+    - 8eb6ce70fa8e79c4f8b1403c9933fbe0: 21300000
+    - 6eb83191b592e394c851161bb20e10ae: 21300000
+    - e6a53ad1dfa10bd45bf53d53a0b24de1: 21300000
+    - 2f1debd193be38842915f9a85e6e98c6: 21300000
+    - cc2369b22e5c11746a89b62e3a1bc45c: 21300000
+    - c38642e229f232f48999bc47fe18ec23: 21300000
+    - 229e2593469359142aa24698e8544209: 21300000
+    - 806273f31aefd414c81d026bdd82c0af: 21300000
+    - dcd02a24bba99c34294bcd3f698be93f: 21300000
+    - 1baae044d4613b34b9c98bfb4b62c0f2: 21300000
+    - b74d0d9451a8d0c4f8fd9031fe2fc2ff: 21300000
+    - 542f15b439c1e7647b1b0b0da1b0e638: 21300000
+    - 426a40e4b7d403b46a36c383f63daa9c: 21300000
+    - 6d85dcf481f4c6b46bd056ff6068e1ef: 21300000
+    - da2d34456d38ec145935bed7b8b5e331: 21300000
+    - 0e26be553a6e9a04986821f5b0a525cc: 21300000
+    - c2cf4ab549ff658469162bad977c6636: 21300000
+    - c76b23c587098c44691961a869095854: 21300000
+    - 8e0a27c5791be1a449381f22a9e8db0f: 21300000
+    - ddaba1f5e155e4444b31bf8f4dc98b72: 21300000
+    - 034692f50af815a498c3178e25104db5: 21300000
+    - feadb2f5e245ec941aebd3266f149518: 21300000
+    - 9ee38c564a20eb74686ea0b930b4542e: 21300000
+    - 159d2486612ac3046b449bcfa8d290e2: 21300000
+    - 9db4d4a6c6f0fe9479f88ac7001e52da: 21300000
+    - 075678a6934f70d4f98810302f2b6d3d: 21300000
+    - d6c719a693fa5a147a6ac431151e5122: 21300000
+    - de43c3c64c958e34dbbf53950264e4b0: 21300000
+    - 4a81e0e756ecbc34ebca1706a0cc1817: 21300000
+    - dfe55a18e84958c42afe5fcf48c64046: 21300000
+    - 4797f8e82d99f6649919bda5e7193821: 21300000
+    - 87022359ba5eed04a993bd6dc8e390f1: 21300000
+    - 9241639b90304a34c851aba93f9c91c1: 21300000
+    - c8d8d9abb6b161649981577a089a3723: 21300000
+    - 3480410cf0ef63e478f7e497125355b0: 21300000
+    - 4d3e325c08822984d91be4d7af9f3045: 21300000
+    - afd9618cd3a9c7c47b7be15cc52ec97f: 21300000
+    - 38c0ceac00a7a1849af3f35b6fbc0169: 21300000
+    - b997583d91c36804bb13e7b96b25ba37: 21300000
+    - 568bf26dfb29eb64c80202775ae8e94b: 21300000
+    - ba91166de9b86fe4c9712d17b62606d6: 21300000
+    - d51dd67dff1e34049a9607c5f60ef1c2: 21300000
+    - 1a7e997dd9b69d844916f820b9b47d29: 21300000
+    - 2ec9e59d3901aa04b9b193c0ce5439c0: 21300000
+    - 600763cd2905f944a8a06aaeff0f9b90: 21300000
+    - ba173bcdd6eacfe4b8816f56d9559ed7: 21300000
+    - dcc6678ef65f3a04daca57c82229d767: 21300000
+    - 74edd3fed85f86b41a1c439f4c2bb8c4: 21300000
+    - 65bf1c3f35dd12e49b72feba483429a8: 21300000
+    - 6b22ab9fe87d1b549a89d0c7091039e3: 21300000
+    - cbdb8abf1e364a640916a326e3457888: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: 5776532017bc7694ea17bc0eb2c88e69, type: 3}
+  - {fileID: 21300000, guid: 8eb6ce70fa8e79c4f8b1403c9933fbe0, type: 3}
+  - {fileID: 21300000, guid: 6eb83191b592e394c851161bb20e10ae, type: 3}
+  - {fileID: 21300000, guid: e6a53ad1dfa10bd45bf53d53a0b24de1, type: 3}
+  - {fileID: 21300000, guid: 2f1debd193be38842915f9a85e6e98c6, type: 3}
+  - {fileID: 21300000, guid: cc2369b22e5c11746a89b62e3a1bc45c, type: 3}
+  - {fileID: 21300000, guid: c38642e229f232f48999bc47fe18ec23, type: 3}
+  - {fileID: 21300000, guid: 229e2593469359142aa24698e8544209, type: 3}
+  - {fileID: 21300000, guid: 806273f31aefd414c81d026bdd82c0af, type: 3}
+  - {fileID: 21300000, guid: dcd02a24bba99c34294bcd3f698be93f, type: 3}
+  - {fileID: 21300000, guid: 1baae044d4613b34b9c98bfb4b62c0f2, type: 3}
+  - {fileID: 21300000, guid: b74d0d9451a8d0c4f8fd9031fe2fc2ff, type: 3}
+  - {fileID: 21300000, guid: 542f15b439c1e7647b1b0b0da1b0e638, type: 3}
+  - {fileID: 21300000, guid: 426a40e4b7d403b46a36c383f63daa9c, type: 3}
+  - {fileID: 21300000, guid: 6d85dcf481f4c6b46bd056ff6068e1ef, type: 3}
+  - {fileID: 21300000, guid: da2d34456d38ec145935bed7b8b5e331, type: 3}
+  - {fileID: 21300000, guid: 0e26be553a6e9a04986821f5b0a525cc, type: 3}
+  - {fileID: 21300000, guid: c2cf4ab549ff658469162bad977c6636, type: 3}
+  - {fileID: 21300000, guid: c76b23c587098c44691961a869095854, type: 3}
+  - {fileID: 21300000, guid: 8e0a27c5791be1a449381f22a9e8db0f, type: 3}
+  - {fileID: 21300000, guid: ddaba1f5e155e4444b31bf8f4dc98b72, type: 3}
+  - {fileID: 21300000, guid: 034692f50af815a498c3178e25104db5, type: 3}
+  - {fileID: 21300000, guid: feadb2f5e245ec941aebd3266f149518, type: 3}
+  - {fileID: 21300000, guid: 9ee38c564a20eb74686ea0b930b4542e, type: 3}
+  - {fileID: 21300000, guid: 159d2486612ac3046b449bcfa8d290e2, type: 3}
+  - {fileID: 21300000, guid: 9db4d4a6c6f0fe9479f88ac7001e52da, type: 3}
+  - {fileID: 21300000, guid: 075678a6934f70d4f98810302f2b6d3d, type: 3}
+  - {fileID: 21300000, guid: d6c719a693fa5a147a6ac431151e5122, type: 3}
+  - {fileID: 21300000, guid: de43c3c64c958e34dbbf53950264e4b0, type: 3}
+  - {fileID: 21300000, guid: 4a81e0e756ecbc34ebca1706a0cc1817, type: 3}
+  - {fileID: 21300000, guid: dfe55a18e84958c42afe5fcf48c64046, type: 3}
+  - {fileID: 21300000, guid: 4797f8e82d99f6649919bda5e7193821, type: 3}
+  - {fileID: 21300000, guid: 87022359ba5eed04a993bd6dc8e390f1, type: 3}
+  - {fileID: 21300000, guid: 9241639b90304a34c851aba93f9c91c1, type: 3}
+  - {fileID: 21300000, guid: c8d8d9abb6b161649981577a089a3723, type: 3}
+  - {fileID: 21300000, guid: 3480410cf0ef63e478f7e497125355b0, type: 3}
+  - {fileID: 21300000, guid: 4d3e325c08822984d91be4d7af9f3045, type: 3}
+  - {fileID: 21300000, guid: afd9618cd3a9c7c47b7be15cc52ec97f, type: 3}
+  - {fileID: 21300000, guid: 38c0ceac00a7a1849af3f35b6fbc0169, type: 3}
+  - {fileID: 21300000, guid: b997583d91c36804bb13e7b96b25ba37, type: 3}
+  - {fileID: 21300000, guid: 568bf26dfb29eb64c80202775ae8e94b, type: 3}
+  - {fileID: 21300000, guid: ba91166de9b86fe4c9712d17b62606d6, type: 3}
+  - {fileID: 21300000, guid: d51dd67dff1e34049a9607c5f60ef1c2, type: 3}
+  - {fileID: 21300000, guid: 1a7e997dd9b69d844916f820b9b47d29, type: 3}
+  - {fileID: 21300000, guid: 2ec9e59d3901aa04b9b193c0ce5439c0, type: 3}
+  - {fileID: 21300000, guid: 600763cd2905f944a8a06aaeff0f9b90, type: 3}
+  - {fileID: 21300000, guid: ba173bcdd6eacfe4b8816f56d9559ed7, type: 3}
+  - {fileID: 21300000, guid: dcc6678ef65f3a04daca57c82229d767, type: 3}
+  - {fileID: 21300000, guid: 74edd3fed85f86b41a1c439f4c2bb8c4, type: 3}
+  - {fileID: 21300000, guid: 65bf1c3f35dd12e49b72feba483429a8, type: 3}
+  - {fileID: 21300000, guid: 6b22ab9fe87d1b549a89d0c7091039e3, type: 3}
+  - {fileID: 21300000, guid: cbdb8abf1e364a640916a326e3457888, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - wolfking
+  - fx_bolt
+  - core
+  - snake_hurt
+  - fx_coin
+  - slime
+  - fx_yolk
+  - chef_hurt
+  - cometegg
+  - meteor_hurt
+  - fx_fire
+  - hawk_hurt
+  - clusteregg
+  - fx_burst
+  - fx_ice
+  - shotgunegg
+  - snake
+  - meteor
+  - glacieregg
+  - slime_hurt
+  - fx_spark
+  - stormegg
+  - bear
+  - fox_hurt
+  - owl
+  - cloudegg
+  - fx_ring
+  - raccoon_hurt
+  - venomegg
+  - twisteregg
+  - plasmaegg
+  - fx_feather
+  - fox
+  - bear_hurt
+  - croc_hurt
+  - croc
+  - fx_heart
+  - wolfking_hurt
+  - egg
+  - fx_smoke
+  - owl_hurt
+  - fx_shell
+  - hawk
+  - fx_fill
+  - wolf
+  - volcanoegg
+  - raccoon
+  - fx_poison
+  - fx_dot
+  - blizzardegg
+  - chef
+  - wolf_hurt
+  m_RenderDataMap: {}
+  m_Tag: Battle
+  m_IsVariant: 0

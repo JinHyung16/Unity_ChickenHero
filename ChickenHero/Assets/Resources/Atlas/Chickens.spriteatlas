@@ -1,0 +1,172 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Chickens
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 0
+      compressionQuality: 0
+      maxTextureSize: 0
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 4
+      m_BuildTarget: Android
+      m_MaxTextureSize: 2048
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 50
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 0
+      allowAlphaSplitting: 0
+      enableRotation: 0
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: e3d685dfd3ea844489dd1accf987258f, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - a28c7a1041730da43a035692efea5062: 21300000
+    - ba05e1800af66174b904db8ef551cfd0: 21300000
+    - ddfadf2150141aa44a79a1adadf73b6a: 21300000
+    - 956cba515062cd744b67bcc2d5bf7a8b: 21300000
+    - d0aae3728668e4e45a92fdded8c9e52d: 21300000
+    - 72b959a2882141a4da0dcce8a682cf82: 21300000
+    - b71d8f13c4f6ee347b994969cfd551b6: 21300000
+    - 353fda435231e684ab7a3fafd21393fb: 21300000
+    - 889572e3024e72d42a2643d0acd52927: 21300000
+    - e040de14e9b227d4ab94b11ae35153b2: 21300000
+    - e0adb17494e099e4a802a5a285ddc4e2: 21300000
+    - 8b48c8d45660ca94aa09cad588f89ffe: 21300000
+    - 884146268e4f5294bace296a0039582a: 21300000
+    - 44b87996735c43e448048a39a7dfc890: 21300000
+    - e8edf4b7173b4de48ad7cce5033c505c: 21300000
+    - c786bb38e08e71844a01739dda81d7d5: 21300000
+    - 57378f48fd1da5943996f4aa0c46a0cf: 21300000
+    - 815726684982032418713572c666fb34: 21300000
+    - dce2a768ae5bf6443bc7b48fcda6861d: 21300000
+    - 5341be8825ab64343888a95bd146b78e: 21300000
+    - f984a298f51a4e04db27022dffb734d4: 21300000
+    - f3d10909ed764434e9715f9bc5c8bbb2: 21300000
+    - 8af3a859d615fb84ab908651c4d550bc: 21300000
+    - d02230a99fb90de44a2aacdd1a5830d1: 21300000
+    - 7752aeb9cdba74c4ea8c53f3fd5c5f4b: 21300000
+    - 8cbad61a4e88b4d43991a985c10885bf: 21300000
+    - c9d2505af496f50448de45757e609c44: 21300000
+    - e68f2d3b2b1be804b9b11155bce35d14: 21300000
+    - d56a3b4cb5a34cc4b954398f9a7ae779: 21300000
+    - 383f44bcaa70f58498db49dc4e3a7ca2: 21300000
+    - e3ce37dcedb412945ad66e8f9ffbadd6: 21300000
+    - 993c6f6d5b6949240b5b1745c801b8b0: 21300000
+    - 83887aad68a51a1488ae3732d9a0a613: 21300000
+    - 2806370e8d5b54349911e8b54ab6ef51: 21300000
+    - b178102e68e571646936d297added9a3: 21300000
+    - e738e58e95eb88041a5f9f16c5789b34: 21300000
+    - e5aaec0f00384af41bcd0987f5416647: 21300000
+    - bcfb56ff81a95db479914c85d8cc14f0: 21300000
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 21300000, guid: a28c7a1041730da43a035692efea5062, type: 3}
+  - {fileID: 21300000, guid: ba05e1800af66174b904db8ef551cfd0, type: 3}
+  - {fileID: 21300000, guid: ddfadf2150141aa44a79a1adadf73b6a, type: 3}
+  - {fileID: 21300000, guid: 956cba515062cd744b67bcc2d5bf7a8b, type: 3}
+  - {fileID: 21300000, guid: d0aae3728668e4e45a92fdded8c9e52d, type: 3}
+  - {fileID: 21300000, guid: 72b959a2882141a4da0dcce8a682cf82, type: 3}
+  - {fileID: 21300000, guid: b71d8f13c4f6ee347b994969cfd551b6, type: 3}
+  - {fileID: 21300000, guid: 353fda435231e684ab7a3fafd21393fb, type: 3}
+  - {fileID: 21300000, guid: 889572e3024e72d42a2643d0acd52927, type: 3}
+  - {fileID: 21300000, guid: e040de14e9b227d4ab94b11ae35153b2, type: 3}
+  - {fileID: 21300000, guid: e0adb17494e099e4a802a5a285ddc4e2, type: 3}
+  - {fileID: 21300000, guid: 8b48c8d45660ca94aa09cad588f89ffe, type: 3}
+  - {fileID: 21300000, guid: 884146268e4f5294bace296a0039582a, type: 3}
+  - {fileID: 21300000, guid: 44b87996735c43e448048a39a7dfc890, type: 3}
+  - {fileID: 21300000, guid: e8edf4b7173b4de48ad7cce5033c505c, type: 3}
+  - {fileID: 21300000, guid: c786bb38e08e71844a01739dda81d7d5, type: 3}
+  - {fileID: 21300000, guid: 57378f48fd1da5943996f4aa0c46a0cf, type: 3}
+  - {fileID: 21300000, guid: 815726684982032418713572c666fb34, type: 3}
+  - {fileID: 21300000, guid: dce2a768ae5bf6443bc7b48fcda6861d, type: 3}
+  - {fileID: 21300000, guid: 5341be8825ab64343888a95bd146b78e, type: 3}
+  - {fileID: 21300000, guid: f984a298f51a4e04db27022dffb734d4, type: 3}
+  - {fileID: 21300000, guid: f3d10909ed764434e9715f9bc5c8bbb2, type: 3}
+  - {fileID: 21300000, guid: 8af3a859d615fb84ab908651c4d550bc, type: 3}
+  - {fileID: 21300000, guid: d02230a99fb90de44a2aacdd1a5830d1, type: 3}
+  - {fileID: 21300000, guid: 7752aeb9cdba74c4ea8c53f3fd5c5f4b, type: 3}
+  - {fileID: 21300000, guid: 8cbad61a4e88b4d43991a985c10885bf, type: 3}
+  - {fileID: 21300000, guid: c9d2505af496f50448de45757e609c44, type: 3}
+  - {fileID: 21300000, guid: e68f2d3b2b1be804b9b11155bce35d14, type: 3}
+  - {fileID: 21300000, guid: d56a3b4cb5a34cc4b954398f9a7ae779, type: 3}
+  - {fileID: 21300000, guid: 383f44bcaa70f58498db49dc4e3a7ca2, type: 3}
+  - {fileID: 21300000, guid: e3ce37dcedb412945ad66e8f9ffbadd6, type: 3}
+  - {fileID: 21300000, guid: 993c6f6d5b6949240b5b1745c801b8b0, type: 3}
+  - {fileID: 21300000, guid: 83887aad68a51a1488ae3732d9a0a613, type: 3}
+  - {fileID: 21300000, guid: 2806370e8d5b54349911e8b54ab6ef51, type: 3}
+  - {fileID: 21300000, guid: b178102e68e571646936d297added9a3, type: 3}
+  - {fileID: 21300000, guid: e738e58e95eb88041a5f9f16c5789b34, type: 3}
+  - {fileID: 21300000, guid: e5aaec0f00384af41bcd0987f5416647, type: 3}
+  - {fileID: 21300000, guid: bcfb56ff81a95db479914c85d8cc14f0, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - king
+  - black_shoot
+  - mint
+  - mint_shoot
+  - red
+  - king_blink
+  - purple
+  - gold
+  - mint_blink
+  - black
+  - purple_blink
+  - yellow_blink
+  - chiro_blink
+  - yellow
+  - red_shoot
+  - black_hurt
+  - sky_hurt
+  - pink
+  - gold_hurt
+  - chiro_hurt
+  - purple_shoot
+  - sky_shoot
+  - sky
+  - gold_shoot
+  - red_hurt
+  - mint_hurt
+  - pink_blink
+  - red_blink
+  - purple_hurt
+  - yellow_shoot
+  - pink_shoot
+  - chiro_shoot
+  - king_hurt
+  - king_shoot
+  - yellow_hurt
+  - pink_hurt
+  - chiro
+  - black_blink
+  m_RenderDataMap: {}
+  m_Tag: Chickens
+  m_IsVariant: 0
