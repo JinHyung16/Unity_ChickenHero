@@ -6,11 +6,6 @@ using HughUtility;
 
 public class DataManager : Singleton<DataManager>
 {
-    /// <summary>
-    /// PlayerPrefs을 이용해 OffLine일 때 사용할 Local Data
-    /// User의 레벨, 골드량만을 저장해두고 Server연동되면 동기화 할 목적도 포함
-    /// </summary>
-
     private void Start()
     {
         ReadShopCSVData();
@@ -80,10 +75,6 @@ public class DataManager : Singleton<DataManager>
     #endregion
 
     #region PlayerPrefs Control Function
-    /// <summary>
-    /// 로컬 PlayerPrefs초기화 시 사용할 함수
-    /// 로그인 되어있다면 서버의 데이터도 지워준다.
-    /// </summary>
     public void ClearAllUserInfo()
     {
         if (GameServer.GetInstance.GetIsServerConnect())
@@ -97,12 +88,6 @@ public class DataManager : Singleton<DataManager>
 #endif
     }
 
-    /// <summary>
-    /// PlayerPrefs에 해당 유저 정보가 저장되어 있는지 확인한다.
-    /// 모든 key에는 User의 이름이 포함되어 있어서 이름 하나만으로 확인
-    /// </summary>
-    /// <param name="name"> 유저의 Nick Name을 받는다 </param>
-    /// <returns> PlayerPrefs에 해당 Nick Name이 있으면 true를 없으면 false를 리턴</returns>
     public bool CheckForUserInfo(string name)
     {
         if (string.IsNullOrEmpty(PlayerPrefs.GetString(name)))
@@ -118,7 +103,6 @@ public class DataManager : Singleton<DataManager>
 
     #region CSV Shop Data Contorller Functions
 
-    //게임 시작시 최초로 현재 업그레이드 코스트가 어딘지 가져올때 사용
     public int PickCost { get; private set; }
 
     private Dictionary<string, int> UpgradeCostDictionary = new Dictionary<string, int>();
@@ -141,12 +125,6 @@ public class DataManager : Singleton<DataManager>
         }
     }
 
-    /// <summary>
-    /// level을 10으로 나눠 몫을 통해 구간 파악
-    /// 0이면 1~10, 1이면 11~20 etc...
-    /// </summary>
-    /// <param name="level"> 현재 유저의 업그레이드 레벨을 받는다</param>
-    /// <returns>해당 업그레이드 구간에 맞는 업그레이드 비용을 리턴</returns>
     public int GetUpgradeCost(string level)
     {
         int upgradeCost = UpgradeCostDictionary["1"];

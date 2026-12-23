@@ -8,10 +8,8 @@ public class PlayerDataController : MonoBehaviour
 {
     [SerializeField] private ChickenData chickenData;
 
-    //player died event when use multiplay
     public PlayerDieEvent playerDieEvent;
 
-    //chicken data 관련 바인딩할 변수
     private SpriteRenderer spriteRenderer;
     private int playerHP;
 
@@ -45,9 +43,6 @@ public class PlayerDataController : MonoBehaviour
     }
 
 
-    /// <summary>
-    /// OnEnable시 OnEnable에서 수행할 데이터 초기화 부분
-    /// </summary>
     private void InitChickenData()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();

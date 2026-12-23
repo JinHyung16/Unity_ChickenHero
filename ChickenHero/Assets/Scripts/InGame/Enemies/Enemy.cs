@@ -12,18 +12,14 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Rigidbody2D rigid2D;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
-    //enemy move
     private Vector2 direction;
     [SerializeField] private float moveSpeed;
 
-    //object pooy
-    private IObjectPool<Enemy> ManageEnemyPool; //�⺻ enemy�����ϴ� pool
+    private IObjectPool<Enemy> ManageEnemyPool;
     private bool isPoolRelease = false;
 
-    //Enemy HP ����
     private int enemyHP;
 
-    //UniTask ����
     private CancellationTokenSource tokenSource;
 
     private void OnEnable()
@@ -91,10 +87,6 @@ public class Enemy : MonoBehaviour
     }
 
 
-    /// <summary>
-    /// Egg.cs���� Enemy�� �浹�� ȣ���Ѵ�.
-    /// </summary>
-    /// <param name="damage"></param>
     private void DamagedToEgg(int damage)
     {
         this.enemyHP -= damage;
@@ -114,10 +106,6 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Enemy ���� ��, ���� ������ �ڵ����� Ư�� �ð� ���� �� ������� ���ִ� �Լ�
-    /// ������鼭 Player�� ������. ���� Player���� �������� �ִ� �Լ��� ȣ������� �Ѵ�
-    /// </summary>
     private async UniTaskVoid AutoDespawnEnemy()
     {
         await UniTask.Delay(TimeSpan.FromSeconds(15.0f), cancellationToken: tokenSource.Token);
@@ -132,17 +120,11 @@ public class Enemy : MonoBehaviour
         DestroyEnemy();
     }
 
-    /// <summary>
-    /// Direction �������� FixedUpdate���� ����Ǵ� ������ �Լ�
-    /// </summary>
     private void EnemyAutoMovement()
     {
         rigid2D.linearVelocity = direction * moveSpeed;
     }
 
-    /// <summary>
-    /// UniTask Coroutine�� �����ϴ� ������ ���� �ٲٴ� �Լ�
-    /// </summary>
     private async UniTaskVoid TinkMoveDirection()
     {
         while (true)
@@ -156,21 +138,11 @@ public class Enemy : MonoBehaviour
     }
 
     #region Object Pool Function
-    /// <summary>
-    /// EnemySpawer���� ������ Enemy ����
-    /// �ش� Enemy Object�� ������ ���� Pool�� �˰� �־�� �Ѵ�
-    /// </summary>
-    /// <param name="pool"></param>
     public void SetManagePool(IObjectPool<Enemy> pool)
     {
         ManageEnemyPool = pool;
     }
 
-    /// <summary>
-    /// ������ Enemy Object�� pool�� ��ȯ�Ѵ�.
-    /// GameManager�� LocalUser ������ Update ���ش�.
-    /// GameManager�� ������ Update�϶�� ��ȣ�� �ش�.
-    /// </summary>
     private void DestroyEnemy()
     {
         if (!isPoolRelease)

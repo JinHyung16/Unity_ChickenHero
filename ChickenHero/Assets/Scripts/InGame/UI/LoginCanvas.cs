@@ -20,10 +20,6 @@ public class LoginCanvas : MonoBehaviour
         SceneController.GetInstance.GoToScene("Lobby").Forget();
     }
 
-    /// <summary>
-    /// Server 연결이 안되어 있을 경우를 가정하여 만든 함수
-    /// Login성공시, OffLine Play시 PlayerPrefs에 데이터를 저장할지 판별해서 저장한다.
-    /// </summary>
     private void UserInfoSetting()
     {
         DataManager.GetInstance.Name = "Player_Hero";

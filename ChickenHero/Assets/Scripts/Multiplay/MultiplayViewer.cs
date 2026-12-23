@@ -19,7 +19,6 @@ public class MultiplayViewer : MonoBehaviour
     private int localScore = 0;
     private int remoteScore = 0;
 
-    //Camera Shake관련 바인딩
     private CameraShake cameraShake;
 
     private void Start()
@@ -28,9 +27,6 @@ public class MultiplayViewer : MonoBehaviour
     }
 
 
-    /// <summary>
-    /// 초기 MultiPlay Scene UI 설정
-    /// </summary>
     private void InitMultiPlayCanvas()
     {
         localScore = 0;
@@ -43,9 +39,6 @@ public class MultiplayViewer : MonoBehaviour
         cameraShake = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<CameraShake>();
     }
 
-    /// <summary>
-    /// Score Update해서 UI로 화면에 보여준다
-    /// </summary>
     private void DisplayUpdate()
     {
         localHPText.text = "HP: " + localHP.ToString();
@@ -53,10 +46,6 @@ public class MultiplayViewer : MonoBehaviour
     }
 
     #region Exit Button - Multiplay Scene
-    /// <summary>
-    /// Exit Yes Button 을 누르면 다시 로그인 화면으로 보낸다.
-    /// 이때, 게임하면서 모았던 골드나 이름은 저장되지 않는다.
-    /// </summary>
     public async void ExitMultiplayGame()
     {
         await MatchManager.GetInstance.QuickMatch();
@@ -68,7 +57,6 @@ public class MultiplayViewer : MonoBehaviour
     private void SendLocalScoreToServer()
     {
         string jsonData = MatchDataJson.Score(this.localScore);
-        //await MatchManager.GetInstance.SendMatchStateAsync(OpCodes.Score, jsonData);
         MatchManager.GetInstance.SendMatchState(OpCodes.Score, jsonData);
     }
     public void UpdateHPText(int playerHP)

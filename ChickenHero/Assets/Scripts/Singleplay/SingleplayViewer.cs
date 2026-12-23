@@ -8,18 +8,14 @@ using System.Threading;
 
 public class SingleplayViewer : MonoBehaviour
 {
-    //UI관련
     [SerializeField] private TMP_Text playerScoreTxt;
     [SerializeField] private TMP_Text playerHPTxt;
     [SerializeField] private TMP_Text stageInfoTxt;
 
-    //StageClear UI관련
     [SerializeField] private GameObject stageClearPanel;
 
-    //타격 효과 UI 관련
     [SerializeField] private GameObject bloodEffectPanel;
 
-    //ResultPanel UI 관련
     [SerializeField] private GameObject resultPanel;
     [SerializeField] private TMP_Text resultStageTxt;
     [SerializeField] private TMP_Text resultScoreTxt;
@@ -29,7 +25,6 @@ public class SingleplayViewer : MonoBehaviour
     private int playerScore = 0;
     private int curStage = 1;
 
-    //Camera Shake관련 바인딩
     private CameraShake cameraShake;
 
     private void Start()
@@ -37,9 +32,6 @@ public class SingleplayViewer : MonoBehaviour
         InitSinglePlayCanvas();
     }
 
-    /// <summary>
-    /// 초기 SinglePlay Scene에서의 UI 세팅
-    /// </summary>
     private void InitSinglePlayCanvas()
     {
         GameManager.GetInstance.GameStart();
@@ -60,10 +52,6 @@ public class SingleplayViewer : MonoBehaviour
         playerHPTxt.text = "HP: " + playerHp.ToString();
         playerScoreTxt.text = "점수: " + playerScore.ToString();
     }
-    /// <summary>
-    /// Exit Yes Button 을 누르면 다시 로그인 화면으로 보낸다.
-    /// 이때, 게임하면서 모았던 골드나 이름은 저장되지 않는다.
-    /// </summary>
     public void ExitSingleGame()
     {
         GameManager.GetInstance.GameEnd();
@@ -95,10 +83,6 @@ public class SingleplayViewer : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Stage Clear시 Stage Up UI를 잠깐 보여주고 닫게 한다.
-    /// </summary>
-    /// <returns> UniTaskVoid를 콜백한다 </returns>
     private async UniTaskVoid OpenStageClearPanel()
     {
         stageClearPanel.SetActive(true);
@@ -107,12 +91,6 @@ public class SingleplayViewer : MonoBehaviour
         stageClearPanel.SetActive(false);
     }
 
-    /// <summary>
-    /// Game을 나가거나, Stage를 다 클리어 했을때 게임 결과를 보여준다.
-    /// </summary>
-    /// <param name="stage">최종 클리어한 stage</param>
-    /// <param name="score">최종 획득함 점수</param>
-    /// <param name="gold">최종 획득한 골드량</param>
     public void ResultGameText(int stage, int score, int gold)
     {
         resultStageTxt.text = "클리어 단계: " + stage.ToString();
@@ -139,10 +117,6 @@ public class SingleplayViewer : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// GetDamaged()에서 호출하는 함수
-    /// </summary>
-    /// <returns> UniTaskVoid를 반환해서 콜백한다 </returns>
     private async UniTaskVoid BloodEffectTask()
     {
         bloodEffectPanel.SetActive(true);

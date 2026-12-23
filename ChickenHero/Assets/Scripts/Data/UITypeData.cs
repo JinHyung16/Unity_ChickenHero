@@ -8,10 +8,6 @@ namespace HughUI
     public class UITypeData
     {
     }
-    /// <summary>
-    /// 오로지 1개만 열려야 하는 Panel 모음
-    /// 즉, 해당 Panel이 열리면 나머지 Panel은 자동으로 닫히는 서로 독립적인 Panel 모음
-    /// </summary>
     public enum UIType
     {
         NonePanel = 0,

@@ -28,10 +28,6 @@ public class PowerCard : MonoBehaviour
         CancelInvoke("CardDespawn");
     }
 
-    /// <summary>
-    /// PowerCard를 RandomSelect에서 Instantiate시키면 OnEnable이 먼저 호출되는데
-    /// 그 때, 미리 바인딩할 값을 초기화 해둔다.
-    /// </summary>
     private void InitPowerCard()
     {
         rectTransfrom.sizeDelta = new Vector2(250f, 350f);
@@ -39,11 +35,6 @@ public class PowerCard : MonoBehaviour
         fadeTime = 0.2f;
     }
 
-    /// <summary>
-    /// RandomSelect에서 뽑은 PowerCard 오브젝트의 PowerCardData값을 넣어주어
-    /// 해당 값으로 이미지, power, 설명 등 값을 넣어준다.
-    /// </summary>
-    /// <param name="cardData"> RandomSelect에서 뽑은 PowerCardData</param>
     public void SetPowerCard(PowerCardData cardData)
     {
         descriptionTxt.text = "Power\n" + cardData.powerCardDescription;
@@ -54,9 +45,6 @@ public class PowerCard : MonoBehaviour
         RotateCard();
     }
 
-    /// <summary>
-    /// Card Open되면 FadeIn 효과 주기
-    /// </summary>
     private void RotateCard()
     {
         canvaseGroup.alpha = 0.0f;
@@ -67,10 +55,6 @@ public class PowerCard : MonoBehaviour
         Invoke("CardDespawn", 0.5f);
     }
 
-    /// <summary>
-    /// PowerCard가 다 보여진 후, SetActive만 꺼준다.
-    /// 왜냐면 RandomSelect.cs에서 Dictionary에 저장해두다가 ShopPanel꺼질 때 한번에 지울거기 때문
-    /// </summary>
     private void CardDespawn()
     {
         this.gameObject.SetActive(false);

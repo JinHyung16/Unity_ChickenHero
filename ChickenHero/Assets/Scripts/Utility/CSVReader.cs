@@ -15,16 +15,16 @@ namespace HughUtility
             var list = new List<Dictionary<string, string>>();
             TextAsset data = Resources.Load(file) as TextAsset;
 
-            var lines = Regex.Split(data.text, splite_read_line); // CSV파일의 작성되어 있는 모든 라인을 읽어 라인수를 저장한다.
+            var lines = Regex.Split(data.text, splite_read_line);
 
             if (lines.Length <= 1)
             {
                 return list;
             }
 
-            var header_colum = Regex.Split(lines[0], splite_read); // 맨 위 첫 줄을 읽는다.
+            var header_colum = Regex.Split(lines[0], splite_read);
 
-            for (var i = 1; i < lines.Length; i++) // header를 제외한 다음 줄부터 라인을 한줄씩 다 읽는다.
+            for (var i = 1; i < lines.Length; i++)
             {
                 var values = Regex.Split(lines[i], splite_read);
                 if (values.Length == 0 || values[0] == "")
@@ -32,9 +32,9 @@ namespace HughUtility
                     continue;
                 }
 
-                var body_colum = new Dictionary<string, string>(); // 각 라인의 해당하는 값들을 읽는다.
+                var body_colum = new Dictionary<string, string>();
 
-                for (var j = 0; j < header_colum.Length && j < values.Length; j++) //읽은 header만큼 읽는다
+                for (var j = 0; j < header_colum.Length && j < values.Length; j++)
                 {
                     string value = values[j];
                     value = value.TrimStart(TRIM_CHARS).TrimEnd(TRIM_CHARS).Replace("\\", "");

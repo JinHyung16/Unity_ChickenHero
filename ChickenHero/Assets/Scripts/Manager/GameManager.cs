@@ -8,7 +8,7 @@ using Cysharp.Threading.Tasks.Triggers;
 
 sealed class GameManager : Singleton<GameManager>, IDisposable
 {
-    public bool isSingleplay { get; set; } = false; //false로 default value 초기화
+    public bool isSingleplay { get; set; } = false;
 
     [SerializeField] private GameObject offLinePlayerPrefab;
     [SerializeField] private Vector3 playerSpawnPoint;
@@ -25,9 +25,6 @@ sealed class GameManager : Singleton<GameManager>, IDisposable
     }
 
     #region IDisposable Interface 구현
-    /// <summary>
-    /// offlinePlayer 파괴전 미리 할당 해제하고 파괴하기
-    /// </summary>
     public void Dispose()
     {
         Destroy(offlinePlayer);
@@ -35,9 +32,6 @@ sealed class GameManager : Singleton<GameManager>, IDisposable
     }
     #endregion
 
-    /// <summary>
-    /// OffLine일 땐 OffLinePlayer 생성만 따로 if문으로 처리해서 게임 시작했음을 알린다
-    /// </summary>
     public void GameStart()
     {
         if (isSingleplay)
@@ -51,9 +45,6 @@ sealed class GameManager : Singleton<GameManager>, IDisposable
         }
     }
 
-    /// <summary>
-    /// 중간에 Game을 나가지 않고 다 플레이 했을 경우 실행되는 함수
-    /// </summary>
     public void GameEnd()
     {
         EnemySpawnManager.GetInstance.StopEnemySpawnerPooling();
@@ -63,7 +54,6 @@ sealed class GameManager : Singleton<GameManager>, IDisposable
 
             SingleplayPresenter.GetInstance.UpdateGameResultWhenEnd();
 
-            //off-line player를 지운다.
             Dispose();
         }
         else

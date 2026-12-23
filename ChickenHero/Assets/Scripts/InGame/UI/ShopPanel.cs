@@ -6,13 +6,13 @@ using HughUtility.Observer;
 
 public class ShopPanel : MonoBehaviour
 {
-    [SerializeField] private TMP_Text upgradePowerLevelTxt; //현재 power 단계 보여주는 text
-    [SerializeField] private TMP_Text goldTxt; //업그레이드시 필요한 골드량 보여주는 text
+    [SerializeField] private TMP_Text upgradePowerLevelTxt;
+    [SerializeField] private TMP_Text goldTxt;
 
     [SerializeField] private int upgradePowerLevel = 1;
-    [SerializeField] private int upgradeGold = 0; //업그레이드시 필요한 골드
+    [SerializeField] private int upgradeGold = 0;
 
-    private int ownUpgradePower; //본인이 upgrade한 단계 저장한 값 담기
+    private int ownUpgradePower;
 
     private void OnEnable()
     {
@@ -68,13 +68,8 @@ public class ShopPanel : MonoBehaviour
     #region Observer Pattern - ISubject interface 구현
 
     [SerializeField] private LobbyCanvas LobbyCanvasObserver;
-    private List<LobbyObserver> ObserverList = new List<LobbyObserver>(); //Objserver들 저장할 List
+    private List<LobbyObserver> ObserverList = new List<LobbyObserver>();
 
-    /// <summary>
-    /// Observer들을 Observer List에 저장해두는 함수
-    /// parameter에 따라 OnEable / OnDisable에 사용하는게 다르다
-    /// </summary>
-    /// <param name="register"> 등록 또는 해제여부를 판한다는 parameter </param>
     private void InitObserver(bool register)
     {
         if (register)

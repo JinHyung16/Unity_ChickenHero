@@ -15,26 +15,21 @@ public class PlayerNetworkRemoteSync : MonoBehaviour
 
     private void Start()
     {
-        //startTime = 0;
-        //GameServer.GetInstance.GetSocket().ReceivedMatchState += EnqueueOnReceivedMatchState;
     }
 
 
     private void EnqueueOnReceivedMatchState(IMatchState matchState)
     {
-        //mainThread.Enqueue(() => OnReceivedMatchState(matchState));
         UnityMainThreadDispatcher.GetInstance.Enqueue(() => OnReceivedMatchState(matchState));
     }
 
     private void OnReceivedMatchState(IMatchState matchState)
     {
-        // If the incoming data is not related to this remote player, ignore it and return early.
         if (matchState.UserPresence.SessionId != NetworkData.User.SessionId)
         {
             return;
         }
 
-        // Decide what to do based on the Operation Code of the incoming state data as defined in OpCodes.
         switch (matchState.OpCode)
         {
             case OpCodes.StartGame:

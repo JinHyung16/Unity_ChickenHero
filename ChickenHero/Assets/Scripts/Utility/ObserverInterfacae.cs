@@ -7,7 +7,6 @@ namespace HughUtility.Observer
     #region LobbyObserver
     public interface LobbyObserver
     {
-        //power card opoen Data 알려주기
         void UpdateOpenPowerCard(PowerCardData cardData);
         void UpdatePowerUp();
     }

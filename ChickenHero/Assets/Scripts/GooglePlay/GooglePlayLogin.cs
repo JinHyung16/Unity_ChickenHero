@@ -7,14 +7,12 @@ public class GooglePlayLogin : MonoBehaviour
 {
     [SerializeField] private TMP_Text loginText;
 
-    //시작하자마자 자동 GPGS 인증 진행
     private void Start()
     {
         PlayGamesPlatform.Activate();
         PlayGamesPlatform.Instance.Authenticate(OnSignIn);
     }
 
-    //로그인 버튼에 연결할 수동 로그인 (자동 로그인이 실패했을 때)
     public void GooglePlayGamesLogin()
     {
         if (PlayGamesPlatform.Instance.IsAuthenticated())
