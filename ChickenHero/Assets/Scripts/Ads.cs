@@ -6,13 +6,10 @@ using UnityEngine;
 public static class Ads
 {
     private const string LiveRewardedId = "ca-app-pub-8565031548250803/4594100405";
-    private const string LiveInterstitialId = "ca-app-pub-8565031548250803/6832095981";
 
     private static string RewardedId => Debug.isDebugBuild ? "ca-app-pub-3940256099942544/5224354917" : LiveRewardedId;
-    private static string InterstitialId => Debug.isDebugBuild ? "ca-app-pub-3940256099942544/1033173712" : LiveInterstitialId;
 
     private static RewardedAd rewarded;
-    private static InterstitialAd interstitial;
     private static bool ready, started;
     private static float nextLoad;
 
@@ -51,7 +48,6 @@ public static class Ads
         if (!ready || Time.realtimeSinceStartup < nextLoad) return;
         nextLoad = Time.realtimeSinceStartup + 10f;
         if (rewarded == null) RewardedAd.Load(RewardedId, new AdRequest(), (ad, error) => rewarded = ad);
-        if (interstitial == null && InterstitialId.Length > 0) InterstitialAd.Load(InterstitialId, new AdRequest(), (ad, error) => interstitial = ad);
     }
 
     public static void ShowReward(Action done)
@@ -64,14 +60,5 @@ public static class Ads
         ad.OnAdFullScreenContentClosed += close;
         ad.OnAdFullScreenContentFailed += error => close();
         ad.Show(_ => earned = true);
-    }
-
-    public static void ShowInterstitial()
-    {
-        var ad = interstitial;
-        if (ad == null || !ad.CanShowAd()) { Load(); return; }
-        interstitial = null;
-        ad.OnAdFullScreenContentClosed += () => { ad.Destroy(); nextLoad = 0f; Load(); };
-        ad.Show();
     }
 }

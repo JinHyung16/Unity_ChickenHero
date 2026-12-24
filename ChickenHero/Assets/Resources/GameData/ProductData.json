@@ -1,0 +1,7 @@
+{"rows":[
+{"Id":1,"ProductId":"remove_ads","Name":"광고 제거","Description":"광고 없이 보상 + 매 판 번개 축복","IconPath":"Art/ui_shop","Consumable":0,"GoldTimes":0,"Stamina":0,"Tickets":0,"Cores":0,"CoreGrade":0},
+{"Id":2,"ProductId":"gold_pack","Name":"골드 주머니","Description":"골드 {0}","IconPath":"Art/ui_pack_gold","Consumable":1,"GoldTimes":30,"Stamina":0,"Tickets":0,"Cores":0,"CoreGrade":0},
+{"Id":3,"ProductId":"energy_pack","Name":"번개 음료","Description":"행동력 60","IconPath":"Art/ui_pack_energy","Consumable":1,"GoldTimes":0,"Stamina":60,"Tickets":0,"Cores":0,"CoreGrade":0},
+{"Id":4,"ProductId":"ticket_pack","Name":"강화권 묶음","Description":"부위마다 10장","IconPath":"Art/ui_pack_ticket","Consumable":1,"GoldTimes":0,"Stamina":0,"Tickets":10,"Cores":0,"CoreGrade":0},
+{"Id":5,"ProductId":"core_pack","Name":"코어 상자","Description":"부위마다 희귀 코어 1개","IconPath":"Art/ui_pack_core","Consumable":1,"GoldTimes":0,"Stamina":0,"Tickets":0,"Cores":1,"CoreGrade":3}
+]}

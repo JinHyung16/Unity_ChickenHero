@@ -58,16 +58,20 @@ SpriteAtlas:
     - 21abc5c76d1f3d9408736274ffb072fd: 21300000
     - 0f39dfc78796a0243b24cbd666caa2cf: 21300000
     - 94c8de184877fd7409874aafdb0fcd0a: 21300000
+    - a858f998feeeb3b4c8a6bc30512256ef: 21300000
     - 4004335b005f8b94db52d0be1ecab931: 21300000
     - 3177190c4a0afd84ba0cac2bdbe754d6: 21300000
     - 657cd83c131ef3545bd380a5e9c99031: 21300000
     - d06bc47c8b84c77438566489bfc5b513: 21300000
+    - 84fbdd8c80a53c544b6f098324b70db5: 21300000
     - 9b5159fc4df3692408e7997e20b16e99: 21300000
     - 9d89a41d730aac9478c6f6fda846b0e7: 21300000
     - 66c4351da442d8f4c9c92e680f362e38: 21300000
+    - 650abd8d932322f4b9417ebf8acfa1e4: 21300000
     - 73045a1e51ca15d428a55f149e9b5a48: 21300000
     - e0c2e45ed97e17544a95e245f947c223: 21300000
     - 69129a9e3d7fb99489f4c98a48aafe27: 21300000
+    - 098465ce5ac200945947b46e65fe927a: 21300000
     - f74c934fc6326fb4fa7a3fb87a57aa06: 21300000
     - 470b458fccfc1ea41af950f53ee02b92: 21300000
     - 56e418af770b1fe43a9994ea1db6dfe6: 21300000
@@ -82,16 +86,20 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 21abc5c76d1f3d9408736274ffb072fd, type: 3}
   - {fileID: 21300000, guid: 0f39dfc78796a0243b24cbd666caa2cf, type: 3}
   - {fileID: 21300000, guid: 94c8de184877fd7409874aafdb0fcd0a, type: 3}
+  - {fileID: 21300000, guid: a858f998feeeb3b4c8a6bc30512256ef, type: 3}
   - {fileID: 21300000, guid: 4004335b005f8b94db52d0be1ecab931, type: 3}
   - {fileID: 21300000, guid: 3177190c4a0afd84ba0cac2bdbe754d6, type: 3}
   - {fileID: 21300000, guid: 657cd83c131ef3545bd380a5e9c99031, type: 3}
   - {fileID: 21300000, guid: d06bc47c8b84c77438566489bfc5b513, type: 3}
+  - {fileID: 21300000, guid: 84fbdd8c80a53c544b6f098324b70db5, type: 3}
   - {fileID: 21300000, guid: 9b5159fc4df3692408e7997e20b16e99, type: 3}
   - {fileID: 21300000, guid: 9d89a41d730aac9478c6f6fda846b0e7, type: 3}
   - {fileID: 21300000, guid: 66c4351da442d8f4c9c92e680f362e38, type: 3}
+  - {fileID: 21300000, guid: 650abd8d932322f4b9417ebf8acfa1e4, type: 3}
   - {fileID: 21300000, guid: 73045a1e51ca15d428a55f149e9b5a48, type: 3}
   - {fileID: 21300000, guid: e0c2e45ed97e17544a95e245f947c223, type: 3}
   - {fileID: 21300000, guid: 69129a9e3d7fb99489f4c98a48aafe27, type: 3}
+  - {fileID: 21300000, guid: 098465ce5ac200945947b46e65fe927a, type: 3}
   - {fileID: 21300000, guid: f74c934fc6326fb4fa7a3fb87a57aa06, type: 3}
   - {fileID: 21300000, guid: 470b458fccfc1ea41af950f53ee02b92, type: 3}
   - {fileID: 21300000, guid: 56e418af770b1fe43a9994ea1db6dfe6, type: 3}
@@ -105,16 +113,20 @@ SpriteAtlas:
   - ui_hero
   - ui_rect_frame
   - gear_beak
+  - ui_pack_energy
   - ui_mail
   - ui_fill
   - ui_guild
   - gear_goggles
+  - ui_pack_core
   - ui_rect_bg
   - gear_heart
   - gear_tail
+  - ui_pack_gold
   - ui_lobby
   - ui_energy
   - ui_dungeon
+  - ui_pack_ticket
   - ui_dot
   - gear_cape
   - gear_shell

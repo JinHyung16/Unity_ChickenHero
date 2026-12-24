@@ -4,16 +4,19 @@ using UnityEngine;
 
 public class Build
 {
-    public const int MaxSlots = 3, MaxLevel = 3;
+    public class Arm { public Data.Egg egg; public float rank, wait; }
+
+    public const int MaxSlots = 4, MaxLevel = 3;
     public const int ShotgunId = 6;
 
     public readonly Dictionary<int, int> levels = new Dictionary<int, int>();
     public readonly Dictionary<int, float> fused = new Dictionary<int, float>();
+    public readonly List<Arm> arms = new List<Arm>();
     public Data.Egg last;
     public Data.Egg lastCombo;
 
     public float damage, burn, freeze, splash, poison, knock;
-    public int shots, pierce, chain, sky;
+    public int shots, pierce, chain;
 
     public bool CanFuse(Data.Egg combo) => !fused.ContainsKey(combo.Id) && levels.ContainsKey(combo.FirstIngredientId) && levels.ContainsKey(combo.SecondIngredientId);
 
@@ -39,9 +42,18 @@ public class Build
         damage = 1f;
         burn = freeze = splash = poison = knock = 0f;
         shots = 1;
-        pierce = chain = sky = 0;
-        foreach (var pair in levels) Add(Data.Ingredients.Find(x => x.Id == pair.Key), pair.Value);
-        foreach (var pair in fused) Add(Data.Combos.Find(x => x.Id == pair.Key), pair.Value);
+        pierce = chain = 0;
+        foreach (var pair in fused) Equip(Data.Combos.Find(x => x.Id == pair.Key), pair.Value, pair.Value);
+        foreach (var pair in levels) Equip(Data.Ingredients.Find(x => x.Id == pair.Key), pair.Value, 1f + 0.5f * (pair.Value - 1));
+        arms.RemoveAll(a => a.egg.FirstIngredientId == 0 && !levels.ContainsKey(a.egg.Id));
+    }
+
+    private void Equip(Data.Egg egg, float power, float rank)
+    {
+        Add(egg, power);
+        var arm = arms.Find(a => a.egg == egg);
+        if (arm == null) arms.Add(arm = new Arm { egg = egg, wait = 0.6f });
+        arm.rank = rank;
     }
 
     private void Add(Data.Egg e, float power)
@@ -55,7 +67,6 @@ public class Build
         pierce += Mathf.RoundToInt(e.Pierce * power);
         poison += e.Poison * power;
         knock += e.Knock * power;
-        sky += Mathf.RoundToInt(e.Sky * power);
     }
 
     public List<Data.Egg> Offer(int count)
@@ -94,6 +105,7 @@ public class Build
             Debug.Assert(build.CanFuse(c) && build.Offer(3)[0] != null, $"{c.Id}: 조합이 가능해야 한다");
             build.Pick(c);
             Debug.Assert(build.levels.Count == 0 && build.fused.ContainsKey(c.Id), $"{c.Id}: 합치면 재료 칸이 비어야 한다");
+            Debug.Assert(build.arms.Count == 1 && build.arms[0].egg == c, $"{c.Id}: 합치면 조합 스킬만 남아야 한다");
         }
     }
 }

@@ -9,6 +9,7 @@ public class BattleHud : MonoBehaviour
     public GameObject bossBar;
     public Image bossFill;
     public LabelButton pause;
+    public Image[] skills, covers;
     [SerializeField] private TMP_Text hearts;
 
     private int shownLeft = -1, shownTotal;

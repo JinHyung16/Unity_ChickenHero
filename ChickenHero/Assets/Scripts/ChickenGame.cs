@@ -10,7 +10,7 @@ public partial class ChickenGame : MonoBehaviour
 
     public enum State { Title, Story, Farm, Shop, Hero, Dungeon, Battle, Cards, Paused, Revive, Result, Ending }
 
-    private class Body { public Transform t; public SpriteRenderer sr; public float hp, maxHp, speed, reach, flash, burn, burnTime, slow, slowTime, drift, poison, poisonTime, venom, phase; public int style; public int pierce, gold; public Body lastHit; public bool boss, immune; public Puppet puppet; public float ember; }
+    private class Body { public Transform t; public SpriteRenderer sr; public float hp, maxHp, speed, reach, flash, burn, burnTime, slow, slowTime, drift, poison, poisonTime, venom, phase, pushed; public int style; public int pierce, gold; public Body lastHit; public bool boss, immune; public Puppet puppet; public float ember; }
 
     private readonly List<Body> shots = new List<Body>();
     private readonly List<Body> foes = new List<Body>();
@@ -30,16 +30,19 @@ public partial class ChickenGame : MonoBehaviour
     private Transform player;
     private SpriteRenderer backdrop;
     private AudioSource audioSource;
-    private AudioClip popClip, pickClip, hurtClip;
+    private AudioClip popClip, pickClip, hurtClip, boomClip;
     private Camera cam;
     private Sprite egg;
-    private float halfW, halfH, fireTimer, spawnTimer, dragX, damage, interval, popCooldown;
+    private float halfW, halfH, fireTimer, spawnTimer, dragX, damage, interval, haste, popCooldown;
     private int life, maxLife, stage, wave, toSpawn, earned, selectedStage;
     private bool won, revived, blessed, doubled;
-    private float skyTimer, banner, refreshIn;
+    private float banner, refreshIn, linger;
+    private bool bonus;
+    private Body carrier;
+    private SpriteRenderer crate;
     private string bannerText = "";
     private int tab;
-    private readonly List<LabelButton> chickenCells = new List<LabelButton>(), decorCells = new List<LabelButton>();
+    private readonly List<LabelButton> chickenCells = new List<LabelButton>(), decorCells = new List<LabelButton>(), packCells = new List<LabelButton>();
     private Puppet chick;
     private SpriteRenderer hen;
     private Iap iap;
@@ -66,8 +69,11 @@ public partial class ChickenGame : MonoBehaviour
         popClip = Tone(520f, 0.06f);
         pickClip = Tone(880f, 0.15f);
         hurtClip = Tone(140f, 0.2f);
+        boomClip = Crack(0.22f);
         crackClip = Crack(0.07f);
 
+        crate = Make(Art.Get("fx_crate"), 0.8f, Vector3.zero, 3);
+        crate.gameObject.SetActive(false);
         chick = Puppet.Make(Vector3.zero, 2);
         hen = chick.sr;
         player = chick.transform;
@@ -76,12 +82,9 @@ public partial class ChickenGame : MonoBehaviour
         selectedStage = save.stage;
         ApplyLeader();
         BindUI();
-        iap = new Iap(DeliverRemoveAds);
-        if (Release.Monetized)
-        {
-            iap.Connect();
-            Ads.Init();
-        }
+        iap = new Iap(DeliverProduct);
+        if (Release.Selling) iap.Connect();
+        if (Release.Monetized) Ads.Init();
         if (!Application.isEditor)
         {
             PlayGamesPlatform.Activate();
@@ -170,8 +173,8 @@ public partial class ChickenGame : MonoBehaviour
         Time.timeScale = next == State.Cards || next == State.Paused || next == State.Revive ? 0f : 1f;
         bool inFarm = next == State.Title || next == State.Story || next == State.Farm || Menu(next) || next == State.Ending;
         player.gameObject.SetActive(!Menu(next));
-        SetBackdrop(inFarm ? "farmbg" : "battlebg");
-        if (!inFarm && stage >= 1) backdrop.color *= Color.Lerp(Color.white, Hex(dungeon != null ? dungeon.TintHex : Data.Stages[stage - 1].TintHex), 0.55f);
+        SetBackdrop(inFarm ? "farmbg" : dungeon != null || stage < 1 ? "battlebg" : Data.Stages[stage - 1].BackArt);
+        if (!inFarm && dungeon != null) backdrop.color *= Color.Lerp(Color.white, Hex(dungeon.TintHex), 0.55f);
         if (inFarm)
         {
             ClearBattle();
@@ -212,12 +215,12 @@ public partial class ChickenGame : MonoBehaviour
             walkers.Add(friend);
         }
 
-        var home = Make(Art.Get("house"), 1.4f + save.house * 0.25f, new Vector3(-halfW * 0.45f, 1.6f), 0);
+        var home = Make(Art.Get("house"), 1.4f + 2.5f * save.house / Economy.MaxLevel, new Vector3(-halfW * 0.45f, 1.6f), 0);
         farmProps.Add(home.gameObject);
 
-        farmProps.Add(Make(Art.Get("feeder"), 0.5f + save.feeder * 0.12f, new Vector3(halfW * 0.45f, 1.1f), 0).gameObject);
+        farmProps.Add(Make(Art.Get("feeder"), 0.5f + 1.2f * save.feeder / Economy.MaxLevel, new Vector3(halfW * 0.45f, 1.1f), 0).gameObject);
 
-        for (int i = 0; i < save.nest * 2; i++)
+        for (int i = 0; i < Mathf.CeilToInt(20f * save.nest / Economy.MaxLevel); i++)
             farmProps.Add(Make(egg, 0.45f, new Vector3(-halfW + 0.4f + (i % 6) * 0.32f, -0.35f - (i / 6) * 0.4f), 1).gameObject);
     }
 
@@ -231,6 +234,7 @@ public partial class ChickenGame : MonoBehaviour
         Economy.Store(save);
         stage = selectedStage;
         dungeon = null;
+        cardsLeft = Data.Int(ConstantType.StartCards);
         ResetBattle();
         var st = Data.Stages[stage - 1];
         Banner($"{st.BossName}: \"{st.Taunt}\"", 3f);
@@ -244,13 +248,14 @@ public partial class ChickenGame : MonoBehaviour
         criticalDamage = Gear.BaseCriticalDamage + Gear.Stat(save, GearStat.CriticalDamage);
         bossDamage = 1f + Gear.Stat(save, GearStat.BossDamage);
         doubled = false;
-        skyTimer = 1.5f;
         cheer = 0f;
         revived = false;
         interval = Economy.FireInterval(save.feeder) / (1f + Gear.Stat(save, GearStat.Speed));
+        haste = Mathf.Sqrt(Economy.FireInterval(1) / interval);
         build = new Build();
         life = maxLife = 3 + Mathf.FloorToInt(Gear.Stat(save, GearStat.Life) + 0.001f);
         wave = toSpawn = 0;
+        bonus = false;
         loot = "";
         earned = 0;
         won = false;
@@ -264,8 +269,9 @@ public partial class ChickenGame : MonoBehaviour
     private void NextWave()
     {
         wave++;
-        toSpawn = Economy.WaveSize(wave);
+        toSpawn = Mathf.RoundToInt(Economy.WaveSize(wave) * styleCount[Data.Stages[stage - 1].Style]);
         spawnTimer = 0.5f;
+        linger = 0f;
         GoTo(State.Battle);
     }
 
@@ -273,6 +279,9 @@ public partial class ChickenGame : MonoBehaviour
     {
         foreach (var b in shots) Retire(b);
         foreach (var b in foes) b.puppet.Release();
+        ClearSkills();
+        carrier = null;
+        crate.gameObject.SetActive(false);
         fx.Clear();
         shots.Clear();
         foes.Clear();
@@ -295,7 +304,6 @@ public partial class ChickenGame : MonoBehaviour
             selectedStage = save.stage;
         }
         save.gold += earned;
-        save.battlesSinceAd++;
         Economy.Store(save);
         ClearBattle();
         GoTo(State.Result);
@@ -330,14 +338,17 @@ public partial class ChickenGame : MonoBehaviour
         Move();
         if (cheer <= 0f) Fire();
         SpawnEnemies();
-        SkyStrike();
+        StepSkills();
         StepShots();
         StepBurn();
         StepFoes();
 
         if (dungeon != null) { StepDungeon(); return; }
-        if (state != State.Battle || toSpawn > 0 || foes.Count > 0) return;
-        if (wave >= Data.Int(ConstantType.WavesPerStage))
+        if (state == State.Battle) CarryCrate();
+        if (state != State.Battle || toSpawn > 0) return;
+        linger += Time.deltaTime;
+        if (foes.Count > 0 && (linger < 12f || wave >= Data.Stages[stage - 1].Waves)) return;
+        if (wave >= Data.Stages[stage - 1].Waves)
         {
             if (cheer <= 0f)
             {
@@ -421,10 +432,12 @@ public partial class ChickenGame : MonoBehaviour
         hen.enabled = hurtTime <= 0f || (int)(hurtTime * 12f) % 2 == 0;
     }
 
+    private static readonly string[] flyers = { "hawk", "owl", "bat", "crow", "ghost" };
+
     private Puppet MakeFoe(string artPath, float height, Vector3 at, int order, bool boss)
     {
         var puppet = Puppet.Make(at, order);
-        puppet.gait = artPath.EndsWith("hawk") || artPath.EndsWith("owl") ? Puppet.Gait.Fly
+        puppet.gait = System.Array.Exists(flyers, artPath.EndsWith) ? Puppet.Gait.Fly
             : artPath.EndsWith("snake") || artPath.EndsWith("slime") ? Puppet.Gait.Slide : Puppet.Gait.Walk;
         puppet.Dress(artPath, height);
         if (!boss) return puppet;
@@ -433,30 +446,59 @@ public partial class ChickenGame : MonoBehaviour
         return puppet;
     }
 
+    private static readonly float[] styleCount = { 1f, 1f, 1f, 1.6f, 0.7f }, styleHp = { 1f, 1f, 0.8f, 0.6f, 1.2f }, styleSpeed = { 1f, 1f, 1.25f, 1f, 0.95f };
+
     private void SpawnEnemies()
     {
-        spawnTimer -= Time.deltaTime;
-        if (toSpawn <= 0 || spawnTimer > 0f) return;
-        spawnTimer = Mathf.Max(0.35f, 1.1f - wave * 0.07f);
-        toSpawn--;
-
-        bool boss = wave == Data.Int(ConstantType.WavesPerStage) && toSpawn == 0;
-        bool strong = !boss && wave > 1 && toSpawn % 6 == 0;
-        float height = boss ? 3.2f : strong ? 1.4f : 1f;
-        float x = boss ? 0f : Random.Range(-halfW + 0.6f, halfW - 0.6f);
-
+        if (dungeon != null) return;
         var st = Data.Stages[stage - 1];
-        if (boss) Banner($"{st.BossName} 등장!", 2.5f);
+        spawnTimer -= Time.deltaTime;
+        if (spawnTimer > 0f) return;
+        if (toSpawn <= 0)
+        {
+            if (st.Summon == 0 || !foes.Exists(f => f.boss)) return;
+            spawnTimer = 5f;
+            for (int i = 0; i < st.Summon; i++) Spawn(st, false, false);
+            return;
+        }
+        spawnTimer = Mathf.Max(0.2f, 0.75f - wave * 0.06f) / styleCount[st.Style];
+        toSpawn--;
+        bool boss = wave == st.Waves && toSpawn == 0;
+        if (boss) { Banner($"{st.BossName} 등장!", 2.5f); spawnTimer = 5f; }
+        var body = Spawn(st, boss, !boss && wave > 1 && toSpawn % 8 == 0);
+        if (wave % 2 != 0 || toSpawn != Economy.WaveSize(wave) / 2) return;
+        body.hp = body.maxHp *= 2f;
+        carrier = body;
+        crate.gameObject.SetActive(true);
+    }
+
+    private Body Spawn(Data.Stage st, bool boss, bool strong)
+    {
+        float height = boss ? Economy.IsChapterEnd(stage) ? 3.2f : 2.3f : strong ? 1.4f : 1f;
+        float x = boss ? 0f : Random.Range(-halfW + 0.6f, halfW - 0.6f);
         var puppet = MakeFoe(boss ? st.BossArt : strong ? st.StrongArt : st.MinionArt, height, new Vector3(x, halfH + height * 0.5f), 0, boss);
-        float hp = boss ? Economy.BossHp(stage) : Economy.EnemyHp(stage, wave) * (strong ? 4f : 1f);
-        foes.Add(new Body
+        float hp = boss ? Economy.BossHp(stage) : Economy.EnemyHp(stage, wave) * (strong ? 4f : 1f) * styleHp[st.Style];
+        var body = new Body
         {
             t = puppet.transform, sr = puppet.sr, puppet = puppet, hp = hp, maxHp = hp, boss = boss,
-            speed = (boss ? 0.35f : strong ? 0.8f : 1.3f + wave * 0.08f) * (st.Style == 2 && !boss ? 1.5f : 1f),
-            style = st.Style == 1 ? 1 : 0, phase = Random.value * 6.28f,
+            speed = boss ? 0.35f : (strong ? 0.8f : 1.3f + wave * 0.08f) * styleSpeed[st.Style],
+            style = st.Style, phase = Random.value * 6.28f,
             reach = height * 0.55f,
-            gold = Data.Stages[stage - 1].GoldPerKill * (boss ? 30 : strong ? 4 : 1),
-        });
+            gold = st.GoldPerKill * (boss ? 30 : strong ? 4 : 1),
+        };
+        foes.Add(body);
+        return body;
+    }
+
+    private void CarryCrate()
+    {
+        if (carrier == null) return;
+        if (foes.Contains(carrier)) { crate.transform.position = carrier.t.position + Vector3.up * (carrier.reach + 0.35f + Mathf.Sin(Time.time * 6f) * 0.05f); return; }
+        bonus = carrier.hp <= 0f;
+        crate.gameObject.SetActive(false);
+        if (bonus) { fx.Coins(crate.transform.position, 6, player); fx.Sparkle(crate.transform.position, 0.8f, 8); }
+        carrier = null;
+        if (bonus) ChooseEgg();
     }
 
     private void StepShots()
@@ -468,7 +510,7 @@ public partial class ChickenGame : MonoBehaviour
             s.t.Rotate(0f, 0f, -540f * Time.deltaTime);
             s.ember -= Time.deltaTime;
             if (s.ember <= 0f) { fx.Trail(s.t.position, build.last == null ? Color.white : Hex(build.last.ColorHex)); s.ember = 0.04f; }
-            bool gone = s.t.position.y > halfH + 0.5f || Mathf.Abs(s.t.position.x) > halfW + 0.5f;
+            bool gone = s.t.position.y > halfH - 0.7f || Mathf.Abs(s.t.position.x) > halfW + 0.5f;
 
             for (int j = foes.Count - 1; j >= 0 && !gone; j--)
             {
@@ -533,17 +575,17 @@ public partial class ChickenGame : MonoBehaviour
         else f.hp -= amount;
     }
 
-    private void Hurt(Body f, float amount, bool crit = false)
+    private void Hurt(Body f, float amount, bool crit = false, bool quiet = false)
     {
         Wound(f, amount);
-        fx.Number(f.t.position + Vector3.up * (f.reach * 0.6f), f.boss ? amount * bossDamage : amount, crit);
+        if (!quiet) fx.Number(f.t.position + Vector3.up * (f.reach * 0.6f), f.boss ? amount * bossDamage : amount, crit);
         f.puppet.Hurt();
         f.flash = 0.07f;
         if (!f.boss) f.t.position += Vector3.up * 0.06f;
         if (build.burn > 0f) { f.burn = damage * build.burn; f.burnTime = 2f; }
         if (build.poison > 0f) { f.poison = damage * build.poison; f.poisonTime = 3f; }
-        if (build.knock > 0f && !f.boss) f.t.position += Vector3.up * Mathf.Min(build.knock, halfH + 0.5f - f.t.position.y);
-        if (build.freeze > 0f) { f.slow = f.boss ? build.freeze * 0.5f : build.freeze; f.slowTime = 1.2f; }
+        if (build.knock > 0f && !f.boss && Time.time >= f.pushed) { f.pushed = Time.time + 2f; f.t.position += Vector3.up * Mathf.Min(build.knock, halfH + 0.5f - f.t.position.y); }
+        if (build.freeze > 0f) { f.slow = Mathf.Min(0.6f, build.freeze) * (f.boss ? 0.5f : 1f); f.slowTime = 1.2f; }
     }
 
     private void StepBurn()
@@ -566,27 +608,6 @@ public partial class ChickenGame : MonoBehaviour
             }
         }
         Bury();
-    }
-
-    private void SkyStrike()
-    {
-        if (build.sky <= 0) return;
-        skyTimer -= Time.deltaTime;
-        if (skyTimer > 0f) return;
-        skyTimer = Data.Const(ConstantType.SkyInterval);
-        alive.Clear();
-        foreach (var f in foes)
-            if (f.hp > 0f) alive.Add(f);
-        for (int n = 0; n < build.sky && alive.Count > 0; n++)
-        {
-            int i = Random.Range(0, alive.Count);
-            fx.Sky(alive[i].t.position);
-            Hurt(alive[i], damage * build.damage * 2.5f);
-            alive.RemoveAt(i);
-        }
-        fx.Flash(new Color(1f, 1f, 0.8f, 0.25f));
-        fx.Shake(0.12f, 0.15f);
-        audioSource.PlayOneShot(hurtClip);
     }
 
     private void Bury()
@@ -671,11 +692,18 @@ public partial class ChickenGame : MonoBehaviour
         build.Pick(choice);
         audioSource.PlayOneShot(pickClip);
         Picked();
+        if (choice.FirstIngredientId == 0) return;
+        Banner($"{choice.Name} 완성!", 1.6f);
+        fx.Sky(player.position);
+        fx.Flash(new Color(1f, 0.95f, 0.5f, 0.4f));
+        chick.Jump();
     }
 
     private void Picked()
     {
-        if (dungeon == null) NextWave();
+        if (bonus) { bonus = false; GoTo(State.Battle); }
+        else if (dungeon == null && (wave > 0 || --cardsLeft <= 0)) NextWave();
+        else if (dungeon == null) ChooseEgg();
         else if (--cardsLeft > 0 && offer.Count > 0) ChooseEgg();
         else { cardsLeft = 0; GoTo(State.Battle); }
     }
@@ -723,18 +751,6 @@ public partial class ChickenGame : MonoBehaviour
     {
         if (Free) give();
         else Ads.ShowReward(give);
-    }
-
-
-    private void LeaveResult()
-    {
-        if (!Free && save.battlesSinceAd >= Data.Int(ConstantType.InterstitialEvery))
-        {
-            save.battlesSinceAd = 0;
-            Economy.Store(save);
-            Ads.ShowInterstitial();
-        }
-        GoTo(State.Farm);
     }
 
     private void SetBackdrop(string id)
@@ -855,14 +871,25 @@ public partial class ChickenGame : MonoBehaviour
             cell.Clicked += () => BuyDecor(d);
             decorCells.Add(cell);
         }
+        foreach (var product in Data.Products)
+        {
+            var p = product;
+            if (p.Consumable == 0) continue;
+            var cell = Instantiate(shop.cellPrefab, shop.packGrid);
+            cell.Icon(Art.Get(p.IconPath));
+            cell.Tint(UiColor.Idle);
+            cell.Clicked += () => { if (iap.Price(p.ProductId) == null) ui.toast.Show("스토어 준비 중"); else iap.Buy(p.ProductId); };
+            packCells.Add(cell);
+        }
+        shop.packGrid.gameObject.SetActive(Release.Selling);
         shop.buyStamina.Clicked += BuyStamina;
         shop.adStamina.Clicked += () => Reward(() => { save.stamina += Data.Int(ConstantType.AdStaminaAmount); save.adStamina++; Economy.Store(save); });
         shop.adGold.Clicked += WatchForGold;
-        shop.removeAds.Clicked += () => { if (save.mails.Count > 0) OpenMail(); else iap.Buy(); };
+        shop.removeAds.Clicked += () => { if (save.mails.Contains(Economy.RemoveAds)) OpenMail(); else iap.Buy(Economy.RemoveAds); };
         foreach (var card in new[] { shop.buyStamina, shop.adStamina, shop.adGold }) card.Tint(UiColor.Idle);
         shop.removeAds.Tint(UiColor.Play);
-        shop.removeAds.gameObject.SetActive(Release.Monetized);
-        shop.storeStatus.gameObject.SetActive(Release.Monetized);
+        shop.removeAds.gameObject.SetActive(Release.Selling);
+        shop.storeStatus.gameObject.SetActive(Release.Selling);
         BindLobby();
 
         ui.hud.pause.Clicked += () => GoTo(State.Paused);
@@ -887,11 +914,11 @@ public partial class ChickenGame : MonoBehaviour
                 var choice = offer[i];
                 choices[i] = (CardLabel(choice), () => Pick(choice));
             }
-            ui.cards.Show("알 고르기", build.Summary(), choices);
+            ui.cards.Show(bonus ? "상자 보너스!" : "알 고르기", build.Summary(), choices);
             for (int i = 0; i < offer.Count; i++)
             {
                 bool combo = offer[i].FirstIngredientId != 0;
-                ui.cards.Button(i).Icon(Art.Get(combo ? offer[i].IconPath : "Art/egg"), combo ? Color.white : Hex(offer[i].ColorHex));
+                ui.cards.Button(i).Icon(Art.Get(combo ? offer[i].IconPath : offer[i].SkillArt));
                 ui.cards.Button(i).Tint(combo ? UiColor.Combo : UiColor.Idle);
             }
         }
@@ -907,13 +934,13 @@ public partial class ChickenGame : MonoBehaviour
         {
             bool ending = won && stage == Economy.MaxStage;
             var st = Data.Stages[stage - 1];
-            string heading = ending ? "농장을 지켜냈다!" : won ? $"{st.Name} 클리어" : $"웨이브 {wave}";
+            string heading = ending ? "농장을 지켜냈다!" : won ? $"{Economy.StageLabel(stage)} 클리어" : $"웨이브 {wave}";
             string line = won ? st.ClearLine : $"{st.BossName}: \"{st.Taunt}\"";
             string body = $"{line}\n\n{Pic("gold")}+{earned:N0}{(doubled ? " x2" : "")}{loot}" + (ending && !Economy.AllCollected(save) ? "\n닭을 모두 모아 보세요" : "");
             Economy.NewDay(save);
             bool canDouble = !doubled && earned > 0 && save.adDouble < Data.Int(ConstantType.AdDoubleDaily) && RewardReady;
-            if (canDouble) ui.popup.Show(heading, body, ($"{AdPic}{Pic("gold")}x2", DoubleGold), ("로비로", LeaveResult));
-            else ui.popup.Show(heading, body, ("로비로", LeaveResult));
+            if (canDouble) ui.popup.Show(heading, body, ($"{AdPic}{Pic("gold")}x2", DoubleGold), ("로비로", () => GoTo(State.Farm)));
+            else ui.popup.Show(heading, body, ("로비로", () => GoTo(State.Farm)));
         }
         else if (state == State.Ending)
             ui.popup.Show("농장 완성!", $"닭 {Data.Chickens.Count}마리를 모두 모았어요\n끝까지 플레이해 줘서 고마워요", ("농장 구경하기", () => GoTo(State.Farm)));
@@ -939,6 +966,14 @@ public partial class ChickenGame : MonoBehaviour
         foreach (var f in foes)
             if (f.boss && !f.immune) boss = f;
         ui.hud.bossBar.SetActive(boss != null);
+        for (int i = 0; i < ui.hud.skills.Length; i++)
+        {
+            var arm = i < build.arms.Count ? build.arms[i] : null;
+            ui.hud.skills[i].gameObject.SetActive(arm != null);
+            if (arm == null) continue;
+            ui.hud.skills[i].sprite = ui.hud.covers[i].sprite = Art.Get(arm.egg.FirstIngredientId == 0 ? arm.egg.SkillArt : arm.egg.IconPath);
+            ui.hud.covers[i].fillAmount = Mathf.Clamp01(arm.wait / arm.egg.Cooldown);
+        }
         if (boss != null) ui.hud.bossFill.fillAmount = Mathf.Clamp01(boss.hp / boss.maxHp);
     }
 
@@ -958,7 +993,7 @@ public partial class ChickenGame : MonoBehaviour
         else if (state == State.Dungeon) RefreshDungeons();
         else if (ui.hud.gameObject.activeSelf)
         {
-            ui.hud.info.text = banner > 0f ? $"<size=60%>{bannerText}</size>" : dungeon != null ? DungeonLine() : $"웨이브 {Mathf.Max(1, wave)}/{Data.Int(ConstantType.WavesPerStage)}";
+            ui.hud.info.text = banner > 0f ? $"<size=60%>{bannerText}</size>" : dungeon != null ? DungeonLine() : $"웨이브 {Mathf.Max(1, wave)}/{Data.Stages[stage - 1].Waves}";
             ui.hud.plate.sizeDelta = new Vector2(ui.hud.info.preferredWidth + 90f, ui.hud.info.preferredHeight + 26f);
             ui.hud.pause.gameObject.SetActive(state == State.Battle);
         }
@@ -976,7 +1011,7 @@ public partial class ChickenGame : MonoBehaviour
     private static string Gem(Data.Core core) => $"<sprite name=\"gem\" color={core.ColorHex}>";
     private string AdPic => Free ? "" : Pic("ad") + " ";
 
-    private int AdGoldAmount => Data.Int(ConstantType.AdGoldPerStage) * save.stage;
+    private int AdGoldAmount => Economy.AdGold(save);
 
     private void WatchForGold()
     {
@@ -1020,7 +1055,7 @@ public partial class ChickenGame : MonoBehaviour
         farm.next.Set(">", selectedStage < save.stage);
         farm.next.gameObject.SetActive(selectedStage < save.stage);
         var st = Data.Stages[selectedStage - 1];
-        farm.stage.text = $"<size=65%>스테이지 {selectedStage}</size>\n{st.Name}";
+        farm.stage.text = $"<size=65%>스테이지 {Economy.StageLabel(selectedStage)}</size>\n{st.Name}";
         farm.boss.sprite = Art.Get(st.BossArt);
         int battle = Data.Int(ConstantType.StaminaPerBattle);
         farm.sortie.Set(save.stamina >= battle ? $"출격!\n<size=60%>{Pic("energy")}{battle}</size>" : $"{Pic("energy")} 충전");
@@ -1062,9 +1097,16 @@ public partial class ChickenGame : MonoBehaviour
         int goldLeft = Data.Int(ConstantType.AdGoldDaily) - save.adGold;
         shop.adGold.Set($"+{AdGoldAmount:N0}", goldLeft > 0 && ready);
         shop.adGold.Price($"{AdPic}{goldLeft}/{Data.Int(ConstantType.AdGoldDaily)}", goldLeft > 0 && ready ? UiColor.Ad : UiColor.Off);
-        if (!Release.Monetized) return;
-        string price = iap.Price(), bless = $"{Pic("gear_beak")}+{Mathf.RoundToInt(Data.Const(ConstantType.BlessDamage) * 100)}%";
-        bool mail = save.mails.Count > 0;
+        if (!Release.Selling) return;
+        var packs = Data.Products.FindAll(p => p.Consumable == 1);
+        for (int i = 0; i < packCells.Count; i++)
+        {
+            string cost = iap.Price(packs[i].ProductId);
+            packCells[i].Set($"{packs[i].Name}\n<size=75%>{ProductLine(packs[i])}</size>");
+            packCells[i].Price(cost ?? "준비 중", cost != null ? UiColor.Play : UiColor.Off);
+        }
+        string price = iap.Price(Economy.RemoveAds), bless = $"{Pic("gear_beak")}+{Mathf.RoundToInt(Data.Const(ConstantType.BlessDamage) * 100)}%";
+        bool mail = save.mails.Contains(Economy.RemoveAds);
         shop.removeAds.Set(save.noAds ? "광고 제거 완료" : mail ? "우편함에서 받기" : $"광고 제거 + 매 판 {bless}\n{price ?? "스토어 준비 중"}", !save.noAds && (mail || price != null));
         shop.storeStatus.text = save.noAds || mail ? "" : iap.Status;
     }

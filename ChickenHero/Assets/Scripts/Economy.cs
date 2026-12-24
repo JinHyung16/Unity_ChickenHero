@@ -9,7 +9,7 @@ public static class Economy
     [Serializable]
     public class Save
     {
-        public int version = 1;
+        public int version = 2;
         public int revision;
         public string owner;
         public int gold;
@@ -23,18 +23,31 @@ public static class Economy
         public List<int> decorIds = new List<int>();
         public List<int> gearLevels = new List<int>(), tickets = new List<int>(), cores = new List<int>();
         public List<int> keysUsed = new List<int>(), adKeys = new List<int>(), bestTiers = new List<int>();
-        public List<string> mails = new List<string>();
-        public int adDay, adGold, adStamina, adDouble, adBless, battlesSinceAd;
+        public List<string> mails = new List<string>(), claimed = new List<string>();
+        public int adDay, adGold, adStamina, adDouble, adBless;
     }
 
     public static int MaxStage => Data.Stages.Count;
     public static int MaxLevel => Data.Int(ConstantType.MaxLevel);
     public static int UpgradeCost(int level) => Data.Int(ConstantType.UpgradeCost) * level * level;
     public static float Damage(int house) => 10f * (1f + 0.35f * (house - 1));
-    public static float FireInterval(int feeder) => 0.4f * Mathf.Pow(0.9f, feeder - 1);
-    public static int WaveSize(int wave) => 6 + wave * 3;
+    public static float FireInterval(int feeder) => 0.4f / (1f + 0.1f * (feeder - 1));
+    public static int WaveSize(int wave) => 8 + wave * 5;
     public static float EnemyHp(int stage, int wave) => Data.Const(ConstantType.EnemyHp) * Mathf.Pow(Data.Const(ConstantType.EnemyHpGrowth), wave - 1) * Data.Stages[stage - 1].HealthMultiplier;
-    public static float BossHp(int stage) => EnemyHp(stage, Data.Int(ConstantType.WavesPerStage)) * Data.Const(ConstantType.BossHpMultiplier);
+    public static float BossHp(int stage) => EnemyHp(stage, Data.Stages[stage - 1].Waves) * Data.Const(ConstantType.BossHpMultiplier) * (IsChapterEnd(stage) ? 1f : 0.6f);
+
+    public const int StagesPerChapter = 10;
+    public static int Chapter(int stage) => (stage - 1) / StagesPerChapter;
+    public static bool IsChapterEnd(int stage) => stage % StagesPerChapter == 0;
+    public static string StageLabel(int stage) => $"{Chapter(stage) + 1}-{(stage - 1) % StagesPerChapter + 1}";
+    public static int AdGold(Save save) => Data.Int(ConstantType.AdGoldPerStage) * save.stage;
+
+    public static void Upgrade(Save save)
+    {
+        if (save.version >= 2) return;
+        save.version = 2;
+        save.stage = Mathf.Min((save.stage - 1) * StagesPerChapter + 1, MaxStage);
+    }
 
     public static int IncomePerMinute(Save save)
     {
@@ -91,16 +104,35 @@ public static class Economy
         return save;
     }
 
-    public static bool Deliver(Save save, string product)
+    public static Data.Product Product(string mail) => Data.Products.Find(p => p.ProductId == mail.Split(':')[0]);
+
+    public static bool Deliver(Save save, string product, string order = "")
     {
-        if (save.noAds || save.mails.Contains(product)) return false;
-        save.mails.Add(product);
+        bool ads = product == RemoveAds;
+        string mail = ads ? product : $"{product}:{order}";
+        if (ads && save.noAds || Product(product) == null || save.mails.Contains(mail) || save.claimed.Contains(mail)) return false;
+        save.mails.Add(mail);
         return true;
     }
 
     public static void Claim(Save save)
     {
-        if (save.mails.Remove(RemoveAds)) save.noAds = true;
+        foreach (string mail in save.mails)
+        {
+            if (mail == RemoveAds) { save.noAds = true; continue; }
+            save.claimed.Add(mail);
+            var product = Product(mail);
+            if (product == null) continue;
+            save.gold += product.GoldTimes * AdGold(save);
+            save.stamina += product.Stamina;
+            for (int part = 0; part < Data.Equipments.Count; part++)
+            {
+                save.tickets[part] += product.Tickets;
+                for (int i = 0; i < product.Cores; i++) Gear.AddCore(save, part, product.CoreGrade);
+            }
+        }
+        save.mails.Clear();
+        if (save.claimed.Count > 30) save.claimed.RemoveRange(0, save.claimed.Count - 30);
     }
 
     public static void Store(Save save)
@@ -115,9 +147,13 @@ public static class Economy
     {
         var win = cloud != null && (local.owner != playerId || cloud.revision > local.revision) ? cloud : local;
         win.noAds = local.noAds || (cloud != null && cloud.noAds);
-        bool mail = local.mails.Contains(RemoveAds) || (cloud != null && cloud.mails.Contains(RemoveAds));
-        win.mails.Clear();
-        if (mail) Deliver(win, RemoveAds);
+        var lose = win == local ? cloud : local;
+        if (lose != null)
+        {
+            foreach (string mail in lose.claimed) if (!win.claimed.Contains(mail)) win.claimed.Add(mail);
+            foreach (string mail in lose.mails) if (!win.mails.Contains(mail)) win.mails.Add(mail);
+        }
+        win.mails.RemoveAll(mail => mail == RemoveAds ? win.noAds : win.claimed.Contains(mail));
         win.owner = playerId;
         Gear.Fill(win);
         return win;
@@ -145,6 +181,19 @@ public static class Economy
         Claim(ahead);
         Debug.Assert(ahead.noAds && ahead.mails.Count == 0 && !Deliver(ahead, RemoveAds), "받은 상품은 다시 오지 않는다");
         Debug.Assert(Merge(bought, ahead, "a").mails.Count == 0, "다른 기기에서 받은 우편은 사라진다");
+        Save rich = new Save { stamina = 5 }, other = new Save { revision = 9, owner = "a" };
+        Gear.Fill(rich);
+        foreach (var p in Data.Products) if (p.Consumable == 1) Debug.Assert(Deliver(rich, p.ProductId, "x") && !Deliver(rich, p.ProductId, "x") && Deliver(rich, p.ProductId, "y"), "같은 주문은 한 통, 다른 주문은 따로");
+        rich.owner = "a";
+        int waiting = rich.mails.Count;
+        Debug.Assert(Merge(rich, other, "a") == other && other.mails.Count == waiting, "합쳐도 산 상품은 남는다");
+        Claim(other);
+        Debug.Assert(other.mails.Count == 0 && other.gold > 0 && other.stamina > 0 && other.tickets[0] > 0 && Gear.CoreGrade(other, 0) > 0);
+        Debug.Assert(!Deliver(other, other.claimed[0].Split(':')[0], "x") && Merge(rich, other, "a").mails.Count == 0, "받은 주문은 다시 오지 않는다");
+        var old = JsonUtility.FromJson<Save>("{\"version\":1,\"stage\":4}");
+        Upgrade(old);
+        Upgrade(old);
+        Debug.Assert(old.stage == 31 && StageLabel(old.stage) == "4-1" && StageLabel(10) == "1-10", "옛 스테이지는 챕터가 된다");
         t.gold = 10;
         Debug.Assert(!Pay(t, 11) && Pay(t, 10) && t.gold == 0);
         Debug.Assert(OfflineGold(1000, 1600, 2) == 20 && OfflineGold(1000, 0, 3) == 0);

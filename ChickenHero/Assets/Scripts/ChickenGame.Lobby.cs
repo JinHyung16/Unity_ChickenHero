@@ -31,8 +31,8 @@ public partial class ChickenGame
 
         ui.top.mail.Clicked += OpenMail;
         ui.top.settings.Clicked += OpenSettings;
-        ui.top.mail.gameObject.SetActive(Release.Monetized);
-        ui.top.settings.gameObject.SetActive(Release.Monetized);
+        ui.top.mail.gameObject.SetActive(Release.Selling);
+        ui.top.settings.gameObject.SetActive(Release.Selling);
         ui.top.plus.Clicked += () => { tab = 2; GoTo(State.Shop); };
 
         var hero = ui.hero;
@@ -53,9 +53,9 @@ public partial class ChickenGame
         }
     }
 
-    private void DeliverRemoveAds()
+    private void DeliverProduct(string product, string order)
     {
-        if (!Economy.Deliver(save, Economy.RemoveAds)) return;
+        if (!Economy.Deliver(save, product, order)) return;
         Economy.Store(save);
         ui.toast.Show("우편 도착!");
     }
@@ -65,15 +65,17 @@ public partial class ChickenGame
         const string Notice = "<size=75%>상품이 없다면 설정 > 구매 복원</size>\n\n";
         (string, System.Action) close = ("닫기", Present);
         if (save.mails.Count == 0) ui.popup.Show("우편함", Notice + "비어 있어요", close);
-        else ui.popup.Show("우편함", Notice + "광고 제거\n<size=85%>광고 없이 보상 + 매 판 번개 축복</size>", ("받기", ClaimMail), close);
+        else ui.popup.Show("우편함", Notice + string.Join("\n", save.mails.ConvertAll(mail => { var p = Economy.Product(mail); return $"{p.Name}  <size=85%>{ProductLine(p)}</size>"; })), ("받기", ClaimMail), close);
     }
+
+    private string ProductLine(Data.Product p) => string.Format(p.Description, $"{p.GoldTimes * Economy.AdGold(save):N0}");
 
     private void ClaimMail()
     {
         Economy.Claim(save);
         Economy.Store(save);
         audioSource.PlayOneShot(pickClip);
-        ui.toast.Show("광고 제거 완료!");
+        ui.toast.Show("받았어요!");
         Present();
     }
 
@@ -176,7 +178,7 @@ public partial class ChickenGame
             card.Price(open ? $"{Pic("key")}{Gear.Keys(save, i)}/{d.DailyKeys}" : "잠김", open && Gear.Keys(save, i) > 0 ? UiColor.Spend : UiColor.Off);
             card.Set(open
                 ? $"{d.Name}\n<size=80%>{RewardPic(d)}   {Pic("trophy")}{save.bestTiers[i]}</size>"
-                : $"{d.Name}\n<size=80%>스테이지 {d.UnlockStage - 1} 클리어</size>");
+                : $"{d.Name}\n<size=80%>스테이지 {Economy.StageLabel(d.UnlockStage - 1)} 클리어</size>");
         }
     }
 
@@ -192,7 +194,7 @@ public partial class ChickenGame
     private void OpenDungeon(int index)
     {
         var d = Data.Dungeons[index];
-        if (!Gear.Unlocked(save, index)) { ui.toast.Show($"스테이지 {d.UnlockStage - 1} 클리어 필요"); return; }
+        if (!Gear.Unlocked(save, index)) { ui.toast.Show($"스테이지 {Economy.StageLabel(d.UnlockStage - 1)} 클리어 필요"); return; }
         int best = save.bestTiers[index], keys = Gear.Keys(save, index);
         string body = $"{d.Description}\n\n{Pic("key")}{keys}{(best > 0 ? $"   {Pic("trophy")}{best}" : "")}";
         (string, System.Action) close = ("닫기", Present);
@@ -222,7 +224,7 @@ public partial class ChickenGame
 
     private void SpawnImmune()
     {
-        string art = IsDungeon(DungeonKind.Gold) ? dungeon.IconPath : Data.Stages[Weekday % Data.Stages.Count].BossArt;
+        string art = IsDungeon(DungeonKind.Gold) ? dungeon.IconPath : Data.Stages[(Weekday + 1) * Economy.StagesPerChapter - 1].BossArt;
         var puppet = MakeFoe(art, 3.2f, new Vector3(0f, halfH - 3.2f), 0, true);
         puppet.gait = Puppet.Gait.Stand;
         foes.Add(new Body { t = puppet.transform, sr = puppet.sr, puppet = puppet, hp = 1f, maxHp = 1f, boss = true, immune = true, reach = 1.5f });

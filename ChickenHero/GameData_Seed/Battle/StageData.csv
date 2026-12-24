@@ -1,11 +1,102 @@
-Id,HealthMultiplier,GoldPerKill,ClearBonus,Name,BossName,Taunt,ClearLine,MinionArt,StrongArt,BossArt,TintHex,Style
-int!,float!,int!,int!,string!,string!,string!,string!,string!,string!,string!,string!,int
-1,1,1,150,여우 숲,여우 대장 폭스,오늘 저녁은 치킨이다!,폭스는 꼬리를 말고 도망쳤다. 번개 맞은 닭은 만만치 않다!,Art/fox,Art/fox,Art/fox,#FFFFFF,0
-2,1.45,2,300,너구리 굴,너구리 두목 밴디,꼬꼬댁 소리만 들어도 군침이 돈다니까!,밴디의 소굴이 무너졌다. 알 도둑은 이제 없다!,Art/raccoon,Art/fox,Art/raccoon,#FFD9B0,2
-3,2.1,3,450,뱀 늪,독사 시스,쉬이익... 알부터 삼켜 주마,시스는 꽁무니를 빼며 늪으로 숨었다,Art/snake,Art/raccoon,Art/snake,#BFFFC8,1
-4,3.6,4,600,매 절벽,매 장군 호크,하늘은 내 구역이다!,호크의 날개가 번개에 그을렸다. 하늘도 닭의 것!,Art/hawk,Art/snake,Art/hawk,#CFE4FF,2
-5,6,5,750,곰의 산,곰 대왕 베어,내 배고픔은 끝이 없다!!,베어마저 쓰러졌다! 이제 농장은 안전하다!,Art/wolf,Art/hawk,Art/bear,#FFC4C4,1
-6,8.5,6,900,늑대 달밤,늑대 왕 파우,아우우~ 달빛 아래 닭죽이다!,파우의 왕관이 굴러떨어졌다. 달이 다시 환하다!,Art/wolf,Art/bear,Art/wolfking,#C9C4FF,2
-7,13,7,1050,악어 강,악어 사장 크로,입이 크면 알도 크게 먹지!,크로는 강물에 풍덩! 악어 눈물만 남았다.,Art/croc,Art/wolf,Art/croc,#B8F0E0,1
-8,18,8,1200,부엉이 밤숲,부엉이 박사 우르,누구냐... 후... 야식이냐?,우르가 눈을 질끈 감았다. 이제 밤도 안전하다!,Art/owl,Art/hawk,Art/owl,#B0A8E0,2
-9,26,9,1500,치킨 공장,치킨집 사장 프라이,튀김옷은 입혔다! 이제 너만 튀겨지면 돼!,프라이 사장의 가게가 폐업했다! 닭들은 이제 자유다!,Art/croc,Art/wolfking,Art/chef,#FFB070,1
+Id,HealthMultiplier,GoldPerKill,ClearBonus,Name,BossName,Taunt,ClearLine,MinionArt,StrongArt,BossArt,BackArt,Style,Waves,Summon
+int!,float!,int!,int!,string!,string!,string!,string!,string!,string!,string!,string!,int,int!,int
+1,1,1,140,여우 숲,여우 행동대장,닭 냄새가 솔솔 나는데?,여우가 꼬리를 말고 달아났다,Art/fox,Art/fox,Art/fox,Art/battlebg,0,5,0
+2,1.4,1,180,여우 숲,여우 행동대장,"꼬리 살랑, 이빨 번쩍!",숲이 다시 조용해졌다,Art/boar,Art/fox,Art/fox,Art/battlebg,0,5,0
+3,2.23,1,220,여우 숲,여우 행동대장,얌전히 바구니로 들어와!,바구니만 덩그러니 남았다,Art/fox,Art/boar,Art/fox,Art/battlebg,3,5,0
+4,2.94,1,260,여우 숲,여우 행동대장,닭 냄새가 솔솔 나는데?,여우가 꼬리를 말고 달아났다,Art/boar,Art/fox,Art/fox,Art/battlebg,1,5,0
+5,3.71,1,300,여우 숲,여우 행동대장,"꼬리 살랑, 이빨 번쩍!",숲이 다시 조용해졌다,Art/fox,Art/boar,Art/fox,Art/battlebg,2,6,1
+6,4.67,1,340,여우 숲,여우 행동대장,얌전히 바구니로 들어와!,바구니만 덩그러니 남았다,Art/boar,Art/fox,Art/fox,Art/battlebg,0,6,1
+7,5.46,1,380,여우 숲,여우 행동대장,닭 냄새가 솔솔 나는데?,여우가 꼬리를 말고 달아났다,Art/fox,Art/boar,Art/fox,Art/battlebg,0,6,1
+8,7.39,1,420,여우 숲,여우 행동대장,"꼬리 살랑, 이빨 번쩍!",숲이 다시 조용해졌다,Art/boar,Art/fox,Art/fox,Art/battlebg,3,6,1
+9,7.36,2,460,여우 숲,여우 행동대장,얌전히 바구니로 들어와!,바구니만 덩그러니 남았다,Art/fox,Art/boar,Art/fox,Art/battlebg,1,7,1
+10,6.58,2,700,여우 숲,여우 대장 폭스,오늘 저녁은 치킨이다!,폭스는 꼬리를 말고 도망쳤다. 번개 맞은 닭은 만만치 않다!,Art/fox,Art/boar,Art/fox,Art/battlebg,2,8,3
+11,8.03,2,540,너구리 굴,알 도둑 너구리,"알은 내가 맡아 줄게, 영원히!",훔친 알을 되찾았다,Art/raccoon,Art/bat,Art/raccoon,Art/bg_den,2,7,1
+12,8.45,2,580,너구리 굴,알 도둑 너구리,"쉿, 여긴 우리 굴이야",굴 하나가 텅 비었다,Art/bat,Art/raccoon,Art/raccoon,Art/bg_den,0,7,1
+13,9.36,2,620,너구리 굴,알 도둑 너구리,주머니가 아직 비었거든?,도둑의 주머니를 탈탈 털었다,Art/raccoon,Art/bat,Art/raccoon,Art/bg_den,3,7,1
+14,9.83,2,660,너구리 굴,알 도둑 너구리,"알은 내가 맡아 줄게, 영원히!",훔친 알을 되찾았다,Art/bat,Art/raccoon,Art/raccoon,Art/bg_den,2,7,1
+15,11.62,2,700,너구리 굴,알 도둑 너구리,"쉿, 여긴 우리 굴이야",굴 하나가 텅 비었다,Art/raccoon,Art/bat,Art/raccoon,Art/bg_den,1,7,1
+16,12.81,2,740,너구리 굴,알 도둑 너구리,주머니가 아직 비었거든?,도둑의 주머니를 탈탈 털었다,Art/bat,Art/raccoon,Art/raccoon,Art/bg_den,2,7,1
+17,13.41,3,780,너구리 굴,알 도둑 너구리,"알은 내가 맡아 줄게, 영원히!",훔친 알을 되찾았다,Art/raccoon,Art/bat,Art/raccoon,Art/bg_den,0,7,1
+18,14.04,3,820,너구리 굴,알 도둑 너구리,"쉿, 여긴 우리 굴이야",굴 하나가 텅 비었다,Art/bat,Art/raccoon,Art/raccoon,Art/bg_den,3,7,1
+19,16.33,3,860,너구리 굴,알 도둑 너구리,주머니가 아직 비었거든?,도둑의 주머니를 탈탈 털었다,Art/raccoon,Art/bat,Art/raccoon,Art/bg_den,2,7,1
+20,14.41,3,1300,너구리 굴,너구리 두목 밴디,꼬꼬댁 소리만 들어도 군침이 돈다니까!,밴디의 소굴이 무너졌다. 알 도둑은 이제 없다!,Art/raccoon,Art/bat,Art/raccoon,Art/bg_den,1,8,3
+21,15.29,3,940,뱀 늪,늪지기 뱀,통째로 꿀꺽하는 게 내 특기지,뱀이 스르르 물러났다,Art/snake,Art/toad,Art/snake,Art/bg_swamp,1,7,1
+22,16.02,3,980,뱀 늪,늪지기 뱀,"발밑을 조심하라고, 쉬익",늪의 거품이 가라앉았다,Art/toad,Art/snake,Art/snake,Art/bg_swamp,4,7,1
+23,18.47,3,1020,뱀 늪,늪지기 뱀,늪은 한번 빠지면 못 나가,꼬인 뱀은 풀어 주고 왔다,Art/snake,Art/toad,Art/snake,Art/bg_swamp,0,7,1
+24,19.32,3,1060,뱀 늪,늪지기 뱀,통째로 꿀꺽하는 게 내 특기지,뱀이 스르르 물러났다,Art/toad,Art/snake,Art/snake,Art/bg_swamp,1,7,1
+25,21.12,4,1100,뱀 늪,늪지기 뱀,"발밑을 조심하라고, 쉬익",늪의 거품이 가라앉았다,Art/snake,Art/toad,Art/snake,Art/bg_swamp,3,7,1
+26,22.06,4,1140,뱀 늪,늪지기 뱀,늪은 한번 빠지면 못 나가,꼬인 뱀은 풀어 주고 왔다,Art/toad,Art/snake,Art/snake,Art/bg_swamp,1,7,1
+27,25.14,4,1180,뱀 늪,늪지기 뱀,통째로 꿀꺽하는 게 내 특기지,뱀이 스르르 물러났다,Art/snake,Art/toad,Art/snake,Art/bg_swamp,4,7,1
+28,26.22,4,1220,뱀 늪,늪지기 뱀,"발밑을 조심하라고, 쉬익",늪의 거품이 가라앉았다,Art/toad,Art/snake,Art/snake,Art/bg_swamp,0,7,1
+29,28.53,4,1260,뱀 늪,늪지기 뱀,늪은 한번 빠지면 못 나가,꼬인 뱀은 풀어 주고 왔다,Art/snake,Art/toad,Art/snake,Art/bg_swamp,1,7,1
+30,23.93,4,1900,뱀 늪,독사 시스,쉬이익... 알부터 삼켜 주마,시스는 꽁무니를 빼며 늪으로 숨었다,Art/snake,Art/toad,Art/snake,Art/bg_swamp,3,8,3
+31,25.31,4,1340,매 절벽,절벽 정찰매,날지도 못하는 새가 어딜!,깃털만 우수수 떨어졌다,Art/hawk,Art/crow,Art/hawk,Art/bg_cliff,2,7,1
+32,28.67,4,1380,매 절벽,절벽 정찰매,위에서 다 보고 있었다,절벽 위로 해가 떴다,Art/crow,Art/hawk,Art/hawk,Art/bg_cliff,3,7,1
+33,29.93,5,1420,매 절벽,절벽 정찰매,발톱을 막 갈고 오는 길이야,정찰매가 길을 잃었다,Art/hawk,Art/crow,Art/hawk,Art/bg_cliff,1,7,1
+34,32.52,5,1460,매 절벽,절벽 정찰매,날지도 못하는 새가 어딜!,깃털만 우수수 떨어졌다,Art/crow,Art/hawk,Art/hawk,Art/bg_cliff,2,7,1
+35,33.9,5,1500,매 절벽,절벽 정찰매,위에서 다 보고 있었다,절벽 위로 해가 떴다,Art/hawk,Art/crow,Art/hawk,Art/bg_cliff,0,7,1
+36,35.31,5,1540,매 절벽,절벽 정찰매,발톱을 막 갈고 오는 길이야,정찰매가 길을 잃었다,Art/crow,Art/hawk,Art/hawk,Art/bg_cliff,2,7,1
+37,39.62,5,1580,매 절벽,절벽 정찰매,날지도 못하는 새가 어딜!,깃털만 우수수 떨어졌다,Art/hawk,Art/crow,Art/hawk,Art/bg_cliff,3,7,1
+38,41.23,5,1620,매 절벽,절벽 정찰매,위에서 다 보고 있었다,절벽 위로 해가 떴다,Art/crow,Art/hawk,Art/hawk,Art/bg_cliff,1,7,1
+39,42.87,5,1660,매 절벽,절벽 정찰매,발톱을 막 갈고 오는 길이야,정찰매가 길을 잃었다,Art/hawk,Art/crow,Art/hawk,Art/bg_cliff,2,7,1
+40,37.29,5,2500,매 절벽,매 장군 호크,하늘은 내 구역이다!,호크의 날개가 번개에 그을렸다. 하늘도 닭의 것!,Art/hawk,Art/crow,Art/hawk,Art/bg_cliff,0,8,3
+41,39.36,6,1740,곰의 산,산길 막는 곰,꿀보다 닭이지!,곰이 배를 두드리며 돌아갔다,Art/boar,Art/bear,Art/bear,Art/bg_mountain,4,7,2
+42,43.99,6,1780,곰의 산,산길 막는 곰,겨울잠 자기 전에 야식 좀 먹자,통행료는 번개로 냈다,Art/bear,Art/boar,Art/bear,Art/bg_mountain,0,7,2
+43,45.82,6,1820,곰의 산,산길 막는 곰,이 산은 통행료가 알 열 개다,산길이 뻥 뚫렸다,Art/boar,Art/bear,Art/bear,Art/bg_mountain,2,7,2
+44,47.69,6,1860,곰의 산,산길 막는 곰,꿀보다 닭이지!,곰이 배를 두드리며 돌아갔다,Art/bear,Art/boar,Art/bear,Art/bg_mountain,4,7,2
+45,51.49,6,1900,곰의 산,산길 막는 곰,겨울잠 자기 전에 야식 좀 먹자,통행료는 번개로 냈다,Art/boar,Art/bear,Art/bear,Art/bg_mountain,3,7,2
+46,46.19,6,1940,곰의 산,산길 막는 곰,이 산은 통행료가 알 열 개다,산길이 뻥 뚫렸다,Art/bear,Art/boar,Art/bear,Art/bg_mountain,4,7,2
+47,48.16,6,1980,곰의 산,산길 막는 곰,꿀보다 닭이지!,곰이 배를 두드리며 돌아갔다,Art/boar,Art/bear,Art/bear,Art/bg_mountain,0,7,2
+48,53.56,6,2020,곰의 산,산길 막는 곰,겨울잠 자기 전에 야식 좀 먹자,통행료는 번개로 냈다,Art/bear,Art/boar,Art/bear,Art/bg_mountain,2,7,2
+49,55.77,7,2060,곰의 산,산길 막는 곰,이 산은 통행료가 알 열 개다,산길이 뻥 뚫렸다,Art/boar,Art/bear,Art/bear,Art/bg_mountain,4,7,2
+50,46.73,7,3100,곰의 산,곰 대왕 베어,내 배고픔은 끝이 없다!!,베어마저 쓰러졌다! 산이 조용해졌다,Art/boar,Art/bear,Art/bear,Art/bg_mountain,3,8,3
+51,60.2,7,2140,늑대 달밤,달밤의 늑대,달이 밝으니 사냥하기 좋군,울음소리가 멀어졌다,Art/wolf,Art/bat,Art/wolf,Art/bg_moon,2,7,2
+52,62.82,7,2180,늑대 달밤,달밤의 늑대,무리의 배를 채울 시간이다,늑대 무리가 흩어졌다,Art/bat,Art/wolf,Art/wolf,Art/bg_moon,1,7,2
+53,69.64,7,2220,늑대 달밤,달밤의 늑대,도망칠수록 더 맛있어지지,달빛이 농장을 비춘다,Art/wolf,Art/bat,Art/wolf,Art/bg_moon,3,7,2
+54,72.58,7,2260,늑대 달밤,달밤의 늑대,달이 밝으니 사냥하기 좋군,울음소리가 멀어졌다,Art/bat,Art/wolf,Art/wolf,Art/bg_moon,2,7,2
+55,75.58,7,2300,늑대 달밤,달밤의 늑대,무리의 배를 채울 시간이다,늑대 무리가 흩어졌다,Art/wolf,Art/bat,Art/wolf,Art/bg_moon,4,7,2
+56,81.4,7,2340,늑대 달밤,달밤의 늑대,도망칠수록 더 맛있어지지,달빛이 농장을 비춘다,Art/bat,Art/wolf,Art/wolf,Art/bg_moon,2,7,2
+57,84.66,8,2380,늑대 달밤,달밤의 늑대,달이 밝으니 사냥하기 좋군,울음소리가 멀어졌다,Art/wolf,Art/bat,Art/wolf,Art/bg_moon,1,7,2
+58,88.01,8,2420,늑대 달밤,달밤의 늑대,무리의 배를 채울 시간이다,늑대 무리가 흩어졌다,Art/bat,Art/wolf,Art/wolf,Art/bg_moon,3,7,2
+59,96.86,8,2460,늑대 달밤,달밤의 늑대,도망칠수록 더 맛있어지지,달빛이 농장을 비춘다,Art/wolf,Art/bat,Art/wolf,Art/bg_moon,2,7,2
+60,80.98,8,3700,늑대 달밤,늑대 왕 파우,아우우~ 달빛 아래 닭죽이다!,파우의 왕관이 굴러떨어졌다. 달이 다시 환하다!,Art/wolf,Art/bat,Art/wolfking,Art/bg_moon,4,8,3
+61,85.39,8,2540,악어 강,강가의 악어,강을 건너려면 내 입을 지나야지,악어가 물속으로 사라졌다,Art/croc,Art/turtle,Art/croc,Art/bg_river,4,7,2
+62,91.9,8,2580,악어 강,강가의 악어,이빨이 몇 갠지 세어 볼래?,강물이 맑아졌다,Art/turtle,Art/croc,Art/croc,Art/bg_river,1,7,2
+63,95.64,8,2620,악어 강,강가의 악어,"물 좋은 데서 쉬다 가, 영원히",이빨 하나를 두고 갔다,Art/croc,Art/turtle,Art/croc,Art/bg_river,0,7,2
+64,99.46,8,2660,악어 강,강가의 악어,강을 건너려면 내 입을 지나야지,악어가 물속으로 사라졌다,Art/turtle,Art/croc,Art/croc,Art/bg_river,3,7,2
+65,103.38,9,2700,악어 강,강가의 악어,이빨이 몇 갠지 세어 볼래?,강물이 맑아졌다,Art/croc,Art/turtle,Art/croc,Art/bg_river,4,7,2
+66,113.4,9,2740,악어 강,강가의 악어,"물 좋은 데서 쉬다 가, 영원히",이빨 하나를 두고 갔다,Art/turtle,Art/croc,Art/croc,Art/bg_river,4,7,2
+67,117.73,9,2780,악어 강,강가의 악어,강을 건너려면 내 입을 지나야지,악어가 물속으로 사라졌다,Art/croc,Art/turtle,Art/croc,Art/bg_river,1,7,2
+68,122.15,9,2820,악어 강,강가의 악어,이빨이 몇 갠지 세어 볼래?,강물이 맑아졌다,Art/turtle,Art/croc,Art/croc,Art/bg_river,0,7,2
+69,130.75,9,2860,악어 강,강가의 악어,"물 좋은 데서 쉬다 가, 영원히",이빨 하나를 두고 갔다,Art/croc,Art/turtle,Art/croc,Art/bg_river,3,7,2
+70,109.12,9,4300,악어 강,악어 사장 크로,입이 크면 알도 크게 먹지!,크로는 강물에 풍덩! 악어 눈물만 남았다.,Art/croc,Art/turtle,Art/croc,Art/bg_river,4,8,3
+71,114.87,9,2940,부엉이 밤숲,밤눈 밝은 부엉이,잠 못 드는 밤엔 닭이 최고지,부엉이가 꾸벅꾸벅 졸기 시작했다,Art/owl,Art/ghost,Art/owl,Art/bg_night,1,7,2
+72,125.76,9,2980,부엉이 밤숲,밤눈 밝은 부엉이,내 논문 주제는 바로 너다,유령들이 이불 속으로 숨었다,Art/ghost,Art/owl,Art/owl,Art/bg_night,3,7,2
+73,130.65,10,3020,부엉이 밤숲,밤눈 밝은 부엉이,후우... 발소리가 다 들려,숲에 불빛이 하나 켜졌다,Art/owl,Art/ghost,Art/owl,Art/bg_night,2,7,2
+74,135.66,10,3060,부엉이 밤숲,밤눈 밝은 부엉이,잠 못 드는 밤엔 닭이 최고지,부엉이가 꾸벅꾸벅 졸기 시작했다,Art/ghost,Art/owl,Art/owl,Art/bg_night,1,7,2
+75,145.14,10,3100,부엉이 밤숲,밤눈 밝은 부엉이,내 논문 주제는 바로 너다,유령들이 이불 속으로 숨었다,Art/owl,Art/ghost,Art/owl,Art/bg_night,2,7,2
+76,150.53,10,3140,부엉이 밤숲,밤눈 밝은 부엉이,후우... 발소리가 다 들려,숲에 불빛이 하나 켜졌다,Art/ghost,Art/owl,Art/owl,Art/bg_night,1,7,2
+77,156.04,10,3180,부엉이 밤숲,밤눈 밝은 부엉이,잠 못 드는 밤엔 닭이 최고지,부엉이가 꾸벅꾸벅 졸기 시작했다,Art/owl,Art/ghost,Art/owl,Art/bg_night,3,7,2
+78,169.8,10,3220,부엉이 밤숲,밤눈 밝은 부엉이,내 논문 주제는 바로 너다,유령들이 이불 속으로 숨었다,Art/ghost,Art/owl,Art/owl,Art/bg_night,2,7,2
+79,175.83,10,3260,부엉이 밤숲,밤눈 밝은 부엉이,후우... 발소리가 다 들려,숲에 불빛이 하나 켜졌다,Art/owl,Art/ghost,Art/owl,Art/bg_night,1,7,2
+80,146.53,10,4900,부엉이 밤숲,부엉이 박사 우르,누구냐... 후... 야식이냐?,우르가 눈을 질끈 감았다. 이제 밤도 안전하다!,Art/owl,Art/ghost,Art/owl,Art/bg_night,2,8,3
+81,154.03,11,3340,황금 골짜기,반짝이 슬라임,황금알도 낳을 수 있다며?,금화가 짤랑짤랑 굴러왔다,Art/slime,Art/mole,Art/slime,Art/bg_gold,3,7,2
+82,164.7,11,3380,황금 골짜기,반짝이 슬라임,끈적끈적하게 안아 줄게,두더지가 땅속으로 숨었다,Art/mole,Art/slime,Art/slime,Art/bg_gold,4,7,2
+83,170.88,11,3420,황금 골짜기,반짝이 슬라임,"금화는 못 준다, 절대로",골짜기가 반짝인다,Art/slime,Art/mole,Art/slime,Art/bg_gold,1,7,2
+84,177.19,11,3460,황금 골짜기,반짝이 슬라임,황금알도 낳을 수 있다며?,금화가 짤랑짤랑 굴러왔다,Art/mole,Art/slime,Art/slime,Art/bg_gold,3,7,2
+85,192.43,11,3500,황금 골짜기,반짝이 슬라임,끈적끈적하게 안아 줄게,두더지가 땅속으로 숨었다,Art/slime,Art/mole,Art/slime,Art/bg_gold,2,7,2
+86,199.32,11,3540,황금 골짜기,반짝이 슬라임,"금화는 못 준다, 절대로",골짜기가 반짝인다,Art/mole,Art/slime,Art/slime,Art/bg_gold,3,7,2
+87,206.34,11,3580,황금 골짜기,반짝이 슬라임,황금알도 낳을 수 있다며?,금화가 짤랑짤랑 굴러왔다,Art/slime,Art/mole,Art/slime,Art/bg_gold,4,7,2
+88,213.51,11,3620,황금 골짜기,반짝이 슬라임,끈적끈적하게 안아 줄게,두더지가 땅속으로 숨었다,Art/mole,Art/slime,Art/slime,Art/bg_gold,1,7,2
+89,227.22,12,3660,황금 골짜기,반짝이 슬라임,"금화는 못 준다, 절대로",골짜기가 반짝인다,Art/slime,Art/mole,Art/slime,Art/bg_gold,3,7,2
+90,189.12,12,5500,황금 골짜기,황금 슬라임 왕,반짝이는 건 전부 내 거야!,슬라임 왕이 금화를 쏟고 납작해졌다!,Art/slime,Art/mole,Art/slime,Art/bg_gold,2,8,3
+91,198.57,12,3740,치킨 공장,튀김 반죽 알바생,"주문이 밀렸다고, 어서 와!",주문 하나가 취소됐다,Art/pan,Art/bucket,Art/pan,Art/bg_factory,2,7,2
+92,215.32,12,3780,치킨 공장,튀김 반죽 알바생,"양념 반, 너 반!",기름이 식어 버렸다,Art/bucket,Art/pan,Art/pan,Art/bg_factory,4,7,2
+93,223.14,12,3820,치킨 공장,튀김 반죽 알바생,기름 온도 딱 좋다!,알바생이 조퇴했다,Art/pan,Art/bucket,Art/pan,Art/bg_factory,3,7,2
+94,231.12,12,3860,치킨 공장,튀김 반죽 알바생,"주문이 밀렸다고, 어서 와!",주문 하나가 취소됐다,Art/bucket,Art/pan,Art/pan,Art/bg_factory,1,7,2
+95,245.96,12,3900,치킨 공장,튀김 반죽 알바생,"양념 반, 너 반!",기름이 식어 버렸다,Art/pan,Art/bucket,Art/pan,Art/bg_factory,4,7,2
+96,254.48,12,3940,치킨 공장,튀김 반죽 알바생,기름 온도 딱 좋다!,알바생이 조퇴했다,Art/bucket,Art/pan,Art/pan,Art/bg_factory,2,7,2
+97,263.17,13,3980,치킨 공장,튀김 반죽 알바생,"주문이 밀렸다고, 어서 와!",주문 하나가 취소됐다,Art/pan,Art/bucket,Art/pan,Art/bg_factory,4,7,2
+98,272.02,13,4020,치킨 공장,튀김 반죽 알바생,"양념 반, 너 반!",기름이 식어 버렸다,Art/bucket,Art/pan,Art/pan,Art/bg_factory,3,7,2
+99,293.33,13,4060,치킨 공장,튀김 반죽 알바생,기름 온도 딱 좋다!,알바생이 조퇴했다,Art/pan,Art/bucket,Art/pan,Art/bg_factory,1,7,2
+100,243.89,13,6100,치킨 공장,치킨집 사장 프라이,튀김옷은 입혔다! 이제 너만 튀겨지면 돼!,프라이 사장의 가게가 폐업했다! 닭들은 이제 자유다!,Art/pan,Art/bucket,Art/chef,Art/bg_factory,4,8,3

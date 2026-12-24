@@ -4,7 +4,6 @@ using UnityEngine;
 
 public enum ConstantType
 {
-    WavesPerStage,
     MaxLevel,
     UpgradeCost,
     OfflineCapMinutes,
@@ -20,26 +19,27 @@ public enum ConstantType
     AdGoldDaily,
     AdStaminaAmount,
     AdStaminaDaily,
-    InterstitialEvery,
     AdDoubleDaily,
     AdBlessDaily,
     BlessDamage,
-    SkyInterval,
+    StartCards,
 }
 
 public enum GearStat { Attack, Life, Critical, Speed, CriticalDamage, BossDamage }
 public enum DungeonKind { Gold, Gear, Core }
+public enum SkillKind { Fan, Lance, Homing, Tornado, Zone, Bomb, Meteor, Bolt }
 
 public static class Data
 {
     [Serializable] public class Constant { public string ConstantType; public float Value; }
-    [Serializable] public class Stage { public int Id, GoldPerKill, ClearBonus, Style; public float HealthMultiplier; public string Name, BossName, Taunt, ClearLine, MinionArt, StrongArt, BossArt, TintHex; }
-    [Serializable] public class Egg { public int Id, FirstIngredientId, SecondIngredientId; public string Name, Description, IconPath, ColorHex; public float Damage, Shots, Pierce, Burn, Freeze, Chain, Splash, Poison, Knock, Sky; }
+    [Serializable] public class Stage { public int Id, Waves, Summon, GoldPerKill, ClearBonus, Style; public float HealthMultiplier; public string Name, BossName, Taunt, ClearLine, MinionArt, StrongArt, BossArt, BackArt; }
+    [Serializable] public class Egg { public int Id, FirstIngredientId, SecondIngredientId, Count; public string Name, Description, IconPath, ColorHex, Skill, SkillArt; public float Damage, Shots, Pierce, Burn, Freeze, Chain, Splash, Poison, Knock, Cooldown, Power, Size; }
     [Serializable] public class Chicken { public int Id, Price, Income; public string Name, ArtPath, ColorHex; public float Size; }
     [Serializable] public class Decor { public int Id, Price; public string Name, ArtPath; public float PositionX, PositionY, Width, Height; }
     [Serializable] public class Equipment { public int Id, MaxLevel, TicketBase, GoldBase, Weekday; public string Name, Stat, StatName, IconPath; public float PerLevel, TicketGrowth, GoldGrowth; }
     [Serializable] public class Core { public int Id, MergeCount; public string Name, ColorHex; public float Bonus; }
     [Serializable] public class Dungeon { public int Id, UnlockStage, DailyKeys, AdKeys, StartCards, Seconds, MaxTier; public string Kind, Name, Description, RewardName, IconPath, TintHex; public float HealthDoubleSeconds, ScoreBase, ScoreGrowth, RewardBase, RewardGrowth; }
+    [Serializable] public class Product { public int Id, Consumable, GoldTimes, Stamina, Tickets, Cores, CoreGrade; public string ProductId, Name, Description, IconPath; }
     [Serializable] public class StageReward { public int Id, Tickets, CoreGrade; public float CoreChance; }
     [Serializable] private class Table<T> { public List<T> rows; }
 
@@ -52,6 +52,7 @@ public static class Data
     public static readonly List<Core> Cores = Load<Core>("CoreData");
     public static readonly List<Dungeon> Dungeons = Load<Dungeon>("DungeonData");
     public static readonly List<StageReward> StageRewards = Load<StageReward>("StageRewardData");
+    public static readonly List<Product> Products = Load<Product>("ProductData");
     private static readonly float[] constants = Index(Load<Constant>("ConstantData"));
 
     public static float Const(ConstantType type)
@@ -86,8 +87,16 @@ public static class Data
         foreach (GearStat stat in Enum.GetValues(typeof(GearStat))) Debug.Assert(Equipments.Exists(e => e.Stat == stat.ToString()), $"EquipmentData에 {stat} 가 없다");
         foreach (var d in Dungeons) Debug.Assert(Enum.IsDefined(typeof(DungeonKind), d.Kind), $"DungeonData {d.Id}: Kind 가 없다");
         foreach (var d in Dungeons) Debug.Assert(d.Seconds > 0, $"DungeonData {d.Id}: 시간이 없으면 얼리고 밀치는 조합으로 판이 끝나지 않는다");
+        foreach (var list in new[] { Ingredients, Combos })
+            foreach (var e in list)
+            {
+                CheckArt(e.SkillArt);
+                Debug.Assert(Enum.IsDefined(typeof(SkillKind), e.Skill) && e.Cooldown > 0f && e.Count > 0 && e.Size > 0f, $"{e.Name}: 스킬 값이 비었다");
+            }
+        foreach (var p in Products) CheckArt(p.IconPath);
+        Debug.Assert(Products.Exists(p => p.ProductId == Economy.RemoveAds && p.Consumable == 0), "ProductData에 광고 제거가 없다");
         Debug.Assert(StageRewards.Count == Stages.Count, "StageRewardData 는 스테이지마다 한 줄");
-        foreach (var s in Stages) { CheckArt(s.MinionArt); CheckArt(s.StrongArt); CheckArt(s.BossArt); }
+        foreach (var s in Stages) { CheckArt(s.MinionArt); CheckArt(s.StrongArt); CheckArt(s.BossArt); CheckArt(s.BackArt); }
     }
 
     private static void CheckArt(string path) => Debug.Assert(Art.Get(path) != null, $"그림이 없다: {path}");

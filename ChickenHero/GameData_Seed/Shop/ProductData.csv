@@ -1,0 +1,7 @@
+Id,ProductId,Name,Description,IconPath,Consumable,GoldTimes,Stamina,Tickets,Cores,CoreGrade
+int!,string!,string!,string!,string!,int,int,int,int,int,int
+1,remove_ads,광고 제거,광고 없이 보상 + 매 판 번개 축복,Art/ui_shop,0,0,0,0,0,0
+2,gold_pack,골드 주머니,골드 {0},Art/ui_pack_gold,1,30,0,0,0,0
+3,energy_pack,번개 음료,행동력 60,Art/ui_pack_energy,1,0,60,0,0,0
+4,ticket_pack,강화권 묶음,부위마다 10장,Art/ui_pack_ticket,1,0,0,10,0,0
+5,core_pack,코어 상자,부위마다 희귀 코어 1개,Art/ui_pack_core,1,0,0,0,1,3

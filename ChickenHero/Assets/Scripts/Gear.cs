@@ -11,6 +11,7 @@ public static class Gear
 
     public static void Fill(Economy.Save s)
     {
+        Economy.Upgrade(s);
         while (s.gearLevels.Count < Data.Equipments.Count) s.gearLevels.Add(1);
         while (s.tickets.Count < Data.Equipments.Count) s.tickets.Add(0);
         while (s.cores.Count < Data.Equipments.Count * Grades) s.cores.Add(0);

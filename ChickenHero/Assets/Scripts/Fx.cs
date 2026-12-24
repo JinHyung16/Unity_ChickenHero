@@ -130,10 +130,10 @@ public class Fx
         bit.spin = Random.Range(-200f, 200f);
     }
 
-    public void Trail(Vector3 at, Color color)
+    public void Trail(Vector3 at, Color color, float size = 0.24f)
     {
         color.a = 0.55f;
-        Add(dot, at, color, Vector3.one * 0.24f, Vector3.one * 0.04f, 0.2f, 0);
+        Add(dot, at, color, Vector3.one * size, Vector3.one * (size * 0.17f), 0.2f, 0);
     }
 
     public void Sparkle(Vector3 at, float radius, int count)
@@ -214,6 +214,18 @@ public class Fx
             bit.gravity = 14f;
             bit.chase = to;
         }
+    }
+
+    public void Explode(Vector3 at, float radius, Color color)
+    {
+        Turn(Add(burst, at, Color.white, Vector3.one * radius, Vector3.one * (radius * 1.7f), 0.2f, 6));
+        for (int i = 0; i < 3; i++)
+        {
+            var bit = Add(smoke, at, Color.white, Vector3.one * (radius * 0.4f), Vector3.one * (radius * 1.1f), 0.4f, 5);
+            if (bit != null) bit.velocity = Quaternion.Euler(0f, 0f, i * 120f + Random.Range(0f, 90f)) * Vector3.right * radius;
+        }
+        Ring(at, radius, color);
+        Spray(dot, at, color, 5, 5f, 0.22f, 8f, 0.4f);
     }
 
     public void Ring(Vector3 at, float radius, Color color) =>
