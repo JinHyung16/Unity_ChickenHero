@@ -35,10 +35,10 @@ public class Fx
         veil = go.AddComponent<SpriteRenderer>();
         veil.sprite = fill;
         plain = veil.sharedMaterial;
-        for (int i = 0; i < 60; i++) Retire(NewBit());
+        for (int i = 0; i < 150; i++) Retire(NewBit());
         for (int i = 0; i < MaxNotes; i++) Retire(new Note { text = MakeNote() });
         veil.sortingOrder = 20;
-        veil.color = Color.clear;
+        veil.enabled = false;
         go.transform.localScale = new Vector3(cam.orthographicSize * cam.aspect * 2.4f, cam.orthographicSize * 2.4f, 1f) / fill.bounds.size.x;
     }
 
@@ -140,7 +140,7 @@ public class Fx
         if (notes.Count >= MaxNotes) return;
         var note = spareNotes.Count > 0 ? spareNotes.Pop() : new Note { text = MakeNote() };
         var text = note.text;
-        text.gameObject.SetActive(true);
+        text.renderer.enabled = true;
         text.SetText("{0}", Mathf.Max(1, Mathf.RoundToInt(amount)));
         text.color = critical ? new Color(1f, 0.85f, 0.15f) : Color.white;
         note.at = at + new Vector3(Random.Range(-0.3f, 0.3f), 0.35f);
@@ -206,6 +206,7 @@ public class Fx
     public void Flash(Color color)
     {
         veilAlpha = color.a;
+        veil.enabled = true;
         veil.color = color;
     }
 
@@ -249,10 +250,11 @@ public class Fx
         shakeTime -= dt;
         view.position = shakeTime > 0f ? home + (Vector3)(Random.insideUnitCircle * shake) : home;
 
-        if (veil.color.a <= 0f) return;
+        if (!veil.enabled) return;
         var tint = veil.color;
         tint.a = Mathf.Max(0f, tint.a - veilAlpha * dt * 3.5f);
         veil.color = tint;
+        veil.enabled = tint.a > 0f;
     }
 
     private void Retire(Bit bit)
@@ -263,7 +265,7 @@ public class Fx
 
     private void Retire(Note note)
     {
-        note.text.gameObject.SetActive(false);
+        note.text.renderer.enabled = false;
         spareNotes.Push(note);
     }
 
@@ -276,6 +278,6 @@ public class Fx
         notes.Clear();
         shakeTime = 0f;
         view.position = home;
-        veil.color = Color.clear;
+        veil.enabled = false;
     }
 }

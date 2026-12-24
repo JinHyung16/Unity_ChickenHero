@@ -23,17 +23,21 @@ public enum ConstantType
     AdBlessDaily,
     BlessDamage,
     StartCards,
+    ComebackPerLoss,
+    ComebackMax,
 }
 
 public enum GearStat { Attack, Life, Critical, Speed, CriticalDamage, BossDamage }
 public enum DungeonKind { Gold, Gear, Core }
 public enum SkillKind { Fan, Lance, Homing, Tornado, Zone, Bomb, Meteor, Bolt }
+public enum Trick { None, Burst, Echo, Bounce, Return, Split, Pull, Finale, Cluster, Shards, Storm }
 
 public static class Data
 {
     [Serializable] public class Constant { public string ConstantType; public float Value; }
     [Serializable] public class Stage { public int Id, Waves, Summon, GoldPerKill, ClearBonus, Style; public float HealthMultiplier; public string Name, BossName, Taunt, ClearLine, MinionArt, StrongArt, BossArt, BackArt; }
     [Serializable] public class Egg { public int Id, FirstIngredientId, SecondIngredientId, Count; public string Name, Description, IconPath, ColorHex, Skill, SkillArt; public float Damage, Shots, Pierce, Burn, Freeze, Chain, Splash, Poison, Knock, Cooldown, Power, Size; }
+    [Serializable] public class Augment { public int Id, Grade, Max; public string Name, Description, Skill, Trick; public float Power, Cooldown, Size, Count; }
     [Serializable] public class Chicken { public int Id, Price, Income; public string Name, ArtPath, ColorHex; public float Size; }
     [Serializable] public class Decor { public int Id, Price; public string Name, ArtPath; public float PositionX, PositionY, Width, Height; }
     [Serializable] public class Equipment { public int Id, MaxLevel, TicketBase, GoldBase, Weekday; public string Name, Stat, StatName, IconPath; public float PerLevel, TicketGrowth, GoldGrowth; }
@@ -46,6 +50,7 @@ public static class Data
     public static readonly List<Stage> Stages = Load<Stage>("StageData");
     public static readonly List<Egg> Ingredients = Load<Egg>("IngredientData");
     public static readonly List<Egg> Combos = Load<Egg>("ComboData");
+    public static readonly List<Augment> Augments = Load<Augment>("AugmentData");
     public static readonly List<Chicken> Chickens = Load<Chicken>("ChickenData");
     public static readonly List<Decor> Decors = Load<Decor>("DecorData");
     public static readonly List<Equipment> Equipments = Load<Equipment>("EquipmentData");
@@ -76,6 +81,7 @@ public static class Data
 
     public static int Int(ConstantType type) => Mathf.RoundToInt(Const(type));
 
+    [System.Diagnostics.Conditional("UNITY_ASSERTIONS")]
     public static void SelfCheck()
     {
         foreach (ConstantType type in Enum.GetValues(typeof(ConstantType))) Const(type);
@@ -93,6 +99,7 @@ public static class Data
                 CheckArt(e.SkillArt);
                 Debug.Assert(Enum.IsDefined(typeof(SkillKind), e.Skill) && e.Cooldown > 0f && e.Count > 0 && e.Size > 0f, $"{e.Name}: 스킬 값이 비었다");
             }
+        foreach (var a in Augments) Debug.Assert((string.IsNullOrEmpty(a.Skill) || Enum.IsDefined(typeof(SkillKind), a.Skill)) && (string.IsNullOrEmpty(a.Trick) || Enum.IsDefined(typeof(Trick), a.Trick)) && a.Max > 0 && a.Grade >= 1 && a.Grade <= 3, $"AugmentData {a.Id}: 값이 틀렸다");
         foreach (var p in Products) CheckArt(p.IconPath);
         Debug.Assert(Products.Exists(p => p.ProductId == Economy.RemoveAds && p.Consumable == 0), "ProductData에 광고 제거가 없다");
         Debug.Assert(StageRewards.Count == Stages.Count, "StageRewardData 는 스테이지마다 한 줄");

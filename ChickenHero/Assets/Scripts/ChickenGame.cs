@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.EventSystems;
 using GooglePlayGames;
 using GooglePlayGames.BasicApi;
@@ -23,7 +24,7 @@ public partial class ChickenGame : MonoBehaviour
     private readonly List<SpriteRenderer> farmProps = new List<SpriteRenderer>();
     private readonly Stack<SpriteRenderer> spareProps = new Stack<SpriteRenderer>();
     private readonly List<Puppet> walkers = new List<Puppet>();
-    private List<Data.Egg> offer = new List<Data.Egg>();
+    private List<Build.Card> offer = new List<Build.Card>();
     private Build build;
 
     private Economy.Save save;
@@ -50,6 +51,9 @@ public partial class ChickenGame : MonoBehaviour
     private string playerName;
     private Economy.Save cloud;
     private bool cloudWaiting;
+
+    private const float IdleAfter = 5f;
+    private float touched;
 
     private void Awake()
     {
@@ -184,6 +188,8 @@ public partial class ChickenGame : MonoBehaviour
     private void GoTo(State next)
     {
         state = next;
+        touched = Time.unscaledTime;
+        cam.cullingMask = Menu(next) ? 0 : ~0;
         bool settled = next == State.Title || next == State.Farm;
         if (settled) ApplyCloud();
         Time.timeScale = next == State.Cards || next == State.Paused || next == State.Revive ? 0f : 1f;
@@ -308,6 +314,7 @@ public partial class ChickenGame : MonoBehaviour
     {
         if (dungeon != null) { EndDungeon(); return; }
         won = victory;
+        if (stage == save.stage) save.losses = victory ? 0 : save.losses + 1;
         if (victory)
         {
             loot = StageLoot(Data.StageRewards[stage - 1]);
@@ -332,6 +339,8 @@ public partial class ChickenGame : MonoBehaviour
             else if (Menu(state)) GoTo(State.Farm);
             else if (state == State.Title) Application.Quit();
         }
+        if (Input.GetMouseButton(0)) touched = Time.unscaledTime;
+        OnDemandRendering.renderFrameInterval = state == State.Battle || Time.unscaledTime - touched < IdleAfter ? 1 : 2;
         banner -= Time.unscaledDeltaTime;
         if (state == State.Farm) Wander();
         AnimateUI();
@@ -380,7 +389,7 @@ public partial class ChickenGame : MonoBehaviour
 
     private void ChooseEgg()
     {
-        offer = build.Offer(3);
+        offer = build.Offer(3, bonus);
         if (offer.Count == 0) Picked();
         else GoTo(State.Cards);
     }
@@ -493,6 +502,7 @@ public partial class ChickenGame : MonoBehaviour
         float x = boss ? 0f : Random.Range(-halfW + 0.6f, halfW - 0.6f);
         var puppet = MakeFoe(boss ? st.BossArt : strong ? st.StrongArt : st.MinionArt, height, new Vector3(x, halfH + height * 0.5f), 0, boss);
         float hp = boss ? Economy.BossHp(stage) : Economy.EnemyHp(stage, wave) * (strong ? 4f : 1f) * styleHp[st.Style];
+        hp *= 1f - Economy.Comeback(save, stage);
         var body = new Body
         {
             t = puppet.transform, sr = puppet.sr, puppet = puppet, hp = hp, maxHp = hp, boss = boss,
@@ -698,11 +708,21 @@ public partial class ChickenGame : MonoBehaviour
         banner = seconds;
     }
 
-    private void Pick(Data.Egg choice)
+    private void Pick(Build.Card card)
     {
-        build.Pick(choice);
-        Warm(choice);
+        build.Pick(card);
         audioSource.PlayOneShot(pickClip);
+        if (card.augment != null)
+        {
+            Warm(card.arm);
+            Picked();
+            Banner($"{card.arm.egg.Name} · {card.augment.Name}", 1.6f);
+            fx.Sparkle(player.position, 0.6f + card.augment.Grade * 0.3f);
+            return;
+        }
+        var choice = card.egg;
+        Warm(choice);
+        Warm(build.arms.Find(a => a.egg == choice));
         Picked();
         if (choice.FirstIngredientId == 0) return;
         Banner($"{choice.Name} 완성!", 1.6f);
@@ -720,8 +740,12 @@ public partial class ChickenGame : MonoBehaviour
         else { cardsLeft = 0; GoTo(State.Battle); }
     }
 
-    private string CardLabel(Data.Egg e)
+    private static readonly string[] gradeNames = { "일반", "희귀", "전설" };
+
+    private string CardLabel(Build.Card card)
     {
+        if (card.augment != null) return $"{card.augment.Name}\n<size=75%>{gradeNames[card.augment.Grade - 1]} · {card.arm.egg.Name}</size>\n<size=75%>{card.augment.Description}</size>";
+        var e = card.egg;
         if (e.FirstIngredientId != 0) return $"{e.Name}\n<size=80%><color=#FFF27A>조합!</color></size>\n<size=75%>{e.Description}</size>";
         int level = build.levels.TryGetValue(e.Id, out int have) ? have + 1 : 1;
         var ready = Data.Combos.Find(c => !build.fused.ContainsKey(c.Id) && (c.FirstIngredientId == e.Id && build.levels.ContainsKey(c.SecondIngredientId) || c.SecondIngredientId == e.Id && build.levels.ContainsKey(c.FirstIngredientId)));
@@ -927,12 +951,13 @@ public partial class ChickenGame : MonoBehaviour
                 var choice = offer[i];
                 choices[i] = (CardLabel(choice), () => Pick(choice));
             }
-            ui.cards.Show(bonus ? "상자 보너스!" : "알 고르기", build.Summary(), choices);
+            ui.cards.Show(bonus ? "상자 보너스!" : offer.Exists(c => c.augment != null) ? "하나 고르기" : "알 고르기", build.Summary(), choices);
             for (int i = 0; i < offer.Count; i++)
             {
-                bool combo = offer[i].FirstIngredientId != 0;
-                ui.cards.Button(i).Icon(Art.Get(combo ? offer[i].IconPath : offer[i].SkillArt));
-                ui.cards.Button(i).Tint(combo ? UiColor.Combo : UiColor.Idle);
+                var shown = offer[i].egg ?? offer[i].arm.egg;
+                bool combo = shown.FirstIngredientId != 0;
+                ui.cards.Button(i).Icon(Art.Get(combo ? shown.IconPath : shown.SkillArt));
+                ui.cards.Button(i).Tint(offer[i].augment != null ? UiColor.Grade[offer[i].augment.Grade - 1] : combo ? UiColor.Combo : UiColor.Idle);
             }
         }
         else if (state == State.Story)
@@ -949,7 +974,8 @@ public partial class ChickenGame : MonoBehaviour
             var st = Data.Stages[stage - 1];
             string heading = ending ? "농장을 지켜냈다!" : won ? $"{Economy.StageLabel(stage)} 클리어" : $"웨이브 {wave}";
             string line = won ? st.ClearLine : $"{st.BossName}: \"{st.Taunt}\"";
-            string body = $"{line}\n\n{Pic("gold")}+{earned:N0}{(doubled ? " x2" : "")}{loot}" + (ending && !Economy.AllCollected(save) ? "\n닭을 모두 모아 보세요" : "");
+            string body = $"{line}\n\n{Pic("gold")}+{earned:N0}{(doubled ? " x2" : "")}{loot}" + (ending && !Economy.AllCollected(save) ? "\n닭을 모두 모아 보세요" : "")
+                + (!won && Economy.Comeback(save, stage) > 0f ? $"\n다음 판 적 체력 -{Mathf.RoundToInt(Economy.Comeback(save, stage) * 100f)}%" : "");
             Economy.NewDay(save);
             bool canDouble = !doubled && earned > 0 && save.adDouble < Data.Int(ConstantType.AdDoubleDaily) && RewardReady;
             if (canDouble) ui.popup.Show(heading, body, ($"{AdPic}{Pic("gold")}x2", DoubleGold), ("로비로", () => GoTo(State.Farm)));
@@ -985,7 +1011,7 @@ public partial class ChickenGame : MonoBehaviour
             ui.hud.skills[i].gameObject.SetActive(arm != null);
             if (arm == null) continue;
             ui.hud.skills[i].sprite = ui.hud.covers[i].sprite = Art.Get(arm.egg.FirstIngredientId == 0 ? arm.egg.SkillArt : arm.egg.IconPath);
-            ui.hud.covers[i].fillAmount = Mathf.Clamp01(arm.wait / arm.egg.Cooldown);
+            ui.hud.covers[i].fillAmount = Mathf.Clamp01(arm.wait / arm.Cooldown);
         }
         if (boss != null) ui.hud.bossFill.fillAmount = Mathf.Clamp01(boss.hp / boss.maxHp);
     }

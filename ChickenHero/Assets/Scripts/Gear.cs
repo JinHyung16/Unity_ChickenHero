@@ -113,6 +113,7 @@ public static class Gear
 
     public static bool Unlocked(Economy.Save s, int index) => s.stage >= Data.Dungeons[index].UnlockStage;
 
+    [System.Diagnostics.Conditional("UNITY_ASSERTIONS")]
     public static void SelfCheck()
     {
         var old = JsonUtility.FromJson<Economy.Save>("{\"gold\":5}");

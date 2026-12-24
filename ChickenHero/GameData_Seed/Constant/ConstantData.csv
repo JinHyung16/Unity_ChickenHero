@@ -3,8 +3,8 @@ ConstantType!,float!,string
 MaxLevel,30,농장 강화 최대 레벨
 UpgradeCost,60,강화 비용 = 값 x 레벨^2
 OfflineCapMinutes,480,자동 수입 상한(분)
-EnemyHp,16,1웨이브 적 체력
-EnemyHpGrowth,1.45,웨이브당 체력 배율
+EnemyHp,11,1웨이브 적 체력
+EnemyHpGrowth,1.55,웨이브당 체력 배율
 BossHpMultiplier,16.0,보스 체력 배율
 StaminaMax,30,행동력 최대
 StaminaPerBattle,5,출격 비용
@@ -19,3 +19,5 @@ AdDoubleDaily,10,결과 광고 골드 2배 하루 횟수
 AdBlessDaily,5,번개의 축복 광고 하루 횟수
 BlessDamage,0.3,번개의 축복 공격력 증가율
 StartCards,2,전투 시작 때 고르는 카드 수
+ComebackPerLoss,0.1,같은 스테이지에서 질 때마다 줄어드는 적 체력
+ComebackMax,0.5,줄어드는 적 체력 상한

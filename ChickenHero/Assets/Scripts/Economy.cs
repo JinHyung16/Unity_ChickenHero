@@ -24,6 +24,7 @@ public static class Economy
         public List<int> gearLevels = new List<int>(), tickets = new List<int>(), cores = new List<int>();
         public List<int> keysUsed = new List<int>(), adKeys = new List<int>(), bestTiers = new List<int>();
         public List<string> mails = new List<string>(), claimed = new List<string>();
+        public int losses;
         public int adDay, adGold, adStamina, adDouble, adBless;
     }
 
@@ -35,6 +36,8 @@ public static class Economy
     public static int WaveSize(int wave) => 8 + wave * 5;
     public static float EnemyHp(int stage, int wave) => Data.Const(ConstantType.EnemyHp) * Mathf.Pow(Data.Const(ConstantType.EnemyHpGrowth), wave - 1) * Data.Stages[stage - 1].HealthMultiplier;
     public static float BossHp(int stage) => EnemyHp(stage, Data.Stages[stage - 1].Waves) * Data.Const(ConstantType.BossHpMultiplier) * (IsChapterEnd(stage) ? 1f : 0.6f);
+
+    public static float Comeback(Save save, int stage) => stage == save.stage ? Mathf.Min(Data.Const(ConstantType.ComebackMax), save.losses * Data.Const(ConstantType.ComebackPerLoss)) : 0f;
 
     public const int StagesPerChapter = 10;
     public static int Chapter(int stage) => (stage - 1) / StagesPerChapter;
@@ -159,6 +162,7 @@ public static class Economy
         return win;
     }
 
+    [System.Diagnostics.Conditional("UNITY_ASSERTIONS")]
     public static void SelfCheck()
     {
         int max = Data.Int(ConstantType.StaminaMax), sec = Data.Int(ConstantType.StaminaRegenSeconds);
@@ -170,6 +174,8 @@ public static class Economy
         Debug.Assert(!AllCollected(t));
         foreach (var c in Data.Chickens) t.chickenIds.Add(c.Id);
         Debug.Assert(AllCollected(t));
+        t.losses = 1000;
+        Debug.Assert(Comeback(t, 1) == Data.Const(ConstantType.ComebackMax) && Comeback(t, 2) == 0f && Comeback(new Save(), 1) == 0f, "연패 보정은 도전 중인 스테이지에만, 상한까지");
         Save mine = new Save { revision = 9, noAds = true }, theirs = new Save { revision = 3, owner = "a" };
         Debug.Assert(Merge(mine, theirs, "a") == theirs && theirs.noAds, "새로 깐 기기는 클라우드를 따른다");
         Save newer = new Save { revision = 5, owner = "a" }, older = new Save { revision = 4, owner = "a" };

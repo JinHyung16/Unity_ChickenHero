@@ -2,8 +2,8 @@
 {"ConstantType":"MaxLevel","Value":30},
 {"ConstantType":"UpgradeCost","Value":60},
 {"ConstantType":"OfflineCapMinutes","Value":480},
-{"ConstantType":"EnemyHp","Value":16},
-{"ConstantType":"EnemyHpGrowth","Value":1.45},
+{"ConstantType":"EnemyHp","Value":11},
+{"ConstantType":"EnemyHpGrowth","Value":1.55},
 {"ConstantType":"BossHpMultiplier","Value":16},
 {"ConstantType":"StaminaMax","Value":30},
 {"ConstantType":"StaminaPerBattle","Value":5},
@@ -17,5 +17,7 @@
 {"ConstantType":"AdDoubleDaily","Value":10},
 {"ConstantType":"AdBlessDaily","Value":5},
 {"ConstantType":"BlessDamage","Value":0.3},
-{"ConstantType":"StartCards","Value":2}
+{"ConstantType":"StartCards","Value":2},
+{"ConstantType":"ComebackPerLoss","Value":0.1},
+{"ConstantType":"ComebackMax","Value":0.5}
 ]}

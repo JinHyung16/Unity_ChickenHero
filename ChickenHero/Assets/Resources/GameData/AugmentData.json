@@ -1,0 +1,18 @@
+{"rows":[
+{"Id":1,"Name":"매운 사료","Description":"피해 +50%","Grade":1,"Max":4,"Power":0.5,"Cooldown":0,"Size":0,"Count":0},
+{"Id":2,"Name":"번개 모이","Description":"더 자주 나간다","Grade":1,"Max":4,"Power":0,"Cooldown":0.22,"Size":0,"Count":0},
+{"Id":3,"Name":"왕란","Description":"더 크고 더 아프다","Grade":1,"Max":3,"Power":0.3,"Cooldown":0,"Size":0.25,"Count":0},
+{"Id":4,"Name":"쌍란","Description":"개수가 늘어난다","Grade":2,"Max":3,"Power":0.2,"Cooldown":0,"Size":0,"Count":0.5},
+{"Id":5,"Name":"불닭 소스","Description":"피해 +100%","Grade":2,"Max":2,"Power":1,"Cooldown":0,"Size":0,"Count":0},
+{"Id":6,"Name":"폭죽알","Description":"쓰러진 적이 터진다","Grade":2,"Max":1,"Power":0.3,"Cooldown":0,"Size":0,"Count":0,"Trick":"Burst"},
+{"Id":7,"Name":"한 번 더!","Description":"한 번 더 나간다","Grade":3,"Max":1,"Power":0.2,"Cooldown":0,"Size":0,"Count":0,"Trick":"Echo"},
+{"Id":8,"Name":"번개 맞은 모이","Description":"세고, 크고, 빨라진다","Grade":3,"Max":1,"Power":0.8,"Cooldown":0.2,"Size":0.25,"Count":0},
+{"Id":9,"Name":"통통알","Description":"벽에 맞고 튕긴다","Grade":3,"Skill":"Fan","Max":1,"Power":0.5,"Cooldown":0,"Size":0,"Count":0,"Trick":"Bounce"},
+{"Id":10,"Name":"부메랑 화살","Description":"끝까지 갔다 돌아온다","Grade":3,"Skill":"Lance","Max":1,"Power":0.2,"Cooldown":0,"Size":0,"Count":0,"Trick":"Return"},
+{"Id":11,"Name":"깃털 갈이","Description":"맞으면 둘로 갈라진다","Grade":3,"Skill":"Homing","Max":1,"Power":0.6,"Cooldown":0,"Size":0,"Count":0,"Trick":"Split"},
+{"Id":12,"Name":"빨판 회오리","Description":"적을 한데 끌어모은다","Grade":3,"Skill":"Tornado","Max":1,"Power":0.8,"Cooldown":0,"Size":0,"Count":0,"Trick":"Pull"},
+{"Id":13,"Name":"마지막 한 방","Description":"장판이 끝날 때 터진다","Grade":3,"Skill":"Zone","Max":1,"Power":0.3,"Cooldown":0,"Size":0,"Count":0,"Trick":"Finale"},
+{"Id":14,"Name":"병아리 폭탄","Description":"작은 폭탄 셋이 튀어나온다","Grade":3,"Skill":"Bomb","Max":1,"Power":0.3,"Cooldown":0,"Size":0,"Count":0,"Trick":"Cluster"},
+{"Id":15,"Name":"별똥별 파편","Description":"떨어지면 파편이 흩어진다","Grade":3,"Skill":"Meteor","Max":1,"Power":0.2,"Cooldown":0,"Size":0,"Count":0,"Trick":"Shards"},
+{"Id":16,"Name":"벼락 맞은 자리","Description":"번개가 둘레까지 태운다","Grade":3,"Skill":"Bolt","Max":1,"Power":0.3,"Cooldown":0,"Size":0,"Count":0,"Trick":"Storm"}
+]}

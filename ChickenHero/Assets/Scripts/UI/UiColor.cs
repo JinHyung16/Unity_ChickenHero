@@ -8,6 +8,7 @@ public static class UiColor
     public static readonly Color Neutral = new Color32(47, 156, 255, 255);
     public static readonly Color Combo = new Color32(245, 84, 30, 255);
     public static readonly Color Idle = new Color32(74, 92, 158, 255);
+    public static readonly Color[] Grade = { new Color32(31, 163, 154, 255), Neutral, Play };
     public static readonly Color Off = new Color32(134, 142, 163, 255);
 
     public static Color Edge(Color plate)
