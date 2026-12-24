@@ -9,7 +9,6 @@
   "dependencies": {
     "com.google.ads.mobile": "11.7.0",
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask#2.3.3",
-    "com.heroiclabs.nakama-unity": "https://github.com/heroiclabs/nakama-unity.git?path=/Packages/Nakama#v3.5.0",
     "com.unity.2d.animation": "13.0.6",
     "com.unity.2d.pixel-perfect": "5.1.1",
     "com.unity.2d.spriteshape": "13.0.0",

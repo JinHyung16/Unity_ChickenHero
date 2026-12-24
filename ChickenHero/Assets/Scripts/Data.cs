@@ -38,7 +38,7 @@ public static class Data
     [Serializable] public class Decor { public int Id, Price; public string Name, ArtPath; public float PositionX, PositionY, Width, Height; }
     [Serializable] public class Equipment { public int Id, MaxLevel, TicketBase, GoldBase, Weekday; public string Name, Stat, StatName, IconPath; public float PerLevel, TicketGrowth, GoldGrowth; }
     [Serializable] public class Core { public int Id, MergeCount; public string Name, ColorHex; public float Bonus; }
-    [Serializable] public class Dungeon { public int Id, UnlockStage, DailyKeys, AdKeys, StartCards, Seconds, MaxTier; public string Kind, Name, Description, RewardName, IconPath, TintHex; public float HealthDoubleSeconds, ScoreBase, ScoreGrowth, RewardBase, RewardGrowth; }
+    [Serializable] public class Dungeon { public int Id, UnlockStage, DailyKeys, AdKeys, StartCards, Seconds, MaxTier; public string Kind, Name, Description, IconPath, TintHex; public float HealthDoubleSeconds, ScoreBase, ScoreGrowth, RewardBase, RewardGrowth; }
     [Serializable] public class Product { public int Id, Consumable, GoldTimes, Stamina, Tickets, Cores, CoreGrade; public string ProductId, Name, Description, IconPath; }
     [Serializable] public class StageReward { public int Id, Tickets, CoreGrade; public float CoreChance; }
     [Serializable] private class Table<T> { public List<T> rows; }
