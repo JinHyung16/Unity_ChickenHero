@@ -27,14 +27,7 @@ public class Puppet : MonoBehaviour
     {
         Puppet puppet = null;
         while (puppet == null && spare.Count > 0) puppet = spare.Pop();
-        if (puppet == null)
-        {
-            puppet = new GameObject("puppet").AddComponent<Puppet>();
-            puppet.sr = Child(puppet, "art", 0);
-            puppet.shadow = Child(puppet, "shadow", -4);
-            puppet.shadow.sprite = Art.Get("fx_dot");
-            puppet.shadow.color = new Color(0.1f, 0.05f, 0.15f, 0.25f);
-        }
+        if (puppet == null) puppet = Create();
         puppet.gameObject.SetActive(true);
         puppet.transform.position = at;
         puppet.transform.localScale = Vector3.one;
@@ -50,6 +43,21 @@ public class Puppet : MonoBehaviour
         puppet.blinkIn = Random.Range(1f, 4f);
         puppet.goal = at.x;
         puppet.rest = Random.Range(0f, 2f);
+        return puppet;
+    }
+
+    public static void Warm(int count)
+    {
+        while (spare.Count < count) Create().Release();
+    }
+
+    private static Puppet Create()
+    {
+        var puppet = new GameObject("puppet").AddComponent<Puppet>();
+        puppet.sr = Child(puppet, "art", 0);
+        puppet.shadow = Child(puppet, "shadow", -4);
+        puppet.shadow.sprite = Art.Get("fx_dot");
+        puppet.shadow.color = new Color(0.1f, 0.05f, 0.15f, 0.25f);
         return puppet;
     }
 

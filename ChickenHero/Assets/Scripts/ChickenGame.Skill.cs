@@ -3,10 +3,13 @@ using UnityEngine;
 
 public partial class ChickenGame
 {
-    private class Cast { public SkillKind kind; public Data.Egg egg; public SpriteRenderer sr; public Vector3 from, to, velocity; public float age, life, tick, power, radius, trail; public readonly HashSet<Body> hit = new HashSet<Body>(); }
+    private class Cast { public SkillKind kind; public Data.Egg egg; public Vfx.Body body; public Look look; public Vector3 at, from, to, velocity; public Quaternion turn; public float age, life, tick, power, radius, size; public readonly HashSet<Body> hit = new HashSet<Body>(); }
+
+    private class Look { public SkillKind kind; public string body, hit; }
 
     private readonly List<Cast> casts = new List<Cast>();
     private readonly Stack<Cast> spareCasts = new Stack<Cast>();
+    private static readonly Dictionary<Data.Egg, Look> looks = new Dictionary<Data.Egg, Look>();
 
     private void StepSkills()
     {
@@ -22,8 +25,10 @@ public partial class ChickenGame
             var c = casts[i];
             c.age += Time.deltaTime;
             if (c.age < 0f) continue;
-            if (!c.sr.enabled) c.sr.enabled = true;
-            if (!Advance(c)) continue;
+            if (c.body == null) Appear(c);
+            bool done = Advance(c);
+            c.body.t.SetPositionAndRotation(c.at, c.turn);
+            if (!done) continue;
             Put(c);
             casts.RemoveAt(i);
         }
@@ -48,11 +53,12 @@ public partial class ChickenGame
 
     private void Unleash(Data.Egg egg, float rank)
     {
-        var kind = System.Enum.Parse<SkillKind>(egg.Skill);
+        var kind = LookOf(egg).kind;
         float power = damage * egg.Power * rank;
         int count = egg.Count + Mathf.FloorToInt((rank - 1f) * 2f + 0.01f) * (kind == SkillKind.Fan ? 2 : 1);
         var mouth = player.position + Vector3.up * 0.9f;
         chick.Shoot();
+        fx.vfx.Spawn("cast", player.position, 1f, Hex(egg.ColorHex));
         if (kind == SkillKind.Bolt) { Thunder(egg, power, count); return; }
         for (int n = 0; n < count; n++)
         {
@@ -74,25 +80,19 @@ public partial class ChickenGame
 
     private Cast Throw(SkillKind kind, Data.Egg egg, float power, Vector3 at, Vector3 velocity, float life, float delay = 0f)
     {
-        var c = spareCasts.Count > 0 ? spareCasts.Pop() : new Cast { sr = Make(this.egg, 1f, Vector3.zero, 2) };
-        var sprite = Art.Get(egg.SkillArt);
+        var c = spareCasts.Count > 0 ? spareCasts.Pop() : new Cast();
         c.kind = kind;
         c.egg = egg;
+        c.look = LookOf(egg);
         c.power = power;
-        c.radius = egg.Size;
-        c.from = at;
+        c.radius = c.size = egg.Size;
+        c.from = c.at = at;
         c.velocity = velocity;
+        c.turn = Quaternion.FromToRotation(Vector3.up, velocity);
         c.age = -delay;
         c.life = life;
-        c.tick = c.trail = 0f;
+        c.tick = 0f;
         c.hit.Clear();
-        c.sr.gameObject.SetActive(true);
-        c.sr.enabled = false;
-        c.sr.sprite = sprite;
-        c.sr.color = Color.white;
-        c.sr.sortingOrder = kind == SkillKind.Zone ? -3 : 4;
-        c.sr.transform.SetPositionAndRotation(at, kind == SkillKind.Zone ? Quaternion.identity : Quaternion.FromToRotation(Vector3.up, velocity));
-        c.sr.transform.localScale = Vector3.one * (c.radius * 2f / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y));
         casts.Add(c);
         return c;
     }
@@ -101,40 +101,54 @@ public partial class ChickenGame
     {
         var c = Throw(kind, egg, power, from, Vector3.zero, life, delay);
         c.to = to;
-        float size = kind == SkillKind.Bomb ? 0.75f : Mathf.Max(0.9f, c.radius);
-        c.sr.transform.localScale = Vector3.one * (size / c.sr.sprite.bounds.size.y);
+        c.turn = Quaternion.FromToRotation(Vector3.up, to - from);
+        c.size = 1f;
+        fx.vfx.Spawn("mark", to, c.radius, Hex(egg.ColorHex));
     }
+
+    private static Look LookOf(Data.Egg egg)
+    {
+        if (looks.TryGetValue(egg, out var look)) return look;
+        string id = (egg.FirstIngredientId == 0 ? egg.SkillArt : egg.IconPath).Replace("Art/", "").Replace("fx_", "");
+        return looks[egg] = new Look { kind = System.Enum.Parse<SkillKind>(egg.Skill), body = id, hit = id + "_hit" };
+    }
+
+    private void Warm(Data.Egg egg)
+    {
+        var look = LookOf(egg);
+        fx.vfx.Warm(look.body, egg.Count);
+        fx.vfx.Warm(look.hit, Mathf.Min(egg.Count, 4));
+    }
+
+    private void Appear(Cast c) => c.body = fx.vfx.Spawn(c.look.body, c.at, c.size, null, true);
 
     private bool Advance(Cast c)
     {
-        var t = c.sr.transform;
         float k = c.age / c.life;
         switch (c.kind)
         {
             case SkillKind.Bomb:
-                t.position = Vector3.Lerp(c.from, c.to, k) + Vector3.up * (Mathf.Sin(Mathf.Clamp01(k) * Mathf.PI) * 1.6f);
-                t.Rotate(0f, 0f, -420f * Time.deltaTime);
+                c.at = Vector3.Lerp(c.from, c.to, k) + Vector3.up * (Mathf.Sin(Mathf.Clamp01(k) * Mathf.PI) * 1.6f);
+                c.turn = Quaternion.Euler(0f, 0f, -420f * c.age);
                 if (k >= 1f) Blast(c);
                 break;
             case SkillKind.Meteor:
-                t.position = Vector3.Lerp(c.from, c.to, k);
-                Smoke(c);
+                c.at = Vector3.Lerp(c.from, c.to, k);
                 if (k >= 1f) Blast(c);
                 break;
             case SkillKind.Zone:
-                c.sr.color = new Color(1f, 1f, 1f, 0.5f * Mathf.Clamp01(Mathf.Min(k * 8f, (1f - k) * 5f)));
                 Tick(c, 0.4f);
                 break;
             case SkillKind.Tornado:
-                var p = t.position + c.velocity * Time.deltaTime;
+                var p = c.at + c.velocity * Time.deltaTime;
                 p.x = Mathf.Clamp(c.from.x + Mathf.Sin(c.age * 2.4f) * halfW * 0.7f, -halfW, halfW);
-                t.position = p;
-                t.rotation = Quaternion.Euler(0f, 0f, Mathf.Sin(c.age * 14f) * 9f);
+                c.at = p;
+                c.turn = Quaternion.Euler(0f, 0f, Mathf.Sin(c.age * 6f) * 7f);
                 Tick(c, 0.3f);
                 break;
             case SkillKind.Homing:
-                var prey = Nearest(t.position, c.hit);
-                if (prey != null) c.velocity = Vector3.RotateTowards(c.velocity, (prey.t.position - t.position).normalized * 10f, 9f * Time.deltaTime, 30f * Time.deltaTime);
+                var prey = Nearest(c.at, c.hit);
+                if (prey != null) c.velocity = Vector3.RotateTowards(c.velocity, (prey.t.position - c.at).normalized * 10f, 9f * Time.deltaTime, 30f * Time.deltaTime);
                 Glide(c);
                 if (c.hit.Count > 0) return true;
                 break;
@@ -142,33 +156,24 @@ public partial class ChickenGame
                 Glide(c);
                 break;
         }
-        return k >= 1f || t.position.y > halfH - 0.3f && c.velocity.y > 0f;
+        return k >= 1f || c.at.y > halfH - 0.3f && c.velocity.y > 0f;
     }
 
     private void Glide(Cast c)
     {
-        var t = c.sr.transform;
-        t.position += c.velocity * Time.deltaTime;
-        t.rotation = Quaternion.FromToRotation(Vector3.up, c.velocity);
-        Smoke(c);
+        c.at += c.velocity * Time.deltaTime;
+        c.turn = Quaternion.FromToRotation(Vector3.up, c.velocity);
         foreach (var f in foes)
         {
             if (f.hp <= 0f || c.hit.Contains(f)) continue;
             float reach = f.reach + c.radius * 0.6f;
-            if ((f.t.position - t.position).sqrMagnitude > reach * reach) continue;
+            if ((f.t.position - c.at).sqrMagnitude > reach * reach) continue;
             c.hit.Add(f);
             Hurt(f, c.power, c.kind == SkillKind.Lance);
-            fx.EggBreak(f.t.position, Hex(c.egg.ColorHex), false);
+            fx.vfx.Burst("pierce", f.t.position, Hex(c.egg.ColorHex), c.kind == SkillKind.Lance ? 1f : 0.7f);
+            fx.Element(f.t.position, c.egg.Burn > 0f, c.egg.Freeze > 0f, c.egg.Poison > 0f);
             if (c.kind == SkillKind.Homing) return;
         }
-    }
-
-    private void Smoke(Cast c)
-    {
-        c.trail -= Time.deltaTime;
-        if (c.trail > 0f) return;
-        c.trail = 0.04f;
-        fx.Trail(c.sr.transform.position, Hex(c.egg.ColorHex), 0.24f + c.radius * 0.25f);
     }
 
     private Body Nearest(Vector3 at, HashSet<Body> skip)
@@ -190,14 +195,13 @@ public partial class ChickenGame
         c.tick -= Time.deltaTime;
         if (c.tick > 0f) return;
         c.tick = every;
-        Area(c.sr.transform.position, c.radius, c.power, true);
+        Area(c.at, c.radius, c.power, true);
     }
 
     private void Blast(Cast c)
     {
-        fx.Explode(c.to, c.radius, Hex(c.egg.ColorHex));
-        fx.Element(c.to, c.egg.Burn > 0f, c.egg.Freeze > 0f, c.egg.Poison > 0f);
-        fx.Shake(0.04f + c.radius * 0.03f, 0.12f);
+        fx.vfx.Spawn(c.look.hit, c.to, c.radius);
+        fx.Shake(0.05f + c.radius * 0.05f, 0.16f);
         if (popCooldown <= 0f) { audioSource.PlayOneShot(boomClip); popCooldown = 0.08f; }
         Area(c.to, c.radius, c.power);
     }
@@ -217,19 +221,20 @@ public partial class ChickenGame
         {
             Prey(n);
             var f = alive[n];
-            if (n < 3) fx.Sky(f.t.position);
-            if (n > 0) fx.Bolt(alive[n - 1].t.position, f.t.position);
+            if (n < 4) fx.vfx.Spawn(LookOf(egg).hit, f.t.position);
+            if (n > 0) fx.Bolt(alive[n - 1].t.position, f.t.position, Hex(egg.ColorHex));
             fx.Element(f.t.position, egg.Burn > 0f, egg.Freeze > 0f, egg.Poison > 0f);
             Hurt(f, power, true);
         }
-        fx.Flash(new Color(1f, 1f, 0.8f, 0.12f));
-        fx.Shake(0.06f, 0.12f);
+        fx.Flash(new Color(1f, 1f, 0.9f, 0.2f));
+        fx.Shake(0.08f, 0.14f);
         if (popCooldown <= 0f) { audioSource.PlayOneShot(boomClip); popCooldown = 0.08f; }
     }
 
     private void Put(Cast c)
     {
-        c.sr.gameObject.SetActive(false);
+        if (c.body != null) fx.vfx.Free(c.body);
+        c.body = null;
         spareCasts.Push(c);
     }
 

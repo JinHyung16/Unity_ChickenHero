@@ -242,7 +242,7 @@ public partial class ChickenGame
         cardsLeft = reached - tier;
         tier = reached;
         fx.Coins(player.position + Vector3.up, 12);
-        fx.Sparkle(player.position, 1.2f, 8);
+        fx.Sparkle(player.position, 1.2f);
         chick.Jump();
         fx.Flash(new Color(1f, 0.95f, 0.5f, 0.35f));
         ChooseEgg();

@@ -65,6 +65,7 @@ SpriteAtlas:
     - 884146268e4f5294bace296a0039582a: 21300000
     - 44b87996735c43e448048a39a7dfc890: 21300000
     - e8edf4b7173b4de48ad7cce5033c505c: 21300000
+    - 8edf4d28973a40645984ce1ad4a2f463: 21300000
     - c786bb38e08e71844a01739dda81d7d5: 21300000
     - 57378f48fd1da5943996f4aa0c46a0cf: 21300000
     - 815726684982032418713572c666fb34: 21300000
@@ -105,6 +106,7 @@ SpriteAtlas:
   - {fileID: 21300000, guid: 884146268e4f5294bace296a0039582a, type: 3}
   - {fileID: 21300000, guid: 44b87996735c43e448048a39a7dfc890, type: 3}
   - {fileID: 21300000, guid: e8edf4b7173b4de48ad7cce5033c505c, type: 3}
+  - {fileID: 21300000, guid: 8edf4d28973a40645984ce1ad4a2f463, type: 3}
   - {fileID: 21300000, guid: c786bb38e08e71844a01739dda81d7d5, type: 3}
   - {fileID: 21300000, guid: 57378f48fd1da5943996f4aa0c46a0cf, type: 3}
   - {fileID: 21300000, guid: 815726684982032418713572c666fb34, type: 3}
@@ -144,6 +146,7 @@ SpriteAtlas:
   - chiro_blink
   - yellow
   - red_shoot
+  - gold_blink
   - black_hurt
   - sky_hurt
   - pink

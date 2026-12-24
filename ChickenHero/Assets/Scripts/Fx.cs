@@ -4,14 +4,15 @@ using UnityEngine;
 
 public class Fx
 {
-    private const int Max = 260;
+    private const int Max = 260, MaxNotes = 18;
 
     private class Bit { public Transform t; public SpriteRenderer sr; public Vector3 velocity, from, to; public float gravity, spin, life, age, unit; public Color color; public Transform chase; }
     private class Note { public TextMeshPro text; public Vector3 at; public float age, size; }
 
-    private readonly Sprite dot = Art("dot"), ring = Art("ring"), heart = Art("heart"), fill = Art("fill");
-    private readonly Sprite burst = Art("burst"), smoke = Art("smoke"), fire = Art("fire"), ice = Art("ice"), bubble = Art("poison"), feather = Art("feather"),
-        piece = Art("shell"), strike = Art("bolt"), spark = Art("spark"), yolk = Art("yolk"), coin = Art("coin");
+    public readonly Vfx vfx = new Vfx();
+    private readonly Sprite dot = Art("dot"), heart = Art("heart"), fill = Art("fill"), feather = Art("feather"), piece = Art("shell"), yolk = Art("yolk"), coin = Art("coin");
+    private readonly SpriteRenderer[] arcs = Resources.Load<GameObject>("Fx/arc").GetComponentsInChildren<SpriteRenderer>(true);
+    private readonly Material plain;
 
     private readonly List<Bit> bits = new List<Bit>();
     private readonly Stack<Bit> spare = new Stack<Bit>();
@@ -33,6 +34,9 @@ public class Fx
         var go = new GameObject("veil");
         veil = go.AddComponent<SpriteRenderer>();
         veil.sprite = fill;
+        plain = veil.sharedMaterial;
+        for (int i = 0; i < 60; i++) Retire(NewBit());
+        for (int i = 0; i < MaxNotes; i++) Retire(new Note { text = MakeNote() });
         veil.sortingOrder = 20;
         veil.color = Color.clear;
         go.transform.localScale = new Vector3(cam.orthographicSize * cam.aspect * 2.4f, cam.orthographicSize * 2.4f, 1f) / fill.bounds.size.x;
@@ -45,6 +49,7 @@ public class Fx
         var sr = bit.sr;
         sr.gameObject.SetActive(delay <= 0f);
         sr.sprite = sprite;
+        sr.sharedMaterial = plain;
         sr.color = color;
         sr.sortingOrder = order;
         float unit = 1f / Mathf.Max(sprite.bounds.size.x, sprite.bounds.size.y);
@@ -88,40 +93,24 @@ public class Fx
 
     public void EggBreak(Vector3 at, Color shell, bool critical)
     {
-        Turn(Add(burst, at, Color.white, Vector3.one * 0.3f, Vector3.one * (critical ? 1.7f : 1f), critical ? 0.2f : 0.13f, 5));
-        Turn(Add(yolk, at, Color.white, Vector3.one * 0.25f, Vector3.one * 0.75f, 0.32f, 3));
-        Spray(piece, at, shell, 3, 4.5f, 0.34f, 13f, 0.45f);
-        Spray(dot, at, new Color(1f, 0.82f, 0.2f), 3, 3.5f, 0.16f, 9f, 0.32f);
+        if (critical) vfx.Burst("crit", at, Color.white);
+        else vfx.Burst("hit", at, shell);
+        Turn(Add(yolk, at, Color.white, Vector3.one * 0.25f, Vector3.one * 0.7f, 0.3f, 3));
+        Spray(piece, at, shell, 3, 4.5f, 0.3f, 13f, 0.45f);
     }
 
     public void Element(Vector3 at, bool burn, bool freeze, bool poison)
     {
-        if (burn) Rise(fire, at, 2, 0.55f);
-        if (freeze) Turn(Add(ice, at + (Vector3)(Random.insideUnitCircle * 0.25f), Color.white, Vector3.one * 0.15f, Vector3.one * 0.7f, 0.4f, 5));
-        if (poison) Rise(bubble, at, 1, 0.5f);
+        if (burn) vfx.Burst("ember", at, Color.white);
+        if (freeze) vfx.Burst("chill", at, Color.white);
+        if (poison) vfx.Burst("venom", at, Color.white);
     }
 
-    private void Rise(Sprite sprite, Vector3 at, int count, float size)
-    {
-        for (int i = 0; i < count; i++)
-        {
-            var bit = Add(sprite, at + (Vector3)(Random.insideUnitCircle * 0.3f), Color.white, Vector3.one * (size * Random.Range(0.8f, 1.2f)), Vector3.one * (size * 0.3f), Random.Range(0.35f, 0.55f), 5);
-            if (bit != null) bit.velocity = new Vector3(Random.Range(-0.4f, 0.4f), Random.Range(1f, 2f));
-        }
-    }
+    public void Dust(Vector3 at, float size) => vfx.Burst("dust", at, Color.white, size);
 
-    public void Dust(Vector3 at, float size)
+    public void Muzzle(Vector3 at, Color color)
     {
-        for (int side = -1; side <= 1; side += 2)
-        {
-            var bit = Add(smoke, at, new Color(1f, 1f, 1f, 0.8f), Vector3.one * (size * 0.4f), Vector3.one * size, 0.35f, 1);
-            if (bit != null) bit.velocity = new Vector3(side * size * 1.8f, 0.4f);
-        }
-    }
-
-    public void Muzzle(Vector3 at)
-    {
-        Add(smoke, at, new Color(1f, 1f, 1f, 0.7f), Vector3.one * 0.2f, Vector3.one * 0.5f, 0.18f, 3);
+        vfx.Burst("muzzle", at, color);
         if (Random.value > 0.3f) return;
         var bit = Add(feather, at + Vector3.down * 0.5f, Color.white, Vector3.one * 0.35f, Vector3.one * 0.25f, 0.9f, 3);
         if (bit == null) return;
@@ -130,17 +119,7 @@ public class Fx
         bit.spin = Random.Range(-200f, 200f);
     }
 
-    public void Trail(Vector3 at, Color color, float size = 0.24f)
-    {
-        color.a = 0.55f;
-        Add(dot, at, color, Vector3.one * size, Vector3.one * (size * 0.17f), 0.2f, 0);
-    }
-
-    public void Sparkle(Vector3 at, float radius, int count)
-    {
-        for (int i = 0; i < count; i++)
-            Add(spark, at + (Vector3)(Random.insideUnitCircle * radius), Color.white, Vector3.one * 0.1f, Vector3.one * Random.Range(0.35f, 0.7f), 0.45f, 6, i * 0.05f);
-    }
+    public void Sparkle(Vector3 at, float radius) => vfx.Spawn("sparkle", at, radius);
 
     public void Feathers(Vector3 at, int count) => Spray(feather, at, Color.white, count, 4f, 0.45f, 5f, 0.8f);
 
@@ -158,7 +137,7 @@ public class Fx
 
     public void Number(Vector3 at, float amount, bool critical)
     {
-        if (notes.Count >= 30) return;
+        if (notes.Count >= MaxNotes) return;
         var note = spareNotes.Count > 0 ? spareNotes.Pop() : new Note { text = MakeNote() };
         var text = note.text;
         text.gameObject.SetActive(true);
@@ -175,34 +154,16 @@ public class Fx
         var text = new GameObject("number").AddComponent<TextMeshPro>();
         text.font = style.font;
         text.fontSharedMaterial = style.fontSharedMaterial;
-        text.fontSize = 4.2f;
+        text.fontSize = 3.5f;
         text.alignment = TextAlignmentOptions.Center;
         text.textWrappingMode = TextWrappingModes.NoWrap;
         text.sortingOrder = 8;
         return text;
     }
 
-    public void Death(Vector3 at, float size, Color fur)
-    {
-        Turn(Add(burst, at, Color.white, Vector3.one * (size * 0.5f), Vector3.one * (size * 1.7f), 0.18f, 4));
-        for (int i = 0; i < 4; i++)
-        {
-            var bit = Add(smoke, at, Color.white, Vector3.one * (size * 0.35f), Vector3.one * (size * 0.8f), 0.45f, 4);
-            if (bit != null) bit.velocity = Quaternion.Euler(0f, 0f, i * 90f + Random.Range(0f, 60f)) * Vector3.right * (size * 1.6f);
-        }
-        Spray(dot, at, fur, 5, 3.5f, size * 0.16f, 6f, 0.45f);
-    }
+    public void Death(Vector3 at, float size, Color fur) => vfx.Burst("death", at, fur, size);
 
-    public void Finale(Vector3 at)
-    {
-        for (int i = 0; i < 8; i++)
-        {
-            var spot = at + (Vector3)(Random.insideUnitCircle * 1.5f);
-            Turn(Add(burst, spot, Color.white, Vector3.one * 0.5f, Vector3.one * 2.4f, 0.25f, 5, i * 0.09f));
-            Add(smoke, spot, Color.white, Vector3.one * 0.6f, Vector3.one * 2f, 0.6f, 4, i * 0.09f);
-        }
-        Sparkle(at, 2f, 14);
-    }
+    public void Finale(Vector3 at) => vfx.Spawn("finale", at);
 
     public void Coins(Vector3 at, int count, Transform to = null)
     {
@@ -216,53 +177,18 @@ public class Fx
         }
     }
 
-    public void Explode(Vector3 at, float radius, Color color)
-    {
-        Turn(Add(burst, at, Color.white, Vector3.one * radius, Vector3.one * (radius * 1.7f), 0.2f, 6));
-        for (int i = 0; i < 3; i++)
-        {
-            var bit = Add(smoke, at, Color.white, Vector3.one * (radius * 0.4f), Vector3.one * (radius * 1.1f), 0.4f, 5);
-            if (bit != null) bit.velocity = Quaternion.Euler(0f, 0f, i * 120f + Random.Range(0f, 90f)) * Vector3.right * radius;
-        }
-        Ring(at, radius, color);
-        Spray(dot, at, color, 5, 5f, 0.22f, 8f, 0.4f);
-    }
+    public void Ring(Vector3 at, float radius, Color color) => vfx.Burst("ring", at, color, radius);
 
-    public void Ring(Vector3 at, float radius, Color color) =>
-        Add(ring, at, color, Vector3.one * (radius * 0.5f), Vector3.one * (radius * 2f), 0.25f);
+    public void Sky(Vector3 target) => vfx.Spawn("bolt_hit", target);
 
-    public void Ember(Vector3 at, bool poison = false)
+    public void Bolt(Vector3 a, Vector3 b, Color color)
     {
-        var bit = Add(poison ? bubble : fire, at + (Vector3)(Random.insideUnitCircle * 0.35f), Color.white, Vector3.one * 0.36f, Vector3.one * 0.08f, 0.4f);
-        if (bit != null) bit.velocity = Vector3.up * 1.6f;
-    }
-
-    public void Sky(Vector3 target)
-    {
-        var size = Vector3.one * 9f;
-        Add(strike, target + Vector3.up * 4.4f, Color.white, size, size, 0.22f, 7);
-        Turn(Add(burst, target, Color.white, Vector3.one * 0.6f, Vector3.one * 2.2f, 0.22f, 6));
-        Dust(target + Vector3.down * 0.3f, 0.9f);
-        Sparkle(target, 0.9f, 4);
-    }
-
-    public void Bolt(Vector3 a, Vector3 b)
-    {
-        var from = a;
-        for (int i = 1; i <= 3; i++)
-        {
-            var to = i == 3 ? b : Vector3.Lerp(a, b, i / 3f) + (Vector3)(Random.insideUnitCircle * 0.25f);
-            Beam(from, to, 0.24f, new Color(1f, 0.72f, 0.1f, 0.75f), 4);
-            Beam(from, to, 0.09f, Color.white, 5);
-            from = to;
-        }
-    }
-
-    private void Beam(Vector3 a, Vector3 b, float width, Color color, int order)
-    {
-        var size = new Vector3((b - a).magnitude + width * 0.5f, width, 1f);
-        var bit = Add(fill, (a + b) * 0.5f, color, size, size, 0.15f, order);
-        if (bit != null) bit.t.right = b - a;
+        var arc = arcs[Random.Range(0, arcs.Length)];
+        var size = new Vector3((b - a).magnitude, 1.3f, 1f);
+        var bit = Add(arc.sprite, (a + b) * 0.5f, color, size, size, 0.2f, 7);
+        if (bit == null) return;
+        bit.sr.sharedMaterial = arc.sharedMaterial;
+        bit.t.right = b - a;
     }
 
     public void Heart(Vector3 at)
@@ -285,6 +211,7 @@ public class Fx
 
     public void Tick(float dt)
     {
+        vfx.Tick(Time.deltaTime);
         for (int i = bits.Count - 1; i >= 0; i--)
         {
             var b = bits[i];
@@ -342,6 +269,7 @@ public class Fx
 
     public void Clear()
     {
+        vfx.Clear();
         foreach (var b in bits) Retire(b);
         bits.Clear();
         foreach (var n in notes) Retire(n);

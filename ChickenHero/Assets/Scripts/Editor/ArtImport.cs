@@ -22,7 +22,7 @@ public class ArtImport : AssetPostprocessor
     {
         if (id == "fx_bolt") return 1024;
         if (id == "fx_frost" || id == "fx_puddle" || id == "fx_tornado") return 512;
-        if (id == "fx_coin" || id == "fx_feather" || id == "fx_shell" || id == "fx_fire" || id == "fx_poison") return 128;
+        if (id == "fx_coin" || id == "fx_feather" || id == "fx_shell") return 128;
         if (path.Contains("/Battle/") && (id.StartsWith("fx_") || id.EndsWith("egg"))) return 256;
         if (path.Contains("/UI/")) return 256;
         return 512;

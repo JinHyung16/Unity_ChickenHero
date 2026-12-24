@@ -10,7 +10,7 @@ public partial class ChickenGame : MonoBehaviour
 
     public enum State { Title, Story, Farm, Shop, Hero, Dungeon, Battle, Cards, Paused, Revive, Result, Ending }
 
-    private class Body { public Transform t; public SpriteRenderer sr; public float hp, maxHp, speed, reach, flash, burn, burnTime, slow, slowTime, drift, poison, poisonTime, venom, phase, pushed; public int style; public int pierce, gold; public Body lastHit; public bool boss, immune; public Puppet puppet; public float ember; }
+    private class Body { public Transform t; public SpriteRenderer sr, tail, glow; public float hp, maxHp, speed, reach, flash, burn, burnTime, slow, slowTime, drift, poison, poisonTime, venom, phase, pushed; public int style; public int pierce, gold; public Body lastHit; public bool boss, immune; public Puppet puppet; public float ember; }
 
     private readonly List<Body> shots = new List<Body>();
     private readonly List<Body> foes = new List<Body>();
@@ -20,7 +20,8 @@ public partial class ChickenGame : MonoBehaviour
     private Fx fx;
     private float hurtTime, crackCooldown, cheer, lastX;
     private AudioClip crackClip;
-    private readonly List<GameObject> farmProps = new List<GameObject>();
+    private readonly List<SpriteRenderer> farmProps = new List<SpriteRenderer>();
+    private readonly Stack<SpriteRenderer> spareProps = new Stack<SpriteRenderer>();
     private readonly List<Puppet> walkers = new List<Puppet>();
     private List<Data.Egg> offer = new List<Data.Egg>();
     private Build build;
@@ -74,6 +75,8 @@ public partial class ChickenGame : MonoBehaviour
 
         crate = Make(Art.Get("fx_crate"), 0.8f, Vector3.zero, 3);
         crate.gameObject.SetActive(false);
+        for (int i = 0; i < 30; i++) Retire(NewShot());
+        Puppet.Warm(20);
         chick = Puppet.Make(Vector3.zero, 2);
         hen = chick.sr;
         player = chick.transform;
@@ -156,12 +159,25 @@ public partial class ChickenGame : MonoBehaviour
 
     private SpriteRenderer Make(Sprite sprite, float height, Vector3 pos, int order)
     {
-        var go = new GameObject(sprite.name);
-        var sr = go.AddComponent<SpriteRenderer>();
+        var sr = new GameObject(sprite.name).AddComponent<SpriteRenderer>();
+        Place(sr, sprite, height, pos, order);
+        return sr;
+    }
+
+    private static void Place(SpriteRenderer sr, Sprite sprite, float height, Vector3 pos, int order)
+    {
         sr.sprite = sprite;
         sr.sortingOrder = order;
-        go.transform.position = pos;
-        go.transform.localScale = Vector3.one * (height / sprite.bounds.size.y);
+        sr.transform.position = pos;
+        sr.transform.localScale = Vector3.one * (height / sprite.bounds.size.y);
+    }
+
+    private SpriteRenderer Prop(Sprite sprite, float height, Vector3 pos, int order)
+    {
+        var sr = spareProps.Count > 0 ? spareProps.Pop() : new GameObject("prop").AddComponent<SpriteRenderer>();
+        Place(sr, sprite, height, pos, order);
+        sr.gameObject.SetActive(true);
+        farmProps.Add(sr);
         return sr;
     }
 
@@ -188,7 +204,7 @@ public partial class ChickenGame : MonoBehaviour
 
     private void BuildFarm(bool visible)
     {
-        foreach (var prop in farmProps) Destroy(prop);
+        foreach (var prop in farmProps) { prop.gameObject.SetActive(false); spareProps.Push(prop); }
         foreach (var walker in walkers) walker.Release();
         farmProps.Clear();
         walkers.Clear();
@@ -198,11 +214,10 @@ public partial class ChickenGame : MonoBehaviour
         {
             if (!save.decorIds.Contains(d.Id)) continue;
             var sprite = Art.Get(d.ArtPath);
-            var deco = Make(sprite, d.Height, new Vector3(d.PositionX * halfW, d.PositionY), -5);
+            var deco = Prop(sprite, d.Height, new Vector3(d.PositionX * halfW, d.PositionY), -5);
             var size = sprite.bounds.size;
             float fit = Mathf.Min(d.Width / size.x, Mathf.Max(d.Height, 0.8f) / size.y);
             deco.transform.localScale = new Vector3(fit, fit, 1f);
-            farmProps.Add(deco.gameObject);
         }
 
         int slot = 0;
@@ -215,13 +230,11 @@ public partial class ChickenGame : MonoBehaviour
             walkers.Add(friend);
         }
 
-        var home = Make(Art.Get("house"), 1.4f + 2.5f * save.house / Economy.MaxLevel, new Vector3(-halfW * 0.45f, 1.6f), 0);
-        farmProps.Add(home.gameObject);
-
-        farmProps.Add(Make(Art.Get("feeder"), 0.5f + 1.2f * save.feeder / Economy.MaxLevel, new Vector3(halfW * 0.45f, 1.1f), 0).gameObject);
+        Prop(Art.Get("house"), 1.4f + 2.5f * save.house / Economy.MaxLevel, new Vector3(-halfW * 0.45f, 1.6f), 0);
+        Prop(Art.Get("feeder"), 0.5f + 1.2f * save.feeder / Economy.MaxLevel, new Vector3(halfW * 0.45f, 1.1f), 0);
 
         for (int i = 0; i < Mathf.CeilToInt(20f * save.nest / Economy.MaxLevel); i++)
-            farmProps.Add(Make(egg, 0.45f, new Vector3(-halfW + 0.4f + (i % 6) * 0.32f, -0.35f - (i / 6) * 0.4f), 1).gameObject);
+            Prop(egg, 0.45f, new Vector3(-halfW + 0.4f + (i % 6) * 0.32f, -0.35f - (i / 6) * 0.4f), 1);
     }
 
     private void StartBattle()
@@ -389,37 +402,39 @@ public partial class ChickenGame : MonoBehaviour
         if (fireTimer > 0f) return;
         fireTimer = interval;
         chick.Shoot();
-        fx.Muzzle(player.position + Vector3.up * 1.05f);
         var art = build.lastCombo == null ? null : Art.Get(build.lastCombo.IconPath);
         var tint = art != null || build.last == null ? Color.white : Hex(build.last.ColorHex);
+        var blaze = build.last == null ? new Color(1f, 0.72f, 0.2f) : Hex(build.last.ColorHex);
+        fx.Muzzle(player.position + Vector3.up * 1.05f, blaze);
         float spread = build.fused.ContainsKey(Build.ShotgunId) ? 1.6f : 0.25f;
         for (int i = 0; i < build.shots; i++)
         {
             float side = i - (build.shots - 1) * 0.5f;
             var sprite = art != null ? art : egg;
             var s = spareShots.Count > 0 ? spareShots.Pop() : NewShot();
-            s.sr.gameObject.SetActive(true);
+            s.t.gameObject.SetActive(true);
             s.sr.sprite = sprite;
             s.sr.color = tint;
-            s.t.SetPositionAndRotation(player.position + new Vector3(side * 0.3f, 0.9f), Quaternion.identity);
-            s.t.localScale = Vector3.one * ((art != null ? 0.55f : 0.45f) / sprite.bounds.size.y);
+            s.tail.color = blaze;
+            s.glow.color = new Color(blaze.r, blaze.g, blaze.b, 0.55f);
+            s.t.SetPositionAndRotation(player.position + new Vector3(side * 0.3f, 0.9f), Quaternion.FromToRotation(Vector3.up, new Vector3(side * spread, 12f)));
+            s.sr.transform.localScale = Vector3.one * ((art != null ? 0.55f : 0.45f) / sprite.bounds.size.y);
             s.pierce = build.pierce;
             s.drift = side * spread;
             s.lastHit = null;
-            s.ember = 0f;
             shots.Add(s);
         }
     }
 
     private Body NewShot()
     {
-        var sr = Make(egg, 1f, Vector3.zero, 1);
-        return new Body { t = sr.transform, sr = sr };
+        var t = Instantiate(fx.vfx.Prefab("shot")).transform;
+        return new Body { t = t, tail = t.GetChild(0).GetComponent<SpriteRenderer>(), glow = t.GetChild(1).GetComponent<SpriteRenderer>(), sr = t.GetChild(2).GetComponent<SpriteRenderer>() };
     }
 
     private void Retire(Body shot)
     {
-        shot.sr.gameObject.SetActive(false);
+        shot.t.gameObject.SetActive(false);
         spareShots.Push(shot);
     }
 
@@ -496,7 +511,7 @@ public partial class ChickenGame : MonoBehaviour
         if (foes.Contains(carrier)) { crate.transform.position = carrier.t.position + Vector3.up * (carrier.reach + 0.35f + Mathf.Sin(Time.time * 6f) * 0.05f); return; }
         bonus = carrier.hp <= 0f;
         crate.gameObject.SetActive(false);
-        if (bonus) { fx.Coins(crate.transform.position, 6, player); fx.Sparkle(crate.transform.position, 0.8f, 8); }
+        if (bonus) { fx.Coins(crate.transform.position, 6, player); fx.Sparkle(crate.transform.position, 0.8f); }
         carrier = null;
         if (bonus) ChooseEgg();
     }
@@ -507,9 +522,6 @@ public partial class ChickenGame : MonoBehaviour
         {
             var s = shots[i];
             s.t.position += new Vector3(s.drift, 12f) * Time.deltaTime;
-            s.t.Rotate(0f, 0f, -540f * Time.deltaTime);
-            s.ember -= Time.deltaTime;
-            if (s.ember <= 0f) { fx.Trail(s.t.position, build.last == null ? Color.white : Hex(build.last.ColorHex)); s.ember = 0.04f; }
             bool gone = s.t.position.y > halfH - 0.7f || Mathf.Abs(s.t.position.x) > halfW + 0.5f;
 
             for (int j = foes.Count - 1; j >= 0 && !gone; j--)
@@ -533,7 +545,6 @@ public partial class ChickenGame : MonoBehaviour
     {
         bool crit = Random.value < critical;
         float hit = damage * build.damage * (crit ? criticalDamage : 1f);
-        if (crit) fx.Ring(at, 0.45f, new Color(1f, 0.85f, 0.2f));
         Hurt(target, hit, crit);
         var shell = build.last == null ? new Color(1f, 0.93f, 0.8f) : Hex(build.last.ColorHex);
         fx.EggBreak(at, shell, crit);
@@ -561,7 +572,7 @@ public partial class ChickenGame : MonoBehaviour
                 if (f.hp > 0f && distance < best && !zapped.Contains(f)) { next = f; best = distance; }
             }
             if (next == null) break;
-            fx.Bolt(from.t.position, next.t.position);
+            fx.Bolt(from.t.position, next.t.position, new Color(1f, 0.83f, 0f));
             Hurt(next, hit * 0.6f);
             zapped.Add(next);
             from = next;
@@ -597,14 +608,14 @@ public partial class ChickenGame : MonoBehaviour
                 f.burnTime -= Time.deltaTime;
                 Wound(f, f.burn * Time.deltaTime);
                 f.ember -= Time.deltaTime;
-                if (f.ember <= 0f) { fx.Ember(f.t.position); f.ember = 0.08f; }
+                if (f.ember <= 0f) { fx.vfx.Burst("ember", f.t.position, Color.white); f.ember = 0.12f; }
             }
             if (f.poisonTime > 0f)
             {
                 f.poisonTime -= Time.deltaTime;
                 Wound(f, f.poison * Time.deltaTime);
                 f.venom -= Time.deltaTime;
-                if (f.venom <= 0f) { fx.Ember(f.t.position, true); f.venom = 0.1f; }
+                if (f.venom <= 0f) { fx.vfx.Burst("venom", f.t.position, Color.white); f.venom = 0.2f; }
             }
         }
         Bury();
@@ -690,6 +701,7 @@ public partial class ChickenGame : MonoBehaviour
     private void Pick(Data.Egg choice)
     {
         build.Pick(choice);
+        Warm(choice);
         audioSource.PlayOneShot(pickClip);
         Picked();
         if (choice.FirstIngredientId == 0) return;
@@ -755,6 +767,7 @@ public partial class ChickenGame : MonoBehaviour
 
     private void SetBackdrop(string id)
     {
+        fx.vfx.Air(id.Replace("Art/", ""));
         var sprite = Art.Get(id);
         backdrop.sprite = sprite;
         backdrop.color = Color.white;
@@ -819,7 +832,7 @@ public partial class ChickenGame : MonoBehaviour
         BuildFarm(true);
         var spot = which == 0 ? new Vector3(-halfW * 0.45f, 1.6f) : which == 1 ? new Vector3(halfW * 0.45f, 1.1f) : new Vector3(-halfW + 1f, -0.4f);
         fx.Dust(spot + Vector3.down * 0.4f, 1.2f);
-        fx.Sparkle(spot, 0.9f, 10);
+        fx.Sparkle(spot, 0.9f);
         chick.Jump();
     }
 
