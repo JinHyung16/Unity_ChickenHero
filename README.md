@@ -12,7 +12,7 @@ Nakama 서버를 직접 구축하고, GCP 환경에서 배포 및 매치메이�
 
 | 브랜치 | 기간 | 내용 |
 |---|---|---|
-| `Dev1` (= `main`) | 2022-06-29 ~ 2025-06-22 | 옛 버전(1.0.x). Nakama 서버로 매칭하는 2D 멀티플레이 슈팅 |
+| `Dev1`, `main` | 2022-06-29 ~ 2025-06-22 | 옛 버전(1.0.x). Nakama 서버로 매칭하는 2D 멀티플레이 슈팅 |
 | `Dev2` | 2026-12-23 ~ | 새 버전(2.0.x). 서버 없이 혼자 하는 자동 전투 로그라이크 |
 
 ### Dev1 → Dev2 에서 바뀐 것
@@ -20,7 +20,7 @@ Nakama 서버를 직접 구축하고, GCP 환경에서 배포 및 매치메이�
 - 게임: 멀티플레이 슈팅 → 스테이지 100개 자동 전투, 알 조합 스킬과 증강
 - 서버: Nakama + GCP → 사용 안 함 (서버 폴더는 Dev1 기록용)
 - 광고: 없음 → 보상 광고 (AdMob)
-- Unity: 2022.3.53f1 → 6000.3.28f1
+- Unity: 2022.3.53f1 → 6000.3.28f1 (Dev1도 2026-12-27에 같은 버전으로 올림)
 - Android: 13 이상 → 8.0 이상
 
 ### Dev2 기록
@@ -56,7 +56,7 @@ Nakama 서버를 직접 구축하고, GCP 환경에서 배포 및 매치메이�
 - Nakama Common version : v1.25.0  
 - Nakama-Unity version : v3.5.0  
 - Go version: 1.18 (all available within 1.18 version)  
-- Unity version: 21.3.18f1  
+- Unity version: 6000.3.28f1  
 - UniTask version 2.3.3
 
 ## Setting
