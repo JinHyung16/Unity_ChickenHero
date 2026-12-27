@@ -7,7 +7,7 @@ services:
     ports:
       - 3307:3307
     environment:
-      MYSQL_ROOT_PASSWORD: jinhyung
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?}
       MYSQL_TCP_PORT: 3307
     volumes:
       - ./db/mysql/data:/var/lib/mysql

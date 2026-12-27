@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"os"
 
 	"github.com/heroiclabs/nakama-common/runtime"
 )
@@ -23,9 +24,9 @@ if hugh_db_err != nil {
 */
 
 var db_ip = "34.168.1.26" //hugh_db VIM의 외부 IP
-var db_url = "root:jinhyung@tcp(" + db_ip + ":3307)/"
+var db_url = "root:" + os.Getenv("MYSQL_ROOT_PASSWORD") + "@tcp(" + db_ip + ":3307)/"
 
-// var db_url = "root:jinhyung@tcp(34.83.17.105:3307)/"
+// var db_url = "root:mysql비번@tcp(34.83.17.105:3307)/"
 
 func LogIn(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runtime.NakamaModule, payload string) (string, error) {
 	println("----------------------------------------")
@@ -36,7 +37,7 @@ func LogIn(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runtime.Na
 	hugh_db, hugh_db_err := sql.Open("mysql", hugh_db_rul+"nakama?parseTime=true")
 	if hugh_db_err != nil {
 		println("----------------------------------------")
-		println("[User] Error :: LogIn\n", hugh_db_rul, "\n", hugh_db_err.Error())
+		println("[User] Error :: LogIn\n", hugh_db_err.Error())
 		println("----------------------------------------")
 	}
 
@@ -97,7 +98,7 @@ func GetUser(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runtime.
 	hugh_db, hugh_db_err := sql.Open("mysql", hugh_db_rul+"nakama?parseTime=true")
 	if hugh_db_err != nil {
 		println("----------------------------------------")
-		println("[User] Error :: GetUserInfo\n", hugh_db_rul, "\n", hugh_db_err.Error())
+		println("[User] Error :: GetUserInfo\n", hugh_db_err.Error())
 		println("----------------------------------------")
 	}
 
@@ -142,7 +143,7 @@ func RemoveUser(ctx context.Context, logger runtime.Logger, db *sql.DB, nk runti
 	hugh_db, hugh_db_err := sql.Open("mysql", hugh_db_rul+"nakama?parseTime=true")
 	if hugh_db_err != nil {
 		println("----------------------------------------")
-		println("[User] Error :: RemoveUserInfo\n", hugh_db_rul, "\n", hugh_db_err.Error())
+		println("[User] Error :: RemoveUserInfo\n", hugh_db_err.Error())
 		println("----------------------------------------")
 	}
 

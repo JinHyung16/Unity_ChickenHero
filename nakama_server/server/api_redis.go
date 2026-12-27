@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"fmt"
+	"os"
 	"time"
 
 	"github.com/go-redis/redis/v8"
@@ -18,7 +19,7 @@ var (
 func ExampleClient() {
 	rdb := redis.NewClient(&redis.Options{
 		Addr:     "34.168.124.155:6379", // login-server VM 외부 ip
-		Password: "jinhyung", // no password set
+		Password: os.Getenv("REDIS_PASSWORD"),
 		//DB:       0,              // use default DB
 	})
 
@@ -49,7 +50,7 @@ func redisClient() *redis.Client {
 	if rClient == nil {
 		rClient = redis.NewClient(&redis.Options{
 			Addr:     "34.168.124.155:6379",
-			Password: "jinhyung", // no password set
+			Password: os.Getenv("REDIS_PASSWORD"),
 			//DB:       0,              // use default DB
 		})
 		return rClient
