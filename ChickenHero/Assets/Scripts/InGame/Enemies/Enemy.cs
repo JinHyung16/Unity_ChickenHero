@@ -137,7 +137,7 @@ public class Enemy : MonoBehaviour
     /// </summary>
     private void EnemyAutoMovement()
     {
-        rigid2D.velocity = direction * moveSpeed;
+        rigid2D.linearVelocity = direction * moveSpeed;
     }
 
     /// <summary>
