@@ -26,6 +26,15 @@ public static class Ads
         if (ConsentInformation.CanRequestAds()) Start();
     }
 
+    public static bool ConsentChangeable => Release.Monetized && !Application.isEditor
+        && ConsentInformation.PrivacyOptionsRequirementStatus == PrivacyOptionsRequirementStatus.Required;
+
+    public static void ChangeConsent() => ConsentForm.ShowPrivacyOptionsForm(error =>
+    {
+        if (error != null) Debug.LogWarning($"consent: {error.Message}");
+        if (ConsentInformation.CanRequestAds()) Start();
+    });
+
     private static void Start()
     {
         if (started) return;

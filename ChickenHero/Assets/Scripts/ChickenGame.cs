@@ -864,6 +864,8 @@ public partial class ChickenGame : MonoBehaviour
     {
         ui.title.start.Clicked += () => GoTo(save.intro ? State.Farm : State.Story);
         ui.title.login.Clicked += () => PlayGamesPlatform.Instance.ManuallyAuthenticate(OnSignIn);
+        ui.title.privacy.Clicked += () => Application.OpenURL("https://sites.google.com/view/chickenhero");
+        ui.title.consent.Clicked += Ads.ChangeConsent;
 
         var farm = ui.farm;
         farm.adGold.Clicked += WatchForGold;
@@ -1025,6 +1027,7 @@ public partial class ChickenGame : MonoBehaviour
             ui.title.start.Set("시작하기");
             ui.title.welcome.text = playerName != null ? $"{playerName}님 환영해요" : "";
             ui.title.login.gameObject.SetActive(playerName == null && !Application.isEditor);
+            ui.title.consent.gameObject.SetActive(Ads.ConsentChangeable);
         }
         else if (state == State.Farm) RefreshFarm();
         else if (state == State.Shop) RefreshShop();
